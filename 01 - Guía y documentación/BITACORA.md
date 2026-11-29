@@ -4660,3 +4660,13 @@ ode --check.
 ### Lo que hice
 - Confirmé que Piskel es el editor gratuito y que Sprite Fusion es la herramienta de generación de pago (15 créditos por animación según su documentación MCP). No hay conexión autenticada disponible en esta sesión; no se hizo ninguna generación ni gasto.
 - Comprobé el repertorio de Trunks en el código del juego, `SIGS.trunks`: `kiblast`, `tsword`, `burning`, `finishbuster`, `heatdome`, `masenko`. El motor ya acepta clips específicos `Tecnica_ID` y calcula tiempos de impacto; no hay que mezclar las técnicas con un clip genérico al preparar referencias.
+
+- Cambio de prioridad del usuario: «Pero es que escucha, en el proyecto hay muchos sprites pero no sé si están todos montados bien con Piskel y bien animados». Auditoría global antes de generar.
+- Contrasté 224 formas de la Dex, 36 JSON de selección y árbol completo de Piskel (235 carpetas, 2.998 .piskel). 214 formas con carpeta exacta, 10 sin ella, 98 clips seleccionados sin proyecto, 58 proyectos sin selección actual y 85 carpetas correspondientes sin manifiesto. 214/224 movimientos con una sola pose; las 27/120 diferencias de duración de la muestra son de Trunks base/SSJ. Guardé el detalle de las 224 formas en AUDITORIA_PISKEL_RUNTIME_2026-11-29.md.
+- Preparé auditor ejecutable `herramientas/auditar_piskel_runtime.py` que compara configuración, PNG montado real, tiempos, .piskel y huellas de procedencia. Probado en piloto aislado de 4 clips y prueba negativa de tiempos. No toca el juego. El archivo real de runtime de 13,19 MB sigue pendiente de auditar desde el clon completo.
+
+### A medias / problemas
+- No se puede certificar la calidad visual de todo el plantel con un inventario. El piloto de Trunks se preparó localmente solo con imágenes ya existentes, sin aplicarlo a main. Falta revisión visual por forma y pruebas en partida. No hay conexión autenticada de Sprite Fusion, ni se han gastado sus 765 créditos.
+
+### Siguiente paso recomendado
+- Ejecutar el nuevo auditor en el clon completo, corregir la sincronización de Piskel y revisar visualmente los básicos y técnicas propias por tandas. No generar clips solo porque una casilla indique que falta.
