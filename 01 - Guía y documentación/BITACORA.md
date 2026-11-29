@@ -4607,3 +4607,16 @@ ode --check.
 
 ### Lo que hice
 - Abrí la rama `codex/auditoria-spritefusion` desde `main` para aislar esta tarea.
+
+- Panel de producción separado en `03 - Dex/produccion.html`, enlazado desde la Dex: revisión visual, prioridad, pack original, evidencia, cola manual y copia JSON (commits eb76419, af1a8e7 y 10c43c5).
+- Datos reales de la Dex del 15 nov.: 138 entradas, 224 formas y 2.912 acciones (sin retratos); 236 sin asignar y 138 quietas. No equivalen a 374 animaciones inexistentes ni al plantel seleccionable actual.
+- Pruebas de lógica con el catálogo real, presupuesto, evidencias, unicidad y validación de la cola en verde; `node --check` y comprobación de referencias HTML en verde (commit 84ad1c1).
+- Documenté el plan y la reserva: 5 pruebas, 36 producción, 10 reintentos, todos a 15 créditos (commit e58ff70). No consumí créditos ni modifiqué el motor o los sprites.
+
+### A medias / problemas
+- La revisión visual de los packs y su licencia siguen pendientes: no se ha inventado ninguna clasificación de disponibilidad.
+- No se pudo lanzar Chromium porque falta su ejecutable. Pendiente probar la interfaz y persistencia abriendo el HTML por doble clic en el PC de Josemi.
+- No se conectó el MCP de Sprite Fusion ni se investigó todavía la alternativa local RTX 5080.
+
+### Siguiente paso recomendado
+- Validar panel con Josemi y decidir si fusionar la rama. Revisar primero las acciones realmente útiles durante el combate, recuperar frames autorizados y poner en cola solo carencias confirmadas. Hacer un piloto de máximo 5 intentos antes de la producción masiva, sin gastar sin permiso.
