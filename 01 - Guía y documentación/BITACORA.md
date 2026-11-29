@@ -4641,3 +4641,12 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Validar el flujo de Piskel con una pieza original o autorizada, comprobarlo en el navegador y fusionar esta rama cuando Josemi dé el visto bueno. Priorizar la recuperación y las soluciones locales; después elegir el piloto de máximo 5 generaciones.
+
+
+## 2026-11-29 — Codex (piloto de Piskel local)
+
+### Lo que pidió el usuario
+- «Dale»: realizar la primera prueba real de animación local, sin gastar créditos de Sprite Fusion.
+
+### Lo que hice
+- Decidí preparar un luchador original de prueba, sin copiar diseños ni fotogramas de los personajes o juegos existentes. Su propósito es validar el método y permanecer fuera del motor.
