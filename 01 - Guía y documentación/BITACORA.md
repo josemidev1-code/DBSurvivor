@@ -4620,3 +4620,12 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Validar panel con Josemi y decidir si fusionar la rama. Revisar primero las acciones realmente útiles durante el combate, recuperar frames autorizados y poner en cola solo carencias confirmadas. Hacer un piloto de máximo 5 intentos antes de la producción masiva, sin gastar sin permiso.
+
+
+## 2026-11-29 — Codex (sesión: animaciones locales con Piskel)
+
+### Lo que pidió el usuario
+- «Sí, me gustaría que con Piskel tú pudieses generar los frames de un ataque en base al personaje así no gastaría créditos extra en cosas no tan importantes, y gastar los 765 créditos que me quedan de SpriteFusion inteligentemente en cosas que sí nos hacen falta».
+
+### Lo que hice
+- Integré en `main` la rama de auditoría aprobada (avance directo a bdc6028), sin cambios del motor ni gasto de créditos.
