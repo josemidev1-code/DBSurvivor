@@ -4597,3 +4597,13 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Que Josemi juegue la rama y responda las 13 preguntas de `REVISION_2026-11-27.md` (sección 6.2). Después, Bloque 2: limpiar lo que promete y no hace (reliquias, cápsula roja, cápsula dorada, deseo de formas, textos de bloqueo).
+
+
+## 2026-11-29 — Codex (sesión: auditoría de animaciones y Sprite Fusion)
+
+### Lo que pidió el usuario
+- «Tengo una suscripción de SpriteFusion para animar mejor los personajes pero no sé si me dará y estoy estancado ahí»; quedan 765 créditos.
+- «Pues vamos con ello»: auditar primero la Dex y los recursos existentes, priorizar necesidades y reservar generaciones para las carencias reales, sin gastar créditos todavía.
+
+### Lo que hice
+- Abrí la rama `codex/auditoria-spritefusion` desde `main` para aislar esta tarea.
