@@ -37,6 +37,14 @@ Abrir `03 - Dex/produccion.html` (o el enlace de producción en la cabecera de l
 - Guardado local con exportación/importación JSON. Los cambios son decisiones de planificación, no modifican los sprites ni el catálogo automáticamente.
 - No hay acceso a la cuenta de Sprite Fusion. Los tres contadores de gasto son manuales.
 
+## Método de tres niveles (29 nov.)
+
+1. Recuperar secuencias existentes autorizadas y revisar tiempos/píxeles: 0 créditos.
+2. Si hay piezas propias/autorizadas, probar `herramientas/borrador_piskel.py` + Piskel para poses, impulsos y golpes sencillos: 0 créditos. Registrar «Borrador Piskel» con una ruta y nota; no entra en la cola. Ver `herramientas/GUIA_PISKEL_LOCAL.md`. No es una IA de generación a partir de una imagen plana y no se integra automáticamente.
+3. Sprite Fusion solo para una necesidad concreta de combate sin recurso ni alternativa local razonable, documentada y autorizada.
+
+Priorizar técnicas que realmente se usan, enemigos/jefes con patrones visibles y animaciones complejas que cambian la silueta. No gastar por completar casillas opcionales o por corregir tiempos de sprites ya válidos. De los 36 intentos de producción, elegirlos solo tras revisar el piloto; los 10 reintentos siguen reservados.
+
 ## Presupuesto
 
 15 créditos por intento según la documentación de Sprite Fusion de esta fecha: https://www.spritefusion.com/docs/pixel-art-generator/api/mcp
