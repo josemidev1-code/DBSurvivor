@@ -9,6 +9,10 @@ Ficha de cada personaje jugable al estilo de PMD Sprite Collab y PokéAPI. Sirve
 - **Ficha:** las 13 animaciones de cada forma, en movimiento y con su número de fotogramas. Las que faltan salen apagadas, con la guardia en su lugar. También trae las estadísticas del juego, el poder de pelea, la raza, el bando, el planeta y el comando de Piskel.
 - **API propia:** `03 - Dex/api/v1/personaje/index.json` y `03 - Dex/api/v1/personaje/<id>.json`, en JSON al estilo de PokéAPI.
 
+## Producción de animaciones
+
+Abre `produccion.html` desde la cabecera de la Dex. Separa el inventario técnico de la revisión visual; filtra acciones, registra evidencia del pack y gestiona una cola manual para invertir los 765 créditos de Sprite Fusion. No genera nada ni modifica los recursos. Las decisiones se guardan en el navegador y se pueden exportar/importar en JSON. Más detalles: `../01 - Guía y documentación/PLAN_ANIMACIONES_SPRITEFUSION.md`.
+
 ## Regenerar
 
 Hazlo después de tocar animaciones o personajes:
