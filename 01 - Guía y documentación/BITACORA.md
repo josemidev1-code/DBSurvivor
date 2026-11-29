@@ -4629,3 +4629,24 @@ ode --check.
 
 ### Lo que hice
 - Integré en `main` la rama de auditoría aprobada (avance directo a bdc6028), sin cambios del motor ni gasto de créditos.
+
+
+## 2026-11-29 — Codex (sesión: revisión visual de la guardia de Trunks)
+
+### Lo que pidió el usuario
+- «El Trunks está de cara y no me gusta que esté de cara. Quiero que esté como de perfil. Y quiero que se vea bien el juego pixel art». Quiere mejorar las animaciones, reutilizar recursos existentes antes de gastar créditos y ver las previsualizaciones en el chat.
+- «Dale»: revisar primero la guardia de Trunks y buscar poses laterales dentro de sus packs actuales.
+
+### Lo que hice
+- En la rama `codex/revision-guardia-trunks`, inspeccioné los 312 PNG de los tres packs de `trunks` (108 Base, 108 Super Saiyan, 96 variante manga), ordenados como `montar_animaciones.py`. Comprobé la limpieza de fondo y la alineación de los candidatos con el montador original.
+- Base: idle actual [0,1] (de frente a tres cuartos). Propuesta [14,77]: guardia baja hacia la derecha, piernas separadas y manos preparadas; mismos dibujos del pack. Alternativa más neutra [1,2]. Preparé una comparación GIF de inspección con los recursos existentes para el chat.
+- Super Saiyan: idle actual [10,11] (de frente a tres cuartos). Candidata [13,21] en guardia baja; comprobar el pequeño cambio de altura/pies y descartar si se nota salto. Otra posibilidad, pose de defensa #85 fija.
+- Variante manga: idle actual [74,75] cambia mucho de postura y de escala. Candidata [9,10] defensiva orientada a la derecha. Ojo: el catálogo la etiqueta Base Manga, pero el sprite de guardia actual y los candidatos son rubios; verificar la forma antes de cambiar nada.
+- No se gastaron créditos ni se dibujaron ni generaron sprites nuevos. Solo inspección de recursos que ya estaban en el proyecto.
+
+### A medias / problemas
+- Falta que Josemi acepte la orientación propuesta. No se modificó ninguna selección ni el juego publicado; no se ha verificado en partida.
+- El montador calcula el zoom global de una forma desde su idle; al sustituirlo hay que conservar el tamaño de las demás acciones y comprobar todos los clips. La procedencia/permisos de los packs siguen pendientes de verificar antes de distribuir cambios.
+
+### Siguiente paso recomendado
+- Tras aprobación, montar por separado una prueba con `previsualizar.py trunks 0`, ajustar escala para evitar cambios en ataque/vuelo y comparar dentro del juego. Después revisar el impulso (ahora usa un solo frame), combos y disparos de esta misma forma; no gastar Sprite Fusion todavía. Revisar las demás formas una a una.
