@@ -4650,3 +4650,15 @@ ode --check.
 
 ### Lo que hice
 - Decidí preparar un luchador original de prueba, sin copiar diseños ni fotogramas de los personajes o juegos existentes. Su propósito es validar el método y permanecer fuera del motor.
+
+- Creé Aster, un luchador original de prueba con siete piezas dibujadas a resolución nativa. Definí guardia, anticipación, extensión, impacto y recuperación en doce posiciones (8 imágenes distintas), con los pies anclados (a846213).
+- Guardé el proyecto editable `04 - Piskel/PILOTO_ORIGINAL/Aster_golpe.piskel` y la guía de regeneración (6b3bb26, 6ebb7eb). El generador conserva los PNG de origen y rig en la salida local.
+- Pruebas Python: cuatro correctas (96a00e2). Comprobé que el lector Piskel existente reconoce exactamente las 12 imágenes RGBA y 14 FPS. Revisé la hoja ampliada; no hay recortes ni cambios de paleta.
+- Vista GIF de prueba entregada a Josemi. 0 créditos, ningún cambio de los sprites ni motor del juego.
+
+### A medias / problemas
+- La animación es un borrador por piezas rígidas, no sustituye a un animador ni resuelve poses de celda única sin separar partes. Requiere ajustes para movimientos complejos.
+- El archivo ha pasado el lector del repositorio, pero sigue pendiente abrirlo en la interfaz real de Piskel. No se ha probado ningún recurso de terceros.
+
+### Siguiente paso recomendado
+- Que Josemi valore el GIF y apruebe el método. Si lo aprueba, fusionar la rama de Piskel y experimentar con material propio/autorizado; reservar Sprite Fusion para carencias que no sean viables localmente.
