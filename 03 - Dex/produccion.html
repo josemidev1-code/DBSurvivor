@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBSurvivor · Producción de animaciones</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0805;--panel:#21150f;--edge:#734027;--ink:#fff4e9;--muted:#bda99a;--accent:#edac51;--ok:#72dba5;--mid:#f4c65d;--bad:#f4978b;--blue:#88bfff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 0%,#342015 0,transparent 55%),var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}a{color:var(--accent)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button,.boton{padding:8px 12px;border:1px solid var(--edge);border-radius:6px;color:var(--ink);background:#302017;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:hover:not(:disabled),.boton:hover{border-color:var(--accent)}.principal{background:#ecad50;border-color:#ecad50;color:#21150f}input,select,textarea{background:#130d09;color:var(--ink);border:1px solid #65432e;border-radius:6px;padding:8px;max-width:100%}textarea{width:100%;resize:vertical}label{color:var(--muted);font-size:13px}small,.muted{display:block;color:var(--muted)}.wrap{width:min(1400px,100%);margin:auto;padding:24px}.header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.eyebrow{text-transform:uppercase;font-weight:750;letter-spacing:.11em;color:var(--accent);font-size:11px}h1{margin:5px 0;font-size:clamp(25px,4vw,38px);line-height:1.15}h2{font-size:17px;margin:0 0 10px}h3{margin:0;font-size:16px}.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.stat strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.04em}.stat small{font-size:12px}.budget{margin-top:12px;display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.budget strong{font-size:28px}.bar{height:8px;border-radius:6px;background:#4b3326;overflow:hidden;margin:10px 0}.bar div{height:100%;background:var(--ok)}.gastos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.gastos label{display:block}.gastos input{width:100%;margin-top:3px}.nota{font-size:12px;color:var(--muted)}.tools{margin:12px 0}.filtros{display:grid;grid-template-columns:2fr 1.2fr 1.3fr 1fr 1.15fr auto;gap:8px;align-items:end}.filtros label{display:flex;flex-direction:column;gap:4px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}.tabla{overflow:auto;padding:0}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th{background:#2c1b12;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}td,th{padding:10px 9px;border-bottom:1px solid #4c3224}td strong{font-size:14px}.seleccionada{background:#3b2a1a}.tag{display:inline-block;border:1px solid #65432e;white-space:nowrap;border-radius:4px;padding:3px 6px;font-size:11px}.tecnico-falta,.rev-sin_material,.prioridad-alta{color:var(--bad)}.tecnico-quieta,.rev-mejorable,.prioridad-media{color:var(--mid)}.tecnico-animada,.rev-correcta{color:var(--ok)}.rev-en_pack{color:var(--blue)}.rev-sin_revisar,.rev-no_aplica,.prioridad-baja{color:var(--muted)}.mini{padding:5px 8px}.pagination{display:flex;justify-content:space-between;align-items:center;padding:10px;gap:8px}.detail{position:sticky;top:12px;min-width:0;scroll-margin-top:16px}.detail label.field{display:flex;flex-direction:column;gap:4px;margin-top:12px}.detail select{width:100%}.source{overflow-wrap:anywhere;background:#130d09;padding:8px;border-radius:6px;font-size:12px;margin:8px 0}.check{display:flex;gap:8px;align-items:flex-start;margin:10px 0;color:var(--ink)}.check input{margin-top:4px}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions>*{flex:1}.backup{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.backup label{cursor:pointer}#aviso{color:var(--accent);min-height:1.5em;margin:10px 0}.legend{display:flex;gap:8px;flex-wrap:wrap}.legend .tag{white-space:normal}code{font-size:11px;overflow-wrap:anywhere}.line{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}[hidden]{display:none!important}
+@media(max-width:1100px){.filtros{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:minmax(0,1fr) 290px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){.wrap{padding:14px}.layout,.budget{grid-template-columns:1fr}.detail{position:static}.filtros{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}table{min-width:650px}.pagination{position:sticky;left:0}.header{align-items:flex-start}.card{padding:12px}.tabla{padding:0}}
+@media(max-width:450px){.filtros{grid-template-columns:1fr}.gastos{grid-template-columns:1fr}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="header"><div><div class="eyebrow">DBSurvivor / Dex</div><h1>Producción de animaciones</h1><div class="muted">Revisar, recuperar, corregir y solo después generar.</div></div><a class="boton" href="index.html">Volver a la Dex</a></header>
+<div class="stats" aria-label="Resumen de la auditoría">
+  <div class="card stat"><small>Acciones catalogadas</small><strong id="contador-total">—</strong></div>
+  <div class="card stat"><small>Sin asignar / quietas</small><strong id="contador-pendientes">—</strong></div>
+  <div class="card stat"><small>Revisiones manuales</small><strong id="contador-revisadas">0</strong></div>
+  <div class="card stat"><small>Encontradas en packs</small><strong id="contador-recuperables">0</strong></div>
+  <div class="card stat"><small>No encontradas tras revisar</small><strong id="contador-sinmaterial">0</strong></div>
+</div>
+<p class="nota" id="origen"></p>
+<section class="card budget" aria-label="Presupuesto">
+ <div><div class="eyebrow">Sprite Fusion · presupuesto manual</div><strong id="saldo">765 / 765</strong><small id="gasto-total">0 créditos registrados</small><div class="bar"><div id="saldo-bar" style="width:100%"></div></div><p class="nota">15 créditos por intento. Este panel no consulta tu cuenta, no genera animaciones ni cobra. Actualiza el gasto cuando hagas generaciones reales.</p></div>
+ <div><h2>Distribución de 51 intentos</h2><div class="gastos">
+ <label for="gasto-pruebas">Pruebas · 5 máx.<input type="number" id="gasto-pruebas" min="0" max="5" step="1" value="0"></label>
+ <label for="gasto-produccion">Producción · 36 máx.<input type="number" id="gasto-produccion" min="0" max="36" step="1" value="0"></label>
+ <label for="gasto-reintentos">Reintentos · 10 máx.<input type="number" id="gasto-reintentos" min="0" max="10" step="1" value="0"></label>
+ </div><div id="cola-total">0 / 36 tareas</div><p class="nota">La cola solo admite carencias documentadas con recursos propios o cuya licencia permita el uso y la animación. No confundir una pose sin asignar con una pose inexistente.</p></div>
+</section>
+<section class="tools" aria-label="Filtros de auditoría">
+  <div class="filtros">
+  <label>Buscar<input id="busqueda" type="search" placeholder="Personaje, forma o pack"></label>
+  <label>Acción<select id="accion"><option value="">Todas</option></select></label>
+  <label>Revisión<select id="estado"><option value="">Todas</option></select></label>
+  <label>Prioridad<select id="prioridad"><option value="">Todas</option></select></label>
+  <label>Estado en Dex<select id="tecnico"><option value="pendiente">Sin asignar / quieta</option><option value="">Todos</option><option value="animada">Asignada</option><option value="quieta">1 fotograma</option><option value="falta">Sin asignar</option></select></label>
+  <button id="reiniciar-filtros">Limpiar</button>
+  </div>
+  <div class="backup"><button id="exportar">Exportar copia JSON</button><label class="boton" for="importar">Importar copia<input type="file" id="importar" accept=".json,application/json" style="width:1px;height:1px;opacity:0;position:absolute"></label><small id="persistencia"></small></div>
+  <div id="aviso" role="status" aria-live="polite"></div>
+</section>
+<section class="layout">
+ <div class="card tabla">
+  <div class="pagination"><span id="resultados"></span><div><button id="prev" aria-label="Página anterior">Anterior</button> <button id="next" aria-label="Página siguiente">Siguiente</button></div></div>
+  <table><thead><tr><th>Personaje / forma</th><th>Acción</th><th>En Dex</th><th>Revisión</th><th>Prioridad</th><th>Acción</th></tr></thead><tbody id="filas"></tbody></table>
+ </div>
+ <aside class="card detail">
+  <div id="vacio"><h2>Flujo de trabajo</h2><p>Selecciona una tarea para ver su pack y abrir la animación en la Dex.</p><ol><li>Compara la secuencia con el pack original.</li><li>Marca el resultado visual y apunta qué fotogramas sirven.</li><li>Recupera o corrige primero.</li><li>Solo encola una carencia comprobada y autorizada.</li></ol><small>Las prioridades automáticas son orientativas. Una variante que no usa el personaje se puede marcar «No necesaria».</small></div>
+  <div id="detalle" hidden>
+   <div class="eyebrow">Revisión individual</div><h2 id="titulo-tarea" tabindex="-1"></h2><p id="nombre-tarea"></p>
+   <div class="source"><small>Pack de origen</small><span id="pack"></span></div>
+   <a id="dex-enlace" class="boton" href="index.html">Ver animación en Dex</a>
+   <p class="nota">Revisar localmente: <code id="comando"></code></p>
+   <form id="form-revision">
+    <label class="field">Resultado visual<select id="revision-estado"></select></label>
+    <label class="field">Prioridad<select id="revision-prioridad"><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></label>
+    <label class="field">Evidencia / fotogramas<textarea id="nota" rows="4" maxlength="600" placeholder="Qué se ha revisado, números de fotograma, problemas…"></textarea></label>
+    <label class="check"><input id="autorizado" type="checkbox">Tengo permiso para utilizar y modificar el material de partida.</label>
+    <label class="check"><input id="cola" type="checkbox">Reservar un intento de producción (15 créditos).</label><small id="cola-ayuda"></small>
+    <div class="line actions"><button class="principal" type="submit">Guardar revisión</button><button type="button" id="registrar-intento">Registrar intento</button></div>
+   </form>
+  </div>
+ </aside>
+</section>
+<p class="nota">La clasificación visual no se puede deducir solo del número de fotogramas. Una guardia o un vuelo inmóvil puede ser adecuado; los estados de la Dex se muestran por separado. Si abres el HTML con doble clic y tu navegador no guarda localmente, exporta la copia antes de cerrar.</p>
+</main>
+<script src="datos.js"></script>
+<script src="produccion.js"></script>
+</body>
+</html>
