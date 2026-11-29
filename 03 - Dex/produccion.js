@@ -3,7 +3,7 @@
   'use strict';
   const ESTADOS = {
     sin_revisar:'Sin revisar', correcta:'Correcta', mejorable:'Mejorable',
-    en_pack:'Encontrada en pack', sin_material:'No encontrada tras revisar', no_aplica:'No necesaria'
+    en_pack:'Encontrada en pack', borrador_local:'Borrador Piskel', sin_material:'No encontrada tras revisar', no_aplica:'No necesaria'
   };
   const PRIORIDADES = { alta:'Alta', media:'Media', baja:'Baja' };
   const PRIORIDAD = {attack:'alta',kick:'alta',ki:'alta',move:'alta',beam:'alta',
@@ -41,7 +41,7 @@
       const r=s.revisiones[t.id];
       if(!r||!has(ESTADOS,r.estado)||!has(PRIORIDADES,r.prioridad)||typeof r.nota!=='string') throw Error('Revisión inválida: '+t.id);
       const nota=r.nota.trim().slice(0,600);
-      if(['en_pack','sin_material','mejorable'].includes(r.estado)&&!nota) throw Error('Falta evidencia: '+t.id);
+      if(['en_pack','borrador_local','sin_material','mejorable'].includes(r.estado)&&!nota) throw Error('Falta evidencia: '+t.id);
       const rr={estado:r.estado,prioridad:r.prioridad,nota,autorizado:r.autorizado===true,cola:r.cola===true};
       if(!apta(rr))rr.cola=false;
       out.revisiones[t.id]=rr;
@@ -60,7 +60,7 @@
     return {...s,revisiones:{...s.revisiones,[t.id]:r}};
   }
   function resumen(ts,s) {
-    const out={total:ts.length,asignadas:0,quietas:0,faltan:0,revisadas:0,recuperables:0,sinMaterial:0};
+    const out={total:ts.length,asignadas:0,quietas:0,faltan:0,revisadas:0,recuperables:0,locales:0,sinMaterial:0};
     for(const t of ts) {
       if(t.tecnico==='animada')out.asignadas++;
       else if(t.tecnico==='quieta')out.quietas++;
@@ -68,6 +68,7 @@
       const r=revision(t,s);
       if(r.estado!=='sin_revisar')out.revisadas++;
       if(r.estado==='en_pack')out.recuperables++;
+      if(r.estado==='borrador_local')out.locales++;
       if(r.estado==='sin_material')out.sinMaterial++;
     }
     return out;
@@ -107,6 +108,7 @@
     $('contador-pendientes').textContent=r.faltan+r.quietas;
     $('contador-revisadas').textContent=r.revisadas;
     $('contador-recuperables').textContent=r.recuperables;
+    $('contador-locales').textContent=r.locales;
     $('contador-sinmaterial').textContent=r.sinMaterial;
     $('saldo').textContent=b.saldo+' / 765';
     $('gasto-total').textContent=b.creditos+' créditos registrados · '+b.usadas+' intentos';
@@ -154,7 +156,7 @@
     $('revision-prioridad').value=r.prioridad;
     $('nota').value=r.nota;$('autorizado').checked=r.autorizado;
     $('cola').checked=r.cola;$('cola').disabled=!apta(r);
-    $('cola-ayuda').textContent=apta(r)?'La cola reserva 15 créditos por tarea. No genera nada automáticamente.':'Solo se puede encolar si la búsqueda se documentó y el material está autorizado.';
+    $('cola-ayuda').textContent=apta(r)?'La cola reserva 15 créditos por tarea. No genera nada automáticamente.':'Solo encola después de revisar el pack y descartar una solución local razonable, con evidencia y derechos.';
     $('detalle').dataset.id=t.id;
   }
   $('filas').addEventListener('click',e=>{
