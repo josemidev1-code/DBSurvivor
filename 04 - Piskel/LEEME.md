@@ -9,3 +9,6 @@ y un `LEEME_PISKEL.md` con los pasos para ese personaje.
 3. Devuélvelo al juego con `python herramientas/importar_piskel.py` (los pasos exactos están en el `LEEME_PISKEL.md` de cada carpeta).
 
 Todo esto se regenera con `python herramientas/exportar_piskel_lote.py <personaje>`.
+
+## Nuevo flujo de borradores (independiente)
+Para crear prototipos con piezas PNG propias o autorizadas, ver `../herramientas/GUIA_PISKEL_LOCAL.md`. El antiguo importador sigue siendo exclusivo de los fotogramas originales; los borradores no entran automáticamente en el juego.
