@@ -4629,3 +4629,15 @@ ode --check.
 
 ### Lo que hice
 - Integré en `main` la rama de auditoría aprobada (avance directo a bdc6028), sin cambios del motor ni gasto de créditos.
+
+- Creé `herramientas/borrador_piskel.py` con capas PNG, pivotes, poses clave, interpolación entera y vecino más próximo; produce proyecto, hoja, GIF, tiras por pieza y manifiesto (commit 3a7cc02). No toca los sprites ni el motor, ni reutiliza material de un juego existente en la demo.
+- Prueba original geométrica de ocho fotogramas, inspeccionada a escala ampliada. Tres pruebas Python pasan: interpolación, formato Piskel, paleta, rutas y alpha parcial (20c3f58). Guía de uso (3444ace).
+- Añadí «Borrador Piskel» a producción de la Dex, con evidencia obligatoria y sin reserva de créditos; pruebas Node y sintaxis correctas (8f292b7, c218c7e, ed1055b).
+
+### A medias / problemas
+- El flujo necesita piezas PNG separadas y poses clave: no inventa partes ocultas ni convierte automáticamente una imagen plana en un ataque completo. El archivo generado se debe probar en el editor real y pulir.
+- El importador original solo acepta huellas de sprites ya exportados. No se ha modificado ni se ha añadido un importador de nuevos píxeles; integrar un sprite propio o autorizado requiere revisión independiente y aprobación.
+- No se ha creado ninguna animación de personaje del juego ni usado Sprite Fusion. Saldo comunicado por Josemi: 765 créditos.
+
+### Siguiente paso recomendado
+- Validar el flujo de Piskel con una pieza original o autorizada, comprobarlo en el navegador y fusionar esta rama cuando Josemi dé el visto bueno. Priorizar la recuperación y las soluciones locales; después elegir el piloto de máximo 5 generaciones.
