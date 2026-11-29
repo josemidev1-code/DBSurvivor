@@ -38,6 +38,8 @@ Cada carpeta principal tiene un `LEEME.md` que explica qué hay dentro.
 
 ## Cómo está ahora (05/11/2026)
 
+- **29 nov. (rama `codex/piskel-local`, pendiente de integrar):** herramienta local `herramientas/borrador_piskel.py` para crear borradores `.piskel` a partir de piezas PNG autorizadas y poses clave, sin créditos. Guía `herramientas/GUIA_PISKEL_LOCAL.md`. No cambia el motor ni importa los borradores al juego.
+
 - **29 nov. (rama `codex/auditoria-spritefusion`, integrada en `main`):** auditoría de producción de animaciones desde la Dex, con 374 acciones sin asignar o quietas, revisión manual y presupuesto de 765 créditos de Sprite Fusion sin consumir. Ver `03 - Dex/produccion.html` y `01 - Guía y documentación/PLAN_ANIMACIONES_SPRITEFUSION.md`. No se tocó el motor ni los sprites.
 
 - **27 nov. (rama `arreglos-bloque1`, ya en `main`):** revisión completa en `01 - Guía y documentación/REVISION_2026-11-27.md` (38 fallos, 13 decisiones para Josemi y hoja de ruta en 11 bloques). Bloque 1 hecho: la fusión ya no congela el juego, los mapas con un élite en el hueco del jefe se pueden ganar, el guardado ya no pierde datos al recargar, las bolas grandes estallan una vez, la tecla mantenida no acorta recargas ni elige cartas, y el cuerpo a cuerpo ya no da invulnerabilidad sin fin (provisional). Comprobaciones: 9 de 10 en verde; `comprobar_formas` espera la decisión sobre el deseo de transformación.
