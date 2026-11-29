@@ -4650,3 +4650,13 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Tras aprobación, montar por separado una prueba con `previsualizar.py trunks 0`, ajustar escala para evitar cambios en ataque/vuelo y comparar dentro del juego. Después revisar el impulso (ahora usa un solo frame), combos y disparos de esta misma forma; no gastar Sprite Fusion todavía. Revisar las demás formas una a una.
+
+
+## 2026-11-29 — Codex (sesión: piloto Piskel + Sprite Fusion)
+
+### Lo que pidió el usuario
+- «Mejor usa Piskel, autorizo a que gastes los créditos pero como referencia ponle los personajes que tenemos ya en el juego y ponle que haga movimientos de ataques del juego y los básicos conforme está hecho el juego».
+
+### Lo que hice
+- Confirmé que Piskel es el editor gratuito y que Sprite Fusion es la herramienta de generación de pago (15 créditos por animación según su documentación MCP). No hay conexión autenticada disponible en esta sesión; no se hizo ninguna generación ni gasto.
+- Comprobé el repertorio de Trunks en el código del juego, `SIGS.trunks`: `kiblast`, `tsword`, `burning`, `finishbuster`, `heatdome`, `masenko`. El motor ya acepta clips específicos `Tecnica_ID` y calcula tiempos de impacto; no hay que mezclar las técnicas con un clip genérico al preparar referencias.
