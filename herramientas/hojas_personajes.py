@@ -25,6 +25,32 @@ GRUPOS = {
 }
 
 
+SAGA = {'00_Dragon_Ball_Z': 'Dragon Ball Z', '01_Dragon_Ball_Super': 'Dragon Ball Super', '02_GT': 'GT', '03_Daima': 'Daima',
+        '04_Heroes_y_videojuegos': 'Heroes / videojuegos', '05_Fanmade_y_alternativos': 'Fanmade', '07_Personajes_sin_saga_concreta': 'Sin saga',
+        '09_Packs_mixtos_por_revisar': 'Pack mixto'}
+AUTORES = [(r'andr[eé]s(ito)?(\s*gamen(\s*anim\w*)?)?\b', 'Andrés Gamen'), (r'\bswl\s*\+?', 'estilo SWL'), (r'\bulsw\b', 'estilo ULSW'), (r'\blsw\b', 'estilo LSW'),
+           (r'\bdbfz\b', 'estilo FighterZ'), (r'strice12', 'Strice12')]
+SIGLAS = {'ssj': 'SSJ', 'ui': 'UI', 'mui': 'MUI', 'dbs': 'DBS', 'dbz': 'DBZ', 'gt': 'GT', 'hd': 'HD', 'tdp': 'TdP', 'exe': 'EXE', 'v1': 'v1', 'v2': 'v2', 'v3': 'v3'}
+
+
+def titulo(nombre):
+    """Nombre legible de una hoja: «Goku SSJ3 · Saga Majin Buu» y aparte el autor o estilo."""
+    m = re.match(r'^(\d+)_(.*)$', nombre)
+    num, t = (m.group(1), m.group(2)) if m else ('', nombre)
+    autor = []
+    for pat, nom in AUTORES:
+        if re.search(pat, t, re.I):
+            autor.append(nom)
+            t = re.sub(pat, ' ', t, flags=re.I)
+    t = re.sub(r'(?i)\b(by|hecho por|sprites?|sprite hd|mejorado|new versi[oó]n|animaci[oó]ns?|animations)\b', ' ', t)
+    t = re.sub(r'[✓👍()\[\]]', ' ', t).replace('.', ' ')
+    partes = [x.strip(' -_') for x in re.split(r',', t) if x.strip(' -_')]
+    def bonito(x):
+        return ' '.join(SIGLAS.get(w.lower(), w.upper() if re.match(r'(?i)^ssj\d*$', w) else w.capitalize() if w.isupper() or w.islower() else w) for w in x.split())
+    partes = [bonito(x) for x in partes if x.strip()]
+    return ' · '.join(partes) or nombre, num, ', '.join(autor)
+
+
 def packs_de(pj):
     inc, exc = GRUPOS[pj]
     out = []
@@ -92,7 +118,9 @@ def main():
             img = f'hojas/{pj}/{k:03d}.png'
             trabajos.append((rel, ims, os.path.join(DEX, img)))
             partes = rel.split('/')
-            lista.append({'id': f'{pj}_{k:03d}', 'ruta': 'sprites/' + rel, 'nombre': partes[-1], 'saga': partes[0],
+            tit, num, autor = titulo(partes[-1])
+            lista.append({'id': f'{pj}_{k:03d}', 'codigo': f'{pj.upper()} #{k + 1}', 'titulo': tit, 'num': num, 'autor': autor,
+                          'sagaNombre': SAGA.get(partes[0], partes[0]), 'ruta': 'sprites/' + rel, 'nombre': partes[-1], 'saga': partes[0],
                           'n': len(ims), 'cell': cell, 'cols': cols, 'rows': rows, 'img': img, 'uso': uso.get(rel, [])})
         todo[pj] = lista
         print(pj, len(lista), 'hojas', sum(x['n'] for x in lista), 'fotogramas', flush=True)

@@ -324,7 +324,9 @@ function hojaCard(p,h){
   const e=ELEC[h.id]||{},sel=e.sel||{},dis=DBH?'':'disabled';
   const formas=[['','Usar para… (sin elegir)'],...p.formas.map(f=>['f'+f.n,'Forma '+f.nombre]),['nueva','Forma nueva (dímela en la nota)'],['movs','Solo para sacar movimientos o ataques']];
   return `<article class="hojaC ${e.voto||''}" data-h="${h.id}">
-    <h3>${esc(h.nombre)}</h3><span class="ruta">${esc(h.ruta)} · ${h.n} fotogramas</span>
+    <h3>${esc(h.codigo||'')} · ${esc(h.titulo||h.nombre)}</h3>
+    <span class="desc" style="margin:0">${esc(h.sagaNombre||'')}${h.autor?' · '+esc(h.autor):''}${h.num?' · hoja nº '+esc(h.num):''} · ${h.n} fotogramas</span>
+    <span class="ruta">${esc(h.ruta)}</span>
     <div class="chipsH">${h.uso.length?h.uso.map(u=>`<span>EN EL JUEGO: ${esc(u.txt.toUpperCase())}</span>`).join(''):'<span class="no">NO SE USA EN EL JUEGO</span>'}</div>
     <div class="voto">${[['gusta','ME GUSTA'],['nogusta','NO ME GUSTA'],['eliminar','ELIMINAR HOJA']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${e.voto===v}" ${dis}>${t}</button>`).join('')}
       <button data-abrir aria-expanded="false">ABRIR PARA ELEGIR FOTOGRAMAS</button></div>
@@ -339,7 +341,7 @@ function celdas(p,h,box){
   for(const[l,v]of Object.entries(sel))v.forEach((i,k)=>{lab[i]=[l,k+1]});
   const c=h.cell,st=c+2;
   box.innerHTML=`<div class="celdas" style="grid-template-columns:repeat(${h.cols},${c}px)">${Array.from({length:h.n},(_,i)=>{const L=lab[i],u=us[i];
-    return `<button class="celda ${u?'usado':''}" data-i="${i}" title="Fotograma ${i}${u?' · en el juego: '+esc(u.join(', ')):''}${L?' · '+esc(L[0])+' #'+L[1]:''}" style="width:${c}px;height:${c}px;background-image:url('${esc(h.img)}');background-position:-${2+(i%h.cols)*st}px -${2+Math.floor(i/h.cols)*st}px;${L?'--c:'+color(L[0]):''}"><b>${i}</b>${L?`<i>${esc(corto(L[0]))} ${L[1]}</i>`:''}</button>`}).join('')}</div>`;
+    return `<button class="celda ${u?'usado':''}" data-i="${i}" title="${esc(h.codigo||'')} · fotograma ${i}${u?' · en el juego: '+esc(u.join(', ')):''}${L?' · '+esc(L[0])+' #'+L[1]:''}" style="width:${c}px;height:${c}px;background-image:url('${esc(h.img)}');background-position:-${2+(i%h.cols)*st}px -${2+Math.floor(i/h.cols)*st}px;${L?'--c:'+color(L[0]):''}"><b>${i}</b>${L?`<i>${esc(corto(L[0]))} ${L[1]}</i>`:''}</button>`}).join('')}</div>`;
 }
 let prevs=[];
 function previews(p){prevs=[];const H=(window.DEX_HOJAS||{})[p.id]||[];
