@@ -20,6 +20,7 @@ def main(out):
     h = h.replace('<meta name="viewport" content="width=device-width,initial-scale=1">\n', '')
     h = h.replace('</head>\n<body>\n', '').replace('</body>\n</html>', '').replace('</body>', '')
     h = re.sub(r'<a href="produccion.html"[^>]*>.*?</a>', '', h)
+    h = h.replace('<script src="datos.js"></script>', '<script>window.DEX_WEB=1</script>\n<script src="datos.js"></script>', 1)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
     for f in ('datos.js', 'gifs.js', 'hojas.js'):
         shutil.copy(os.path.join(DEX, f), out)

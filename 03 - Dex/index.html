@@ -289,7 +289,7 @@ function extra(p,f){
     :'<p class="desc">Aún sin grabar. Vamos poco a poco: de momento están Goku, Vegeta, Gohan, Piccolo y Krilin.</p>';
   const tra=g?(g.formas.length?`<div class="gifs">${g.formas.map(t=>`<figure class="gif ${t.n===f.n?'aqui':''}"><img src="${esc(t.gif)}" alt="Transformación en ${esc(t.nombre)}" loading="lazy"><figcaption>${esc(t.desde)} → ${esc(t.nombre)}${t.n<=4?`<small>En partida: al llegar al nivel ${[0,10,20,30,40][t.n]}</small>`:'<small>Solo con el deseo de Shenron (no se alcanza subiendo de nivel)</small>'}</figcaption></figure>`).join('')}</div>`:'<p class="desc">No tiene transformaciones.</p>'):'';
   const fotos=f.fotos||[],usados=Object.keys(f.usos||{}).length;
-  const pack=f.packDir?`<p class="desc">Pack: <b>${esc(f.packDir.split('/').pop())}</b><br><small>sprites/${esc(f.packDir.replace(/^sprites\//,''))}</small><br>${fotos.length} fotogramas · ${usados} usados en el juego (borde verde) · ${fotos.length-usados} sin usar</p>
+  const pack=window.DEX_WEB&&!(window.PACKS_ONLINE||{})[f.packDir]?'<p class="desc">Los sprites originales de este personaje aún no están en la versión web: vamos poco a poco.</p>':f.packDir?`<p class="desc">Pack: <b>${esc(f.packDir.split('/').pop())}</b><br><small>sprites/${esc(f.packDir.replace(/^sprites\//,''))}</small><br>${fotos.length} fotogramas · ${usados} usados en el juego (borde verde) · ${fotos.length-usados} sin usar</p>
     <div class="opc"><button data-solo aria-pressed="false">VER SOLO LOS SIN USAR</button></div>
     <div class="fotos">${fotos.map((n,i)=>{const u=(f.usos||{})[i];return `<figure class="foto ${u?'usado':'libre'}" title="${esc(n)}"><span class="n">${i}</span><img src="${fotoSrc(f,i,n)}" alt="" loading="lazy"><figcaption>${u?esc(u.join(', ')):''}</figcaption></figure>`}).join('')}</div>`
     :'<p class="desc">No se ha encontrado el pack.</p>';
@@ -352,13 +352,13 @@ function pintarHojas(p){
   const box=document.getElementById('hojasLista');if(!box)return;const H=(window.DEX_HOJAS||{})[p.id]||[];
   const ok=h=>{const e=ELEC[h.id]||{};if(filtroH==='usadas')return h.uso.length>0;if(filtroH==='marcadas')return !!(e.voto||e.forma||Object.values(e.sel||{}).some(v=>v.length));
     if(filtroH==='gusta')return e.voto==='gusta';if(filtroH==='eliminar')return e.voto==='eliminar';return true};
-  const orden=[...H].sort((a,b)=>(b.uso.some(u=>u.h===p.id)-a.uso.some(u=>u.h===p.id))||(b.uso.length>0)-(a.uso.length>0));
+  const rk=h=>{const k=p.formas.findIndex(f=>f.packDir===h.ruta);return k>=0?k:h.uso.some(u=>u.h===p.id)?50:h.uso.length?60:70};const orden=[...H].sort((a,b)=>rk(a)-rk(b));
   const abiertas=new Set([...box.querySelectorAll('.hojaC.abierta')].map(x=>x.dataset.h));
   box.innerHTML=orden.filter(ok).map(h=>hojaCard(p,h)).join('')||'<p class="desc">Ninguna hoja con este filtro.</p>';
   box.querySelectorAll('.hojaC').forEach(card=>{const h=H.find(x=>x.id===card.dataset.h),rej=card.querySelector('.rej');
-    const abrir=()=>{card.classList.add('abierta');card.querySelector('[data-abrir]').setAttribute('aria-expanded','true');celdas(p,h,rej)};
+    const bA=card.querySelector('[data-abrir]');const abrir=()=>{card.classList.add('abierta');bA.setAttribute('aria-expanded','true');bA.textContent='CERRAR';celdas(p,h,rej)};
     if(abiertas.has(h.id))abrir();
-    card.querySelector('[data-abrir]').onclick=e=>{if(card.classList.contains('abierta')){card.classList.remove('abierta');e.target.setAttribute('aria-expanded','false');rej.innerHTML=`<img src="${esc(h.img)}" alt="">`}else abrir()};
+    card.querySelector('[data-abrir]').onclick=e=>{if(card.classList.contains('abierta')){card.classList.remove('abierta');bA.setAttribute('aria-expanded','false');bA.textContent='ABRIR PARA ELEGIR FOTOGRAMAS';rej.innerHTML=`<img src="${esc(h.img)}" alt="">`}else abrir()};
     rej.onclick=ev=>{const b=ev.target.closest('.celda');if(!b||!DBH)return;const i=+b.dataset.i,e=ELEC[h.id]||{},sel=JSON.parse(JSON.stringify(e.sel||{}));
       let quitado=false;for(const l in sel){const k=sel[l].indexOf(i);if(k>=0){sel[l].splice(k,1);quitado=(l===pinta)}}
       if(!quitado)(sel[pinta]=sel[pinta]||[]).push(i);for(const l in sel)if(!sel[l].length)delete sel[l];
