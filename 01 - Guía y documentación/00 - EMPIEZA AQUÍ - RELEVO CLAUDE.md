@@ -1,6 +1,32 @@
 # Empieza aquí — Relevo para Claude
 
-## >>> SIGUIENTE SESIÓN (dejado el 28 nov. 2026): HAZ ESTO PRIMERO <<<
+## >>> SIGUIENTE SESIÓN (dejado el 2 dic. 2026): TRABAJAR A GOKU <<<
+
+**Qué quiere Josemi ahora:** trabajar los personajes uno a uno, empezando por **Goku**: elegir de qué hoja de sprites sale cada transformación, y con qué fotogramas se hace cada movimiento y ataque, para que en el juego quede bien. Después, igual con el resto, y los mapas uno a uno empezando por Kame House. Conservar todos los personajes. Más adelante: más variedad de enemigos, subir de nivel demasiado fácil, mejoras genéricas y supervivencia imposible al final.
+
+**Dónde está el trabajo**
+- Rama `claude/awesome-mendel-v0i8ia` (aún **no** está en `main`). Si la sesión empieza en otra rama, trae esa: `git fetch origin claude/awesome-mendel-v0i8ia`.
+- **Dex web con guardado** (la usa Josemi para elegir): https://claude.ai/artifact/USnYUW5MA85vz1BWsv9q5h. Se actualiza publicando en ese `url`. Lee sus elecciones con la herramienta ArtifactData (`url` de arriba):
+  - colección `hojas`, documento `<pj>_<nnn>` (p. ej. `goku_026`) = `{voto: gusta|nogusta|eliminar, forma: 'f0'…|'nueva'|'movs', nota, sel: {marca: [índices de fotograma en orden]}}`.
+  - colección `peticiones`, documento `<pj>` = `{texto}`.
+  - Las marcas son las animaciones de la Dex (Guardia, Moverse, Puñetazos, Patadas, Ki, Poder/aura, Daño, Muerte, Combo 2, Combo 3, Patada 2, Rayo, Brazos arriba), más Embestida, Retrato, Pose inicial y `Técnica: <nombre>`.
+- **Código de fotograma** que ve Josemi: fila-letra + columna (a1, a2… b1…) según la rejilla de cada hoja (`cols` en `03 - Dex/hojas.js`). Índice = fila×cols + (columna−1). El índice es el mismo que usan `herramientas/animaciones/*.json` (orden natural de los PNG del pack, `montar_animaciones.frames_del_pack`).
+- **Hojas por personaje:** `python herramientas/hojas_personajes.py goku vegeta gohan piccolo krilin` → `03 - Dex/hojas.js` (en git) y `03 - Dex/hojas/` (rejillas PNG, **fuera de git**: regenéralas, unos 10 min). Nombre legible y número por personaje (`GOKU #27`). Goku: 91 hojas.
+- **GIF de técnicas y transformaciones** del juego real: `python -m http.server 8765` + `node herramientas/grabar_gifs_dex.cjs <ids>` + `python herramientas/generar_gifs_dex.py`.
+- **Montar la Dex web:** `python herramientas/dex_web.py <carpeta>` y publicar `index.html` con `files` (mapa en `<carpeta>/../dex_files.json`) y `root`.
+
+**Goku hoy en el juego** (`HDEF.goku.forms`): BASE (pack 215, DBS Broly, = GOKU #27), SUPER SAIYAN (220), SUPER SAIYAN 2 (055), SUPER SAIYAN 3 (147), SSJ BLUE (141). Las formas 5-9 (UI SEÑAL, UI DOMINADO, SSJ4 GT, KAIOKEN, SSJ DIOS) se copian de otros Goku (`ah.goku[5]=…` en `script.js`, cerca de la línea 7670) y **solo se alcanzan con el deseo de Shenron, que está roto**: en partida normal no se ven (FORM_LV = 0/10/20/30/40).
+
+**Ya decidido por Josemi**
+- Goku empieza la partida en Kame House con la **pose del bastón Nyoibo: GOKU #27 · e11** (índice 66 del pack 215). Ya marcado en la Dex web. **Falta meterlo en el juego.**
+- Las hojas marcadas «eliminar» no se borran sin su confirmación.
+- Prefiere decidir él: enséñale opciones. Para que las formas queden coherentes, conviene usar hojas del mismo autor o estilo (Andrés Gamen es el más numeroso).
+
+**Primer paso:** lee las elecciones de Goku en la Dex web (`hojas` con `pj == goku` y `peticiones/goku`), resume a Josemi lo que ha marcado y lo que falta, y pásalo a `herramientas/animaciones/*.json` (regenera con las herramientas de `herramientas/GUIA_ANIMACIONES.md`). Revisa visualmente y graba GIF nuevos para que lo valore.
+
+---
+
+## Relevo anterior (28 nov. 2026)
 
 **Objetivo de Josemi:** «quiero hacer como PokéSurvivor pero de Dragon Ball» y «vamos a mejorar el juego al máximo». Coge de PokéSurvivor las mecánicas y lo que lo hace divertido, no su aspecto ni su código: menús y HUD con estilo propio de Dragon Ball.
 
