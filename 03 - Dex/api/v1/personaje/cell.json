@@ -50,7 +50,143 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/021_Cell Imperfeito"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/021_Cell Imperfeito",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/021_Cell Imperfeito",
+   "fotos": [
+    "Cell 1.png",
+    "Cell 2.png",
+    "Cell 3.png",
+    "Cell 4.png",
+    "Cell 5.png",
+    "Cell 6.png",
+    "Cell 7.png",
+    "Cell 8.png",
+    "Cell 9.png",
+    "Cell 10.png",
+    "Cell 11.png",
+    "Cell 12.png",
+    "Cell 13.png",
+    "Cell 14.png",
+    "Cell 15.png",
+    "Cell 16.png",
+    "Cell 17.png",
+    "Cell 18.png",
+    "Cell 19.png",
+    "Cell 20.png",
+    "Cell 21.png",
+    "Cell 22.png",
+    "Cell 23.png",
+    "Cell 24.png",
+    "Cell 25.png",
+    "Cell 26.png",
+    "Cell 27.png",
+    "Cell 28.png",
+    "Cell 29.png",
+    "Cell 30.png",
+    "Cell 31.png",
+    "Cell 32.png",
+    "Cell 33.png",
+    "Cell 34.png",
+    "Cell 35.png",
+    "Cell 36.png",
+    "Cell 37.png",
+    "Cell 38.png",
+    "Cell 39.png",
+    "Cell 40.png",
+    "Cell 41.png",
+    "Cell 42.png",
+    "Cell 43.png",
+    "Cell 44.png",
+    "Cell 45.png",
+    "Cell 46.png",
+    "Cell 47.png",
+    "Cell 48.png",
+    "Cell 49.png",
+    "Cell 50.png",
+    "Cell 51.png",
+    "Cell 52.png",
+    "Cell 53.png",
+    "Cell 54.png",
+    "Cell 55.png",
+    "Cell 56.png",
+    "Cell 57.png",
+    "Cell 58.png",
+    "Cell 59.png",
+    "Cell 60.png",
+    "Cell 61.png",
+    "Cell 62.png",
+    "Cell 63.png",
+    "Cell 64.png"
+   ],
+   "usos": {
+    "9": [
+     "Combo 2"
+    ],
+    "10": [
+     "Combo 2"
+    ],
+    "11": [
+     "Combo 3"
+    ],
+    "12": [
+     "Combo 3",
+     "Brazos arriba"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "30": [
+     "Rayo",
+     "Ki"
+    ],
+    "31": [
+     "Rayo",
+     "Ki"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "27": [
+     "Poder/aura"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "17": [
+     "Daño"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +220,165 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/022_Cell Semi Perfeito"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/022_Cell Semi Perfeito",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/022_Cell Semi Perfeito",
+   "fotos": [
+    "Cell Semi Perfeito 1.png",
+    "Cell Semi Perfeito 2.png",
+    "Cell Semi Perfeito 3.png",
+    "Cell Semi Perfeito 4.png",
+    "Cell Semi Perfeito 5.png",
+    "Cell Semi Perfeito 6.png",
+    "Cell Semi Perfeito 7.png",
+    "Cell Semi Perfeito 8.png",
+    "Cell Semi Perfeito 9.png",
+    "Cell Semi Perfeito 10.png",
+    "Cell Semi Perfeito 11.png",
+    "Cell Semi Perfeito 12.png",
+    "Cell Semi Perfeito 13.png",
+    "Cell Semi Perfeito 14.png",
+    "Cell Semi Perfeito 15.png",
+    "Cell Semi Perfeito 16.png",
+    "Cell Semi Perfeito 17.png",
+    "Cell Semi Perfeito 18.png",
+    "Cell Semi Perfeito 19.png",
+    "Cell Semi Perfeito 20.png",
+    "Cell Semi Perfeito 21.png",
+    "Cell Semi Perfeito 22.png",
+    "Cell Semi Perfeito 23.png",
+    "Cell Semi Perfeito 24.png",
+    "Cell Semi Perfeito 25.png",
+    "Cell Semi Perfeito 26.png",
+    "Cell Semi Perfeito 27.png",
+    "Cell Semi Perfeito 28.png",
+    "Cell Semi Perfeito 29.png",
+    "Cell Semi Perfeito 30.png",
+    "Cell Semi Perfeito 31.png",
+    "Cell Semi Perfeito 32.png",
+    "Cell Semi Perfeito 33.png",
+    "Cell Semi Perfeito 34.png",
+    "Cell Semi Perfeito 35.png",
+    "Cell Semi Perfeito 36.png",
+    "Cell Semi Perfeito 37.png",
+    "Cell Semi Perfeito 38.png",
+    "Cell Semi Perfeito 39.png",
+    "Cell Semi Perfeito 40.png",
+    "Cell Semi Perfeito 41.png",
+    "Cell Semi Perfeito 42.png",
+    "Cell Semi Perfeito 43.png",
+    "Cell Semi Perfeito 44.png",
+    "Cell Semi Perfeito 45.png",
+    "Cell Semi Perfeito 46.png",
+    "Cell Semi Perfeito 47.png",
+    "Cell Semi Perfeito 48.png",
+    "Cell Semi Perfeito 49.png",
+    "Cell Semi Perfeito 50.png",
+    "Cell Semi Perfeito 51.png",
+    "Cell Semi Perfeito 52.png",
+    "Cell Semi Perfeito 53.png",
+    "Cell Semi Perfeito 54.png",
+    "Cell Semi Perfeito 55.png",
+    "Cell Semi Perfeito 56.png",
+    "Cell Semi Perfeito 57.png",
+    "Cell Semi Perfeito 58.png",
+    "Cell Semi Perfeito 59.png",
+    "Cell Semi Perfeito 60.png",
+    "Cell Semi Perfeito 61.png",
+    "Cell Semi Perfeito 62.png",
+    "Cell Semi Perfeito 63.png",
+    "Cell Semi Perfeito 64.png",
+    "Cell Semi Perfeito 65.png",
+    "Cell Semi Perfeito 66.png",
+    "Cell Semi Perfeito 67.png",
+    "Cell Semi Perfeito 68.png",
+    "Cell Semi Perfeito 69.png",
+    "Cell Semi Perfeito 70.png",
+    "Cell Semi Perfeito 71.png",
+    "Cell Semi Perfeito 72.png",
+    "Cell Semi Perfeito 73.png",
+    "Cell Semi Perfeito 74.png",
+    "Cell Semi Perfeito 75.png",
+    "Cell Semi Perfeito 76.png",
+    "Cell Semi Perfeito 77.png",
+    "Cell Semi Perfeito 78.png",
+    "Cell Semi Perfeito 79.png",
+    "Cell Semi Perfeito 80.png",
+    "Cell Semi Perfeito 81.png",
+    "Cell Semi Perfeito 82.png",
+    "Cell Semi Perfeito 83.png",
+    "Cell Semi Perfeito 84.png",
+    "Cell Semi Perfeito 85.png",
+    "Cell Semi Perfeito 86.png",
+    "Cell Semi Perfeito 87.png",
+    "Cell Semi Perfeito 88.png"
+   ],
+   "usos": {
+    "12": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2",
+     "Patada 2"
+    ],
+    "15": [
+     "Combo 3",
+     "Patada 2"
+    ],
+    "16": [
+     "Combo 3"
+    ],
+    "38": [
+     "Rayo",
+     "Ki"
+    ],
+    "39": [
+     "Rayo",
+     "Ki"
+    ],
+    "3": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "30": [
+     "Daño"
+    ],
+    "31": [
+     "Daño"
+    ],
+    "33": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +412,136 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/023_cell Perfeito"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/023_cell Perfeito",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Cell/023_cell Perfeito",
+   "fotos": [
+    "Cell Perfeito 1.png",
+    "Cell Perfeito 2.png",
+    "Cell Perfeito 3.png",
+    "Cell Perfeito 4.png",
+    "Cell Perfeito 5.png",
+    "Cell Perfeito 6.png",
+    "Cell Perfeito 7.png",
+    "Cell Perfeito 8.png",
+    "Cell Perfeito 9.png",
+    "Cell Perfeito 10.png",
+    "Cell Perfeito 11.png",
+    "Cell Perfeito 12.png",
+    "Cell Perfeito 13.png",
+    "Cell Perfeito 14.png",
+    "Cell Perfeito 15.png",
+    "Cell Perfeito 16.png",
+    "Cell Perfeito 17.png",
+    "Cell Perfeito 18.png",
+    "Cell Perfeito 19.png",
+    "Cell Perfeito 20.png",
+    "Cell Perfeito 21.png",
+    "Cell Perfeito 22.png",
+    "Cell Perfeito 23.png",
+    "Cell Perfeito 24.png",
+    "Cell Perfeito 25.png",
+    "Cell Perfeito 26.png",
+    "Cell Perfeito 27.png",
+    "Cell Perfeito 28.png",
+    "Cell Perfeito 29.png",
+    "Cell Perfeito 30.png",
+    "Cell Perfeito 31.png",
+    "Cell Perfeito 32.png",
+    "Cell Perfeito 33.png",
+    "Cell Perfeito 34.png",
+    "Cell Perfeito 35.png",
+    "Cell Perfeito 36.png",
+    "Cell Perfeito 37.png",
+    "Cell Perfeito 38.png",
+    "Cell Perfeito 39.png",
+    "Cell Perfeito 40.png",
+    "Cell Perfeito 41.png",
+    "Cell Perfeito 42.png",
+    "Cell Perfeito 43.png",
+    "Cell Perfeito 44.png",
+    "Cell Perfeito 45.png",
+    "Cell Perfeito 46.png",
+    "Cell Perfeito 47.png",
+    "Cell Perfeito 48.png",
+    "Cell Perfeito 49.png",
+    "Cell Perfeito 50.png",
+    "Cell Perfeito 51.png",
+    "Cell Perfeito 52.png",
+    "Cell Perfeito 53.png",
+    "Cell Perfeito 54.png",
+    "Cell Perfeito 55.png",
+    "Cell Perfeito 56.png",
+    "Cell Perfeito 57.png",
+    "Cell Perfeito 58.png",
+    "Cell Perfeito 59.png",
+    "Cell Perfeito 60.png",
+    "Cell Perfeito 61.png"
+   ],
+   "usos": {
+    "13": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "18": [
+     "Patada 2"
+    ],
+    "32": [
+     "Rayo",
+     "Ki"
+    ],
+    "33": [
+     "Rayo",
+     "Ki"
+    ],
+    "6": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "15": [
+     "Patadas"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "26": [
+     "Daño"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "30": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +575,264 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "05_Fanmade_y_alternativos/Cell/154_GOLDEN CELL +KAIOKEN REMASTERIZADO, ANDRÉS GAMEN ANIMATIONS"
+   "pack": "05_Fanmade_y_alternativos/Cell/154_GOLDEN CELL +KAIOKEN REMASTERIZADO, ANDRÉS GAMEN ANIMATIONS",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Cell/154_GOLDEN CELL +KAIOKEN REMASTERIZADO, ANDRÉS GAMEN ANIMATIONS",
+   "fotos": [
+    "1483234422039.png",
+    "1483234449142.png",
+    "1483234467693.png",
+    "1483234488132.png",
+    "1483234518011.png",
+    "1483234535967.png",
+    "1483234554325.png",
+    "1483234577295.png",
+    "1483234603527.png",
+    "1483234674722.png",
+    "1483234730066.png",
+    "1483234799733.png",
+    "1483234830575.png",
+    "1483234884938.png",
+    "1483234911771.png",
+    "1483234931857.png",
+    "1483234949353.png",
+    "1483234975573.png",
+    "1483235157028.png",
+    "1483235298367.png",
+    "1483235417145.png",
+    "1483235560826.png",
+    "1483235603461.png",
+    "1483235623914.png",
+    "1483235661332.png",
+    "1483235688144.png",
+    "1483235724436.png",
+    "1483235759666.png",
+    "1483235808834.png",
+    "1483235865825.png",
+    "1483235893202.png",
+    "1483235953899.png",
+    "1483236012220.png",
+    "1483236053588.png",
+    "1483236072114.png",
+    "1483236095575.png",
+    "1483276715584.png",
+    "1483276776287.png",
+    "1483276831094.png",
+    "1483276875037.png",
+    "1483276909476.png",
+    "1483276942737.png",
+    "1483276975730.png",
+    "1483277001787.png",
+    "1483277076588.png",
+    "1483277097416.png",
+    "1483277124383.png",
+    "1483277199425.png",
+    "1483277236078.png",
+    "1483277276036.png",
+    "1483277310789.png",
+    "1483277340411.png",
+    "1483277391059.png",
+    "1483277445022.png",
+    "1483277476486.png",
+    "1483277499099.png",
+    "1483277529516.png",
+    "1483277595179.png",
+    "1483277664131.png",
+    "1483277703998.png",
+    "1483277727749.png",
+    "1483277748536.png",
+    "1483277869839.png",
+    "1483277897333.png",
+    "1483277926496.png",
+    "1483277963478.png",
+    "1483277992890.png",
+    "1483309995901.png",
+    "1483310030999.png",
+    "1483310038730.png",
+    "1483310113051.png",
+    "1483310161416.png",
+    "1483310196552.png",
+    "1483310246603.png",
+    "1483310294766.png",
+    "1483310321389.png",
+    "1483310382972.png",
+    "1483310403962.png",
+    "1483310449026.png",
+    "1483310518622.png",
+    "1483310550668.png",
+    "1483310572000.png",
+    "1483310596998.png",
+    "1483310613319.png",
+    "1483310638147.png",
+    "1483310668010.png",
+    "1483310688561.png",
+    "1483310727018.png",
+    "1483310741914.png",
+    "1483310774434.png",
+    "1483310806283.png",
+    "1483310837887.png",
+    "1483310862026.png",
+    "1483310902374.png",
+    "1483310929934.png",
+    "1483310958556.png",
+    "1483310979423.png",
+    "1483358246269.png",
+    "1483358317211.png",
+    "1483358366995.png",
+    "1483358453879.png",
+    "1483358509592.png",
+    "1483358658241.png",
+    "1483358767992.png",
+    "1483358807733.png",
+    "1483358844742.png",
+    "1483358871865.png",
+    "1483358905720.png",
+    "1483358996471.png",
+    "1483359044625.png",
+    "1483359600773.png",
+    "1483359634672.png",
+    "1483359664359.png",
+    "1483359696287.png",
+    "1483359723387.png",
+    "1483359758766.png",
+    "1483359805973.png",
+    "1483359830427.png",
+    "1483359866579.png",
+    "1483359901118.png",
+    "1483359936138.png",
+    "1483359958928.png",
+    "1483359985023.png",
+    "1483360045207.png",
+    "1483360078385.png",
+    "1483360122673.png",
+    "1483360164273.png",
+    "1483360286751.png",
+    "1483360314789.png",
+    "1483360379640.png",
+    "1483360443560.png",
+    "1483387532364.png",
+    "1483387602708.png",
+    "1483387634974.png",
+    "1483398318343.png",
+    "1483398354429.png",
+    "1483398416564.png",
+    "1483398457234.png",
+    "1483398501176.png",
+    "1483398540634.png",
+    "1483398546632.png",
+    "1483398639650.png",
+    "1483398693379.png",
+    "1483398701409.png",
+    "1483398784976.png",
+    "1483398832014.png",
+    "1483398877998.png",
+    "1483398922123.png",
+    "1483399055117.png",
+    "1483399097300.png",
+    "1483399126634.png",
+    "1483399279029.png",
+    "1483399314430.png",
+    "1483399342132.png",
+    "1483399382144.png",
+    "1483399408261.png",
+    "1483399446649.png",
+    "1483399476068.png",
+    "1483399528367.png",
+    "1483399566663.png",
+    "1483399604594.png",
+    "1483399646090.png",
+    "1483399693509.png",
+    "1483399731512.png",
+    "1483399771639.png",
+    "1483399813935.png",
+    "1483399851077.png",
+    "1483399968912.png",
+    "1483399993676.png",
+    "1483400022943.png",
+    "1483400072289.png",
+    "1483400106623.png",
+    "1483400171701.png",
+    "1483400199504.png",
+    "1483400245083.png",
+    "1483400282463.png",
+    "1483400313321.png",
+    "1483400342030.png",
+    "1483400365360.png",
+    "1483400408772.png"
+   ],
+   "usos": {
+    "145": [
+     "Combo 2"
+    ],
+    "146": [
+     "Combo 2"
+    ],
+    "147": [
+     "Combo 3"
+    ],
+    "148": [
+     "Combo 3"
+    ],
+    "129": [
+     "Patada 2"
+    ],
+    "130": [
+     "Patada 2"
+    ],
+    "167": [
+     "Rayo",
+     "Ki"
+    ],
+    "14": [
+     "Rayo",
+     "Ki"
+    ],
+    "160": [
+     "Embestida",
+     "Moverse"
+    ],
+    "16": [
+     "Guardia"
+    ],
+    "17": [
+     "Guardia"
+    ],
+    "142": [
+     "Puñetazos"
+    ],
+    "143": [
+     "Puñetazos"
+    ],
+    "144": [
+     "Puñetazos"
+    ],
+    "126": [
+     "Patadas"
+    ],
+    "128": [
+     "Patadas"
+    ],
+    "94": [
+     "Poder/aura"
+    ],
+    "95": [
+     "Poder/aura"
+    ],
+    "96": [
+     "Poder/aura"
+    ],
+    "117": [
+     "Daño"
+    ],
+    "118": [
+     "Daño"
+    ],
+    "109": [
+     "Muerte"
+    ],
+    "1": [
+     "Retrato"
+    ]
+   }
   },
   {
    "n": 4,
@@ -186,7 +866,158 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Cell/204_Majin Cell, ANDRÉS GAMEN"
+   "pack": "05_Fanmade_y_alternativos/Cell/204_Majin Cell, ANDRÉS GAMEN",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Cell/204_Majin Cell, ANDRÉS GAMEN",
+   "fotos": [
+    "1616648085666.png",
+    "1616648111609.png",
+    "1616648134010.png",
+    "1616648312719.png",
+    "1616648362586.png",
+    "1616648404202.png",
+    "1616648461252.png",
+    "1616648480498.png",
+    "1616648497721.png",
+    "1616648516091.png",
+    "1616648536353.png",
+    "1616648562706.png",
+    "1616648597144.png",
+    "1616648641454.png",
+    "1616648662090.png",
+    "1616648829029.png",
+    "1616648849146.png",
+    "1616651256669.png",
+    "1616651282867.png",
+    "1616651310923.png",
+    "1616651356939.png",
+    "1616651381592.png",
+    "1616651422480.png",
+    "1616651513500.png",
+    "1616651538494.png",
+    "1616651571153.png",
+    "1616651621466.png",
+    "1616651643368.png",
+    "1616651664905.png",
+    "1616651698388.png",
+    "1616651725540.png",
+    "1616651776292.png",
+    "1616651794617.png",
+    "1616651812462.png",
+    "1616651828120.png",
+    "1616651858655.png",
+    "1616651907604.png",
+    "1616651952395.png",
+    "1616651989236.png",
+    "1616652004902.png",
+    "1616652027841.png",
+    "1616652045276.png",
+    "1616652075875.png",
+    "1616652090831.png",
+    "1616652108702.png",
+    "1616652177769.png",
+    "1616652208431.png",
+    "1616652248140.png",
+    "1616652287649.png",
+    "1616652311178.png",
+    "1616652328154.png",
+    "1616652345827.png",
+    "1616652376447.png",
+    "1616652422359.png",
+    "1616652466870.png",
+    "1616652494224.png",
+    "1616652512862.png",
+    "1616652528025.png",
+    "1616652551244.png",
+    "1616652573697.png",
+    "1616652614653.png",
+    "1616652632883.png",
+    "1616652653848.png",
+    "1616652670715.png",
+    "1616652687622.png",
+    "1616652705493.png",
+    "1616652723659.png",
+    "1616652742337.png"
+   ],
+   "usos": {
+    "24": [
+     "Combo 2"
+    ],
+    "25": [
+     "Combo 2"
+    ],
+    "26": [
+     "Combo 3"
+    ],
+    "27": [
+     "Combo 3"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "34": [
+     "Patada 2"
+    ],
+    "0": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "50": [
+     "Rayo",
+     "Ki"
+    ],
+    "46": [
+     "Brazos arriba"
+    ],
+    "11": [
+     "Embestida",
+     "Moverse"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "23": [
+     "Puñetazos"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "30": [
+     "Patadas"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "35": [
+     "Muerte"
+    ],
+    "67": [
+     "Retrato"
+    ],
+    "49": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "58": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 36

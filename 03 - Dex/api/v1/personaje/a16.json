@@ -50,7 +50,155 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/010_Androide 16"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/010_Androide 16",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/010_Androide 16",
+   "fotos": [
+    "16 1.png",
+    "16 2.png",
+    "16 3.png",
+    "16 4.png",
+    "16 5.png",
+    "16 6.png",
+    "16 7.png",
+    "16 8.png",
+    "16 9.png",
+    "16 10.png",
+    "16 11.png",
+    "16 12.png",
+    "16 13.png",
+    "16 14.png",
+    "16 15.png",
+    "16 16.png",
+    "16 17.png",
+    "16 18.png",
+    "16 19.png",
+    "16 20.png",
+    "16 21.png",
+    "16 22.png",
+    "16 23.png",
+    "16 24.png",
+    "16 25.png",
+    "16 26.png",
+    "16 27.png",
+    "16 28.png",
+    "16 29.png",
+    "16 30.png",
+    "16 31.png",
+    "16 32.png",
+    "16 33.png",
+    "16 34.png",
+    "16 35.png",
+    "16 36.png",
+    "16 37.png",
+    "16 38.png",
+    "16 39.png",
+    "16 40.png",
+    "16 41.png",
+    "16 42.png",
+    "16 43.png",
+    "16 44.png",
+    "16 45.png",
+    "16 46.png",
+    "16 47.png",
+    "16 48.png",
+    "16 49.png",
+    "16 50.png",
+    "16 51.png",
+    "16 52.png",
+    "16 53.png",
+    "16 54.png",
+    "16 55.png",
+    "16 56.png",
+    "16 57.png",
+    "16 58.png",
+    "16 59.png",
+    "16 60.png",
+    "16 61.png",
+    "16 62.png",
+    "16 63.png",
+    "16 64.png"
+   ],
+   "usos": {
+    "4": [
+     "Guardia"
+    ],
+    "7": [
+     "Moverse"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "51": [
+     "Ki"
+    ],
+    "56": [
+     "Ki",
+     "Ki (antes)"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "36": [
+     "Muerte"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "25": [
+     "Combo 2"
+    ],
+    "26": [
+     "Combo 3"
+    ],
+    "27": [
+     "Combo 3"
+    ],
+    "28": [
+     "Patada 2"
+    ],
+    "29": [
+     "Patada 2"
+    ],
+    "42": [
+     "Rayo"
+    ],
+    "50": [
+     "Rayo"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ],
+    "54": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 31

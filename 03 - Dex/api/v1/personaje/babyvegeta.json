@@ -44,7 +44,137 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "02_GT/Vegeta/307_Baby Vegeta"
+   "pack": "02_GT/Vegeta/307_Baby Vegeta",
+   "packDir": "sprites/02_GT/Vegeta/307_Baby Vegeta",
+   "fotos": [
+    "received_220943388777420.png",
+    "received_223954928467946.png",
+    "received_230313777665133.png",
+    "received_240073136656840.png",
+    "received_245300312855779.png",
+    "received_248225495836824.png",
+    "received_259683271324689.png",
+    "received_263837534257559.png",
+    "received_266782707298035.png",
+    "received_281256152714448.png",
+    "received_288582025072053.png",
+    "received_292122621382648.png",
+    "received_292669624864033.png",
+    "received_293540918134350.png",
+    "received_294441897810197.png",
+    "received_297570904172048.png",
+    "received_304098753703038.png",
+    "received_304801670071497.png",
+    "received_307714966684511.png",
+    "received_315539122585594.png",
+    "received_317200445704835.png",
+    "received_439127866612360.png",
+    "received_462558500818136.png",
+    "received_463829330774610.png",
+    "received_465506150620872.png",
+    "received_467540677092720.png",
+    "received_524852301290656.png",
+    "received_529368107521910.png",
+    "received_529961087417276.png",
+    "received_539569736463891.png",
+    "received_667686846934411.png",
+    "received_685492715169838.png",
+    "received_688296268194442.png",
+    "received_725191404499809.png",
+    "received_759156784476104.png",
+    "received_802874366770591.png",
+    "received_894000130788994.png",
+    "received_956607637870953.png",
+    "received_974477449405284.png",
+    "received_996451510536874.png",
+    "received_1017364275125514.png",
+    "received_1041328299370356.png",
+    "received_1306490569520471.png",
+    "received_1457303671080896.png",
+    "received_1679851405459135.png",
+    "received_1829348020447066.png",
+    "received_1907664236196200.png",
+    "received_1921372431219409.png",
+    "received_1976047025793006.png",
+    "received_2077879282224149.png",
+    "received_2138826316376580.png",
+    "received_2140435579557477.png",
+    "received_2151636181791726.png",
+    "received_2176927422630695.png",
+    "received_2178546495549147.png",
+    "received_2307731432600236.png",
+    "received_2370994886260362.png"
+   ],
+   "usos": {
+    "17": [
+     "Guardia"
+    ],
+    "18": [
+     "Guardia"
+    ],
+    "20": [
+     "Moverse"
+    ],
+    "5": [
+     "Puñetazos"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Patadas"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "27": [
+     "Ki"
+    ],
+    "28": [
+     "Ki"
+    ],
+    "24": [
+     "Poder/aura"
+    ],
+    "48": [
+     "Poder/aura",
+     "Brazos arriba"
+    ],
+    "14": [
+     "Daño"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "55": [
+     "Muerte"
+    ],
+    "9": [
+     "Retrato"
+    ],
+    "31": [
+     "Combo 2"
+    ],
+    "32": [
+     "Combo 2"
+    ],
+    "41": [
+     "Combo 3",
+     "Rayo"
+    ],
+    "42": [
+     "Combo 3"
+    ],
+    "36": [
+     "Patada 2"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "39": [
+     "Rayo"
+    ]
+   }
   }
  ],
  "num": 46

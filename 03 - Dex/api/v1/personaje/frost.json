@@ -44,7 +44,136 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/02_Universo_6/Frost/031_Frost Primeira Forma"
+   "pack": "01_Dragon_Ball_Super/02_Universo_6/Frost/031_Frost Primeira Forma",
+   "packDir": "sprites/01_Dragon_Ball_Super/02_Universo_6/Frost/031_Frost Primeira Forma",
+   "fotos": [
+    "Frost Primeira Forma1.png",
+    "Frost Primeira Forma2.png",
+    "Frost Primeira Forma3.png",
+    "Frost Primeira Forma4.png",
+    "Frost Primeira Forma5.png",
+    "Frost Primeira Forma6.png",
+    "Frost Primeira Forma7.png",
+    "Frost Primeira Forma8.png",
+    "Frost Primeira Forma9.png",
+    "Frost Primeira Forma10.png",
+    "Frost Primeira Forma11.png",
+    "Frost Primeira Forma12.png",
+    "Frost Primeira Forma13.png",
+    "Frost Primeira Forma14.png",
+    "Frost Primeira Forma15.png",
+    "Frost Primeira Forma16.png",
+    "Frost Primeira Forma17.png",
+    "Frost Primeira Forma18.png",
+    "Frost Primeira Forma19.png",
+    "Frost Primeira Forma20.png",
+    "Frost Primeira Forma21.png",
+    "Frost Primeira Forma22.png",
+    "Frost Primeira Forma23.png",
+    "Frost Primeira Forma24.png",
+    "Frost Primeira Forma25.png",
+    "Frost Primeira Forma26.png",
+    "Frost Primeira Forma27.png",
+    "Frost Primeira Forma28.png",
+    "Frost Primeira Forma29.png",
+    "Frost Primeira Forma30.png",
+    "Frost Primeira Forma31.png",
+    "Frost Primeira Forma32.png",
+    "Frost Primeira Forma33.png",
+    "Frost Primeira Forma34.png",
+    "Frost Primeira Forma35.png",
+    "Frost Primeira Forma36.png",
+    "Frost Primeira Forma37.png",
+    "Frost Primeira Forma38.png",
+    "Frost Primeira Forma39.png",
+    "Frost Primeira Forma40.png",
+    "Frost Primeira Forma41.png",
+    "Frost Primeira Forma42.png",
+    "Frost Primeira Forma43.png",
+    "Frost Primeira Forma44.png",
+    "Frost Primeira Forma45.png",
+    "Frost Primeira Forma46.png",
+    "Frost Primeira Forma47.png",
+    "Frost Primeira Forma48.png",
+    "Frost Primeira Forma49.png",
+    "Frost Primeira Forma50.png",
+    "Frost Primeira Forma51.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "42": [
+     "Ki"
+    ],
+    "43": [
+     "Ki",
+     "Rayo"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Daño"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "35": [
+     "Muerte"
+    ],
+    "20": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 2"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "18": [
+     "Patada 2"
+    ],
+    "48": [
+     "Rayo"
+    ],
+    "8": [
+     "Brazos arriba"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +207,140 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/02_Universo_6/Frost/032_Frost Ultima Forma"
+   "pack": "01_Dragon_Ball_Super/02_Universo_6/Frost/032_Frost Ultima Forma",
+   "packDir": "sprites/01_Dragon_Ball_Super/02_Universo_6/Frost/032_Frost Ultima Forma",
+   "fotos": [
+    "Frost Ultima Forma1.png",
+    "Frost Ultima Forma2.png",
+    "Frost Ultima Forma3.png",
+    "Frost Ultima Forma4.png",
+    "Frost Ultima Forma5.png",
+    "Frost Ultima Forma6.png",
+    "Frost Ultima Forma7.png",
+    "Frost Ultima Forma8.png",
+    "Frost Ultima Forma9.png",
+    "Frost Ultima Forma10.png",
+    "Frost Ultima Forma11.png",
+    "Frost Ultima Forma12.png",
+    "Frost Ultima Forma13.png",
+    "Frost Ultima Forma14.png",
+    "Frost Ultima Forma15.png",
+    "Frost Ultima Forma16.png",
+    "Frost Ultima Forma17.png",
+    "Frost Ultima Forma18.png",
+    "Frost Ultima Forma19.png",
+    "Frost Ultima Forma20.png",
+    "Frost Ultima Forma21.png",
+    "Frost Ultima Forma22.png",
+    "Frost Ultima Forma23.png",
+    "Frost Ultima Forma24.png",
+    "Frost Ultima Forma25.png",
+    "Frost Ultima Forma26.png",
+    "Frost Ultima Forma27.png",
+    "Frost Ultima Forma28.png",
+    "Frost Ultima Forma29.png",
+    "Frost Ultima Forma30.png",
+    "Frost Ultima Forma31.png",
+    "Frost Ultima Forma32.png",
+    "Frost Ultima Forma33.png",
+    "Frost Ultima Forma34.png",
+    "Frost Ultima Forma35.png",
+    "Frost Ultima Forma36.png",
+    "Frost Ultima Forma37.png",
+    "Frost Ultima Forma38.png",
+    "Frost Ultima Forma39.png",
+    "Frost Ultima Forma40.png",
+    "Frost Ultima Forma41.png",
+    "Frost Ultima Forma42.png",
+    "Frost Ultima Forma43.png",
+    "Frost Ultima Forma44.png",
+    "Frost Ultima Forma45.png",
+    "Frost Ultima Forma46.png",
+    "Frost Ultima Forma47.png",
+    "Frost Ultima Forma48.png",
+    "Frost Ultima Forma49.png",
+    "Frost Ultima Forma50.png",
+    "Frost Ultima Forma51.png",
+    "Frost Ultima Forma52.png",
+    "Frost Ultima Forma53.png",
+    "Frost Ultima Forma54.png",
+    "Frost Ultima Forma55.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "4": [
+     "Moverse"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "25": [
+     "Patadas"
+    ],
+    "45": [
+     "Ki"
+    ],
+    "46": [
+     "Ki",
+     "Rayo"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "37": [
+     "Muerte"
+    ],
+    "19": [
+     "Combo 2"
+    ],
+    "20": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 3"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "30": [
+     "Patada 2"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "42": [
+     "Rayo"
+    ],
+    "6": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 40

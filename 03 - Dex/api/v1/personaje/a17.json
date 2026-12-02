@@ -50,7 +50,118 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/011_Androide 17"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/011_Androide 17",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/011_Androide 17",
+   "fotos": [
+    "17 1.png",
+    "17 2.png",
+    "17 3.png",
+    "17 4.png",
+    "17 5.png",
+    "17 6.png",
+    "17 7.png",
+    "17 8.png",
+    "17 9.png",
+    "17 10.png",
+    "17 11.png",
+    "17 12.png",
+    "17 13.png",
+    "17 14.png",
+    "17 15.png",
+    "17 16.png",
+    "17 17.png",
+    "17 18.png",
+    "17 19.png",
+    "17 20.png",
+    "17 21.png",
+    "17 22.png",
+    "17 23.png",
+    "17 24.png",
+    "17 25.png",
+    "17 26.png",
+    "17 27.png",
+    "17 28.png",
+    "17 29.png",
+    "17 30.png",
+    "17 31.png",
+    "17 32.png",
+    "17 33.png",
+    "17 34.png",
+    "17 35.png",
+    "17 36.png",
+    "17 37.png",
+    "17 38.png",
+    "17 39.png",
+    "17 40.png",
+    "17 41.png"
+   ],
+   "usos": {
+    "1": [
+     "Guardia",
+     "Guardia (antes)"
+    ],
+    "4": [
+     "Moverse"
+    ],
+    "3": [
+     "Puñetazos"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Patadas"
+    ],
+    "9": [
+     "Patadas"
+    ],
+    "10": [
+     "Patadas"
+    ],
+    "18": [
+     "Ki"
+    ],
+    "26": [
+     "Ki"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "20": [
+     "Daño"
+    ],
+    "21": [
+     "Daño"
+    ],
+    "24": [
+     "Muerte"
+    ],
+    "25": [
+     "Combo 2"
+    ],
+    "30": [
+     "Combo 2",
+     "Rayo"
+    ],
+    "11": [
+     "Patada 2"
+    ],
+    "22": [
+     "Patada 2"
+    ],
+    "33": [
+     "Rayo"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ]
+   }
   }
  ],
  "num": 32

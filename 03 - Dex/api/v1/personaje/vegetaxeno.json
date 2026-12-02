@@ -50,7 +50,266 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "04_Heroes_y_videojuegos/Vegeta/267_VEGETA BASE XENO ULSW"
+   "pack": "04_Heroes_y_videojuegos/Vegeta/267_VEGETA BASE XENO ULSW",
+   "packDir": "sprites/04_Heroes_y_videojuegos/Vegeta/267_VEGETA BASE XENO ULSW",
+   "fotos": [
+    "001 - selection.png",
+    "002 - selection.png",
+    "003 - selection.png",
+    "004 - selection.png",
+    "005 - selection.png",
+    "006 - selection.png",
+    "007 - selection.png",
+    "008 - selection.png",
+    "009 - selection.png",
+    "010 - selection.png",
+    "011 - selection.png",
+    "012 - selection.png",
+    "013 - selection.png",
+    "014 - selection.png",
+    "015 - selection.png",
+    "016 - selection.png",
+    "017 - selection.png",
+    "018 - selection.png",
+    "019 - selection.png",
+    "020 - selection.png",
+    "021 - selection.png",
+    "022 - selection.png",
+    "024 - selection.png",
+    "025 - selection.png",
+    "026 - selection.png",
+    "027 - selection.png",
+    "028 - selection.png",
+    "029 - selection.png",
+    "030 - selection.png",
+    "031 - selection.png",
+    "032 - selection.png",
+    "033 - selection.png",
+    "034 - selection.png",
+    "035 - selection.png",
+    "036 - selection.png",
+    "037 - selection.png",
+    "038 - selection.png",
+    "039 - selection.png",
+    "040 - selection.png",
+    "041 - selection.png",
+    "042 - selection.png",
+    "043 - selection.png",
+    "044 - selection.png",
+    "045 - selection.png",
+    "046 - selection.png",
+    "047 - selection.png",
+    "048 - selection.png",
+    "049 - selection.png",
+    "050 - selection.png",
+    "051 - selection.png",
+    "052 - selection.png",
+    "053 - selection.png",
+    "054 - selection.png",
+    "055 - selection.png",
+    "056 - selection.png",
+    "057 - selection.png",
+    "058 - selection.png",
+    "059 - selection.png",
+    "060 - selection.png",
+    "061 - selection.png",
+    "062 - selection.png",
+    "063 - selection.png",
+    "064 - selection.png",
+    "066 - selection.png",
+    "067 - selection.png",
+    "068 - selection.png",
+    "069 - selection.png",
+    "070 - selection.png",
+    "071 - selection.png",
+    "072 - selection.png",
+    "073 - selection.png",
+    "074 - selection.png",
+    "075 - selection.png",
+    "076 - selection.png",
+    "077 - selection.png",
+    "078 - selection.png",
+    "079 - selection.png",
+    "080 - selection.png",
+    "081 - selection.png",
+    "082 - selection.png",
+    "083 - selection.png",
+    "084 - selection.png",
+    "085 - selection.png",
+    "086 - selection.png",
+    "087 - selection.png",
+    "088 - selection.png",
+    "089 - selection.png",
+    "090 - selection.png",
+    "091 - selection.png",
+    "092 - selection.png",
+    "093 - selection.png",
+    "094 - selection.png",
+    "095 - selection.png",
+    "096 - selection.png",
+    "097 - selection.png",
+    "098 - selection.png",
+    "099 - selection.png",
+    "100 - selection.png",
+    "101 - selection.png",
+    "102 - selection.png",
+    "103 - selection.png",
+    "104 - selection.png",
+    "105 - selection.png",
+    "106 - selection.png",
+    "107 - selection.png",
+    "108 - selection.png",
+    "109 - selection.png",
+    "110 - selection.png",
+    "111 - selection.png",
+    "112 - selection.png",
+    "113 - selection.png",
+    "114 - selection.png",
+    "115 - selection.png",
+    "116 - selection.png",
+    "117 - selection.png",
+    "118 - selection.png",
+    "119 - selection.png",
+    "120 - selection.png",
+    "121 - selection.png",
+    "122 - selection.png",
+    "123 - selection.png",
+    "124 - selection.png",
+    "125 - selection.png",
+    "126 - selection.png",
+    "127 - selection.png",
+    "128 - selection.png",
+    "129 - selection.png",
+    "130 - selection.png",
+    "131 - selection.png",
+    "132 - selection.png",
+    "133 - selection.png",
+    "134 - selection.png",
+    "135 - selection.png",
+    "136 - selection.png",
+    "137 - selection.png",
+    "138 - selection.png",
+    "139 - selection.png",
+    "140 - selection.png",
+    "141 - selection.png",
+    "142 - selection.png",
+    "143 - selection.png",
+    "144 - selection.png",
+    "145 - selection.png",
+    "146 - selection.png",
+    "147 - selection.png",
+    "148 - selection.png",
+    "149 - selection.png",
+    "150 - selection.png",
+    "151 - selection.png",
+    "152 - selection.png",
+    "153 - selection.png",
+    "154 - selection.png",
+    "155 - selection.png",
+    "156 - selection.png",
+    "157 - selection.png",
+    "158 - selection.png",
+    "159 - selection.png",
+    "160 - selection.png",
+    "161 - selection.png",
+    "162 - selection.png",
+    "163 - selection.png",
+    "164 - selection.png",
+    "165 - selection.png",
+    "166 - selection.png",
+    "167 - selection.png",
+    "168 - selection.png",
+    "169 - selection.png",
+    "170 - selection.png",
+    "171 - selection.png",
+    "172 - selection.png",
+    "173 - selection.png",
+    "174 - selection.png",
+    "175 - selection.png",
+    "176 - selection.png",
+    "177 - selection.png",
+    "178 - selection.png",
+    "179 - selection.png",
+    "180 - selection.png",
+    "181 - selection.png",
+    "182 - selection.png",
+    "183 - selection.png",
+    "184 - selection.png",
+    "185 - selection.png",
+    "186 - selection.png",
+    "187 - selection.png"
+   ],
+   "usos": {
+    "31": [
+     "Guardia"
+    ],
+    "32": [
+     "Guardia"
+    ],
+    "13": [
+     "Moverse"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "27": [
+     "Patadas"
+    ],
+    "95": [
+     "Ki"
+    ],
+    "120": [
+     "Ki"
+    ],
+    "42": [
+     "Poder/aura"
+    ],
+    "43": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "37": [
+     "Muerte"
+    ],
+    "23": [
+     "Combo 2"
+    ],
+    "22": [
+     "Combo 2"
+    ],
+    "28": [
+     "Patada 2"
+    ],
+    "29": [
+     "Patada 2"
+    ],
+    "63": [
+     "Rayo"
+    ],
+    "89": [
+     "Rayo"
+    ],
+    "18": [
+     "Combo 3"
+    ],
+    "19": [
+     "Combo 3"
+    ]
+   }
   }
  ],
  "num": 128

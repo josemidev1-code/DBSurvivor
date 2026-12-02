@@ -50,7 +50,152 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "02_GT/Vegeta/095_Vegeta SSJ 4"
+   "pack": "02_GT/Vegeta/095_Vegeta SSJ 4",
+   "packDir": "sprites/02_GT/Vegeta/095_Vegeta SSJ 4",
+   "fotos": [
+    "VegetaSSJ4_1.png",
+    "VegetaSSJ4_2.png",
+    "VegetaSSJ4_3.png",
+    "VegetaSSJ4_4.png",
+    "VegetaSSJ4_5.png",
+    "VegetaSSJ4_6.png",
+    "VegetaSSJ4_7.png",
+    "VegetaSSJ4_8.png",
+    "VegetaSSJ4_9.png",
+    "VegetaSSJ4_10.png",
+    "VegetaSSJ4_11.png",
+    "VegetaSSJ4_12.png",
+    "VegetaSSJ4_13.png",
+    "VegetaSSJ4_14.png",
+    "VegetaSSJ4_15.png",
+    "VegetaSSJ4_16.png",
+    "VegetaSSJ4_17.png",
+    "VegetaSSJ4_18.png",
+    "VegetaSSJ4_19.png",
+    "VegetaSSJ4_20.png",
+    "VegetaSSJ4_21.png",
+    "VegetaSSJ4_22.png",
+    "VegetaSSJ4_23.png",
+    "VegetaSSJ4_24.png",
+    "VegetaSSJ4_25.png",
+    "VegetaSSJ4_26.png",
+    "VegetaSSJ4_27.png",
+    "VegetaSSJ4_28.png",
+    "VegetaSSJ4_29.png",
+    "VegetaSSJ4_30.png",
+    "VegetaSSJ4_31.png",
+    "VegetaSSJ4_32.png",
+    "VegetaSSJ4_33.png",
+    "VegetaSSJ4_34.png",
+    "VegetaSSJ4_35.png",
+    "VegetaSSJ4_36.png",
+    "VegetaSSJ4_37.png",
+    "VegetaSSJ4_38.png",
+    "VegetaSSJ4_39.png",
+    "VegetaSSJ4_40.png",
+    "VegetaSSJ4_41.png",
+    "VegetaSSJ4_42.png",
+    "VegetaSSJ4_43.png",
+    "VegetaSSJ4_44.png",
+    "VegetaSSJ4_45.png",
+    "VegetaSSJ4_46.png",
+    "VegetaSSJ4_47.png",
+    "VegetaSSJ4_48.png",
+    "VegetaSSJ4_49.png",
+    "VegetaSSJ4_50.png",
+    "VegetaSSJ4_51.png",
+    "VegetaSSJ4_52.png",
+    "VegetaSSJ4_53.png",
+    "VegetaSSJ4_54.png",
+    "VegetaSSJ4_55.png",
+    "VegetaSSJ4_56.png"
+   ],
+   "usos": {
+    "33": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "36": [
+     "Ki"
+    ],
+    "38": [
+     "Ki"
+    ],
+    "7": [
+     "Poder/aura"
+    ],
+    "8": [
+     "Poder/aura"
+    ],
+    "9": [
+     "Poder/aura"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "15": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 3"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "23": [
+     "Patada 2"
+    ],
+    "35": [
+     "Rayo"
+    ],
+    "40": [
+     "Rayo"
+    ],
+    "51": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 24

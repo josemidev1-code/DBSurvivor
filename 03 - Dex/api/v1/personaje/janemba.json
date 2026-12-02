@@ -50,7 +50,160 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Janemba/068_Janemba"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Janemba/068_Janemba",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Janemba/068_Janemba",
+   "fotos": [
+    "Janemba 1.png",
+    "Janemba 2.png",
+    "Janemba 3.png",
+    "Janemba 4.png",
+    "Janemba 5.png",
+    "Janemba 6.png",
+    "Janemba 7.png",
+    "Janemba 8.png",
+    "Janemba 9.png",
+    "Janemba 10.png",
+    "Janemba 11.png",
+    "Janemba 12.png",
+    "Janemba 13.png",
+    "Janemba 14.png",
+    "Janemba 15.png",
+    "Janemba 16.png",
+    "Janemba 17.png",
+    "Janemba 18.png",
+    "Janemba 19.png",
+    "Janemba 20.png",
+    "Janemba 21.png",
+    "Janemba 22.png",
+    "Janemba 23.png",
+    "Janemba 24.png",
+    "Janemba 25.png",
+    "Janemba 26.png",
+    "Janemba 27.png",
+    "Janemba 28.png",
+    "Janemba 29.png",
+    "Janemba 30.png",
+    "Janemba 31.png",
+    "Janemba 32.png",
+    "Janemba 33.png",
+    "Janemba 34.png",
+    "Janemba 35.png",
+    "Janemba 36.png",
+    "Janemba 37.png",
+    "Janemba 38.png",
+    "Janemba 39.png",
+    "Janemba 40.png",
+    "Janemba 41.png",
+    "Janemba 42.png",
+    "Janemba 43.png",
+    "Janemba 44.png",
+    "Janemba 45.png",
+    "Janemba 46.png",
+    "Janemba 47.png",
+    "Janemba 48.png",
+    "Janemba 49.png",
+    "Janemba 50.png",
+    "Janemba 51.png",
+    "Janemba 52.png",
+    "Janemba 53.png",
+    "Janemba 54.png",
+    "Janemba 55.png",
+    "Janemba 56.png",
+    "Janemba 57.png",
+    "Janemba 58.png",
+    "Janemba 59.png",
+    "Janemba 60.png",
+    "Janemba 61.png",
+    "Janemba 62.png",
+    "Janemba 63.png",
+    "Janemba 64.png",
+    "Janemba 65.png",
+    "Janemba 66.png",
+    "Janemba 67.png",
+    "Janemba 68.png",
+    "Janemba 69.png",
+    "Janemba 70.png",
+    "Janemba 71.png",
+    "Janemba 72.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "15": [
+     "Patadas"
+    ],
+    "33": [
+     "Ki"
+    ],
+    "34": [
+     "Ki"
+    ],
+    "30": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "22": [
+     "Daño"
+    ],
+    "23": [
+     "Daño"
+    ],
+    "26": [
+     "Muerte"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "14": [
+     "Patada 2"
+    ],
+    "27": [
+     "Rayo"
+    ],
+    "28": [
+     "Rayo"
+    ],
+    "57": [
+     "Técnica Espada Dimensional",
+     "Técnica Garra Rakshasa"
+    ],
+    "58": [
+     "Técnica Espada Dimensional",
+     "Técnica Garra Rakshasa"
+    ],
+    "60": [
+     "Técnica Espada Dimensional",
+     "Técnica Garra Rakshasa"
+    ],
+    "61": [
+     "Técnica Espada Dimensional",
+     "Técnica Garra Rakshasa"
+    ]
+   }
   }
  ],
  "num": 35

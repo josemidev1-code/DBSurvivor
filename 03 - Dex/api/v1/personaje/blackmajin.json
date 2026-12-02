@@ -44,7 +44,101 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "05_Fanmade_y_alternativos/Goku Black/184_Majin Goku black ssj Díos.Andres Gamen"
+   "pack": "05_Fanmade_y_alternativos/Goku Black/184_Majin Goku black ssj Díos.Andres Gamen",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Goku Black/184_Majin Goku black ssj Díos.Andres Gamen",
+   "fotos": [
+    "1612837171388.png",
+    "1612837194042.png",
+    "1612837225524.png",
+    "1612837251277.png",
+    "1612837283175.png",
+    "1612837423265.png",
+    "1612837468478.png",
+    "1612837497543.png",
+    "1612837885260.png",
+    "1612837959806.png",
+    "1612837993032.png",
+    "1612840571354.png",
+    "1612840640027.png",
+    "1612840677977.png",
+    "1612840705565.png",
+    "1612840999259.png",
+    "1612841079303.png",
+    "1612841158876.png",
+    "1612841248101.png",
+    "1612841286993.png",
+    "1612841409131.png",
+    "1612841458574.png",
+    "1612841508903.png",
+    "1612841541036.png",
+    "1612841595893.png",
+    "1612841701789.png",
+    "1612841741471.png",
+    "1612841805165.png",
+    "1612841860328.png",
+    "1612842005066.png",
+    "1612842059679.png",
+    "1612842121838.png",
+    "1612842428258.png",
+    "1612842473068.png",
+    "1612842538466.png",
+    "1612842592973.png",
+    "1612842637085.png"
+   ],
+   "usos": {
+    "7": [
+     "Guardia"
+    ],
+    "8": [
+     "Guardia"
+    ],
+    "13": [
+     "Moverse"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "19": [
+     "Puñetazos"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Patadas",
+     "Combo 3"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "33": [
+     "Ki"
+    ],
+    "34": [
+     "Ki"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "24": [
+     "Daño"
+    ],
+    "25": [
+     "Daño"
+    ],
+    "16": [
+     "Combo 2"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 3"
+    ]
+   }
   }
  ],
  "num": 132

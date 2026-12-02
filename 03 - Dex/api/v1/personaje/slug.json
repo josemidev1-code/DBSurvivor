@@ -44,7 +44,133 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/DeviantArt/445_LORD SLUG (Adrianzin09)"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/DeviantArt/445_LORD SLUG (Adrianzin09)",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/DeviantArt/445_LORD SLUG (Adrianzin09)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png",
+    "038.png",
+    "039.png",
+    "040.png",
+    "041.png",
+    "042.png",
+    "043.png",
+    "044.png",
+    "045.png"
+   ],
+   "usos": {
+    "2": [
+     "Guardia"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "4": [
+     "Moverse"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "21": [
+     "Patadas"
+    ],
+    "22": [
+     "Patadas"
+    ],
+    "31": [
+     "Ki"
+    ],
+    "32": [
+     "Ki"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "24": [
+     "Daño"
+    ],
+    "25": [
+     "Daño"
+    ],
+    "26": [
+     "Muerte"
+    ],
+    "16": [
+     "Combo 2"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "9": [
+     "Combo 3"
+    ],
+    "10": [
+     "Combo 3"
+    ],
+    "18": [
+     "Patada 2"
+    ],
+    "19": [
+     "Patada 2"
+    ],
+    "33": [
+     "Rayo"
+    ],
+    "38": [
+     "Rayo"
+    ],
+    "42": [
+     "Brazos arriba"
+    ],
+    "43": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 96

@@ -50,7 +50,159 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Goku/059_Goku SSJ Kaioken"
+   "pack": "05_Fanmade_y_alternativos/Goku/059_Goku SSJ Kaioken",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Goku/059_Goku SSJ Kaioken",
+   "fotos": [
+    "Goku-SSJ-Kaioken_03.png",
+    "Goku-SSJ-Kaioken_04.png",
+    "Goku-SSJ-Kaioken_05.png",
+    "Goku-SSJ-Kaioken_06.png",
+    "Goku-SSJ-Kaioken_07.png",
+    "Goku-SSJ-Kaioken_08.png",
+    "Goku-SSJ-Kaioken_09.png",
+    "Goku-SSJ-Kaioken_10.png",
+    "Goku-SSJ-Kaioken_11.png",
+    "Goku-SSJ-Kaioken_12.png",
+    "Goku-SSJ-Kaioken_13.png",
+    "Goku-SSJ-Kaioken_14.png",
+    "Goku-SSJ-Kaioken_15.png",
+    "Goku-SSJ-Kaioken_20.png",
+    "Goku-SSJ-Kaioken_21.png",
+    "Goku-SSJ-Kaioken_22.png",
+    "Goku-SSJ-Kaioken_23.png",
+    "Goku-SSJ-Kaioken_25.png",
+    "Goku-SSJ-Kaioken_26.png",
+    "Goku-SSJ-Kaioken_27.png",
+    "Goku-SSJ-Kaioken_28.png",
+    "Goku-SSJ-Kaioken_29.png",
+    "Goku-SSJ-Kaioken_32.png",
+    "Goku-SSJ-Kaioken_34.png",
+    "Goku-SSJ-Kaioken_35.png",
+    "Goku-SSJ-Kaioken_36.png",
+    "Goku-SSJ-Kaioken_37.png",
+    "Goku-SSJ-Kaioken_39.png",
+    "Goku-SSJ-Kaioken_41.png",
+    "Goku-SSJ-Kaioken_44.png",
+    "Goku-SSJ-Kaioken_45.png",
+    "Goku-SSJ-Kaioken_46.png",
+    "Goku-SSJ-Kaioken_47.png",
+    "Goku-SSJ-Kaioken_48.png",
+    "Goku-SSJ-Kaioken_51.png",
+    "Goku-SSJ-Kaioken_52.png",
+    "Goku-SSJ-Kaioken_56.png",
+    "Goku-SSJ-Kaioken_58.png",
+    "Goku-SSJ-Kaioken_59.png",
+    "Goku-SSJ-Kaioken_60.png",
+    "Goku-SSJ-Kaioken_61.png",
+    "Goku-SSJ-Kaioken_62.png",
+    "Goku-SSJ-Kaioken_63.png",
+    "Goku-SSJ-Kaioken_65.png",
+    "Goku-SSJ-Kaioken_70.png",
+    "Goku-SSJ-Kaioken_71.png",
+    "Goku-SSJ-Kaioken_72.png",
+    "Goku-SSJ-Kaioken_75.png",
+    "Goku-SSJ-Kaioken_77.png",
+    "Goku-SSJ-Kaioken_78.png",
+    "Goku-SSJ-Kaioken_79.png",
+    "Goku-SSJ-Kaioken_81.png",
+    "Goku-SSJ-Kaioken_82.png",
+    "Goku-SSJ-Kaioken_85.png",
+    "Goku-SSJ-Kaioken_86.png",
+    "Goku-SSJ-Kaioken_88.png",
+    "Goku-SSJ-Kaioken_90.png",
+    "Goku-SSJ-Kaioken_96.png",
+    "Goku-SSJ-Kaioken_97.png",
+    "Goku-SSJ-Kaioken_98.png",
+    "Goku-SSJ-Kaioken_102.png",
+    "Goku-SSJ-Kaioken_104.png",
+    "Goku-SSJ-Kaioken_105.png",
+    "Goku-SSJ-Kaioken_106.png",
+    "Goku-SSJ-Kaioken_108.png",
+    "Goku-SSJ-Kaioken_110.png",
+    "Goku-SSJ-Kaioken_116.png",
+    "Goku-SSJ-Kaioken_119.png",
+    "Goku-SSJ-Kaioken_120.png",
+    "Goku-SSJ-Kaioken_121.png",
+    "Goku-SSJ-Kaioken_122.png",
+    "Goku-SSJ-Kaioken_123.png",
+    "Goku-SSJ-Kaioken_126.png",
+    "Goku-SSJ-Kaioken_129.png",
+    "Goku-SSJ-Kaioken_130.png",
+    "Goku-SSJ-Kaioken_132.png"
+   ],
+   "usos": {
+    "17": [
+     "Combo 2"
+    ],
+    "18": [
+     "Combo 2"
+    ],
+    "19": [
+     "Combo 2"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "27": [
+     "Combo 3"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "32": [
+     "Patada 2"
+    ],
+    "51": [
+     "Rayo",
+     "Ki"
+    ],
+    "52": [
+     "Rayo"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "20": [
+     "Guardia"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "50": [
+     "Ki"
+    ],
+    "44": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Daño"
+    ],
+    "41": [
+     "Daño"
+    ],
+    "43": [
+     "Muerte"
+    ],
+    "9": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 122

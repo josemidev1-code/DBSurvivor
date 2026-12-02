@@ -50,7 +50,131 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/012_Androide 18"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/012_Androide 18",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Androides/012_Androide 18",
+   "fotos": [
+    "18 1.png",
+    "18 2.png",
+    "18 3.png",
+    "18 4.png",
+    "18 5.png",
+    "18 6.png",
+    "18 7.png",
+    "18 8.png",
+    "18 9.png",
+    "18 10.png",
+    "18 11.png",
+    "18 12.png",
+    "18 13.png",
+    "18 14.png",
+    "18 15.png",
+    "18 16.png",
+    "18 17.png",
+    "18 18.png",
+    "18 19.png",
+    "18 20.png",
+    "18 21.png",
+    "18 22.png",
+    "18 23.png",
+    "18 24.png",
+    "18 25.png",
+    "18 26.png",
+    "18 27.png",
+    "18 28.png",
+    "18 29.png",
+    "18 30.png",
+    "18 31.png",
+    "18 32.png",
+    "18 33.png",
+    "18 34.png",
+    "18 35.png",
+    "18 36.png",
+    "18 37.png",
+    "18 38.png",
+    "18 39.png",
+    "18 40.png",
+    "18 41.png",
+    "18 42.png",
+    "18 43.png",
+    "18 44.png",
+    "18 45.png",
+    "18 46.png",
+    "18 47.png"
+   ],
+   "usos": {
+    "12": [
+     "Combo 2"
+    ],
+    "13": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 3"
+    ],
+    "15": [
+     "Combo 3"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "37": [
+     "Rayo",
+     "Ki"
+    ],
+    "38": [
+     "Rayo",
+     "Ki"
+    ],
+    "6": [
+     "Embestida",
+     "Moverse"
+    ],
+    "28": [
+     "Guardia"
+    ],
+    "29": [
+     "Guardia"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "35": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ]
+   }
   }
  ],
  "num": 9

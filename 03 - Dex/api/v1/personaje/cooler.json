@@ -44,7 +44,174 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Cooler/025_Cooler"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Cooler/025_Cooler",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Cooler/025_Cooler",
+   "fotos": [
+    "Cooler_03.png",
+    "Cooler_04.png",
+    "Cooler_05.png",
+    "Cooler_06.png",
+    "Cooler_07.png",
+    "Cooler_08.png",
+    "Cooler_09.png",
+    "Cooler_10.png",
+    "Cooler_11.png",
+    "Cooler_12.png",
+    "Cooler_15.png",
+    "Cooler_16.png",
+    "Cooler_17.png",
+    "Cooler_23.png",
+    "Cooler_24.png",
+    "Cooler_25.png",
+    "Cooler_26.png",
+    "Cooler_27.png",
+    "Cooler_28.png",
+    "Cooler_29.png",
+    "Cooler_30.png",
+    "Cooler_31.png",
+    "Cooler_32.png",
+    "Cooler_33.png",
+    "Cooler_34.png",
+    "Cooler_37.png",
+    "Cooler_38.png",
+    "Cooler_39.png",
+    "Cooler_40.png",
+    "Cooler_43.png",
+    "Cooler_44.png",
+    "Cooler_45.png",
+    "Cooler_47.png",
+    "Cooler_49.png",
+    "Cooler_53.png",
+    "Cooler_54.png",
+    "Cooler_55.png",
+    "Cooler_57.png",
+    "Cooler_59.png",
+    "Cooler_60.png",
+    "Cooler_65.png",
+    "Cooler_66.png",
+    "Cooler_67.png",
+    "Cooler_68.png",
+    "Cooler_70.png",
+    "Cooler_71.png",
+    "Cooler_72.png",
+    "Cooler_73.png",
+    "Cooler_74.png",
+    "Cooler_79.png",
+    "Cooler_80.png",
+    "Cooler_81.png",
+    "Cooler_82.png",
+    "Cooler_83.png",
+    "Cooler_84.png",
+    "Cooler_86.png",
+    "Cooler_87.png",
+    "Cooler_88.png",
+    "Cooler_94.png",
+    "Cooler_96.png",
+    "Cooler_97.png",
+    "Cooler_98.png",
+    "Cooler_99.png",
+    "Cooler_101.png",
+    "Cooler_108.png",
+    "Cooler_110.png",
+    "Cooler_113.png",
+    "Cooler_114.png",
+    "Cooler_116.png",
+    "Cooler_117.png",
+    "Cooler_118.png",
+    "Cooler_119.png",
+    "Cooler_120.png",
+    "Cooler_121.png",
+    "Cooler_122.png",
+    "Cooler_126.png",
+    "Cooler_129.png",
+    "Cooler_130.png",
+    "Cooler_131.png",
+    "Cooler_135.png",
+    "Cooler_136.png"
+   ],
+   "usos": {
+    "10": [
+     "Guardia"
+    ],
+    "11": [
+     "Guardia"
+    ],
+    "3": [
+     "Moverse"
+    ],
+    "19": [
+     "Puñetazos"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "32": [
+     "Patadas"
+    ],
+    "53": [
+     "Ki"
+    ],
+    "54": [
+     "Ki"
+    ],
+    "49": [
+     "Poder/aura"
+    ],
+    "50": [
+     "Poder/aura"
+    ],
+    "51": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Daño"
+    ],
+    "41": [
+     "Daño"
+    ],
+    "48": [
+     "Muerte"
+    ],
+    "22": [
+     "Combo 2"
+    ],
+    "23": [
+     "Combo 2"
+    ],
+    "13": [
+     "Combo 3"
+    ],
+    "14": [
+     "Combo 3"
+    ],
+    "16": [
+     "Combo 3"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "34": [
+     "Patada 2"
+    ],
+    "68": [
+     "Rayo"
+    ],
+    "76": [
+     "Rayo"
+    ],
+    "64": [
+     "Brazos arriba"
+    ],
+    "65": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 34

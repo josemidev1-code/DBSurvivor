@@ -50,7 +50,63 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "07_Personajes_sin_saga_concreta/DeviantArt/459_BULMA (ChipsoDebik)"
+   "pack": "07_Personajes_sin_saga_concreta/DeviantArt/459_BULMA (ChipsoDebik)",
+   "packDir": "sprites/07_Personajes_sin_saga_concreta/DeviantArt/459_BULMA (ChipsoDebik)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "10": [
+     "Moverse"
+    ],
+    "11": [
+     "Puñetazos",
+     "Ki"
+    ],
+    "12": [
+     "Puñetazos",
+     "Ki"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "9": [
+     "Patadas"
+    ],
+    "4": [
+     "Poder/aura"
+    ],
+    "5": [
+     "Poder/aura"
+    ],
+    "13": [
+     "Daño"
+    ],
+    "6": [
+     "Daño"
+    ]
+   }
   }
  ],
  "num": 86

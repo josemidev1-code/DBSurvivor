@@ -50,7 +50,222 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "07_Personajes_sin_saga_concreta/Piccolo/083_Piccolo"
+   "pack": "07_Personajes_sin_saga_concreta/Piccolo/083_Piccolo",
+   "packDir": "sprites/07_Personajes_sin_saga_concreta/Piccolo/083_Piccolo",
+   "fotos": [
+    "piccolo_03.png",
+    "piccolo_04.png",
+    "piccolo_05.png",
+    "piccolo_06.png",
+    "piccolo_07.png",
+    "piccolo_08.png",
+    "piccolo_10.png",
+    "piccolo_11.png",
+    "piccolo_12.png",
+    "piccolo_13.png",
+    "piccolo_15.png",
+    "piccolo_16.png",
+    "piccolo_17.png",
+    "piccolo_18.png",
+    "piccolo_20.png",
+    "piccolo_21.png",
+    "piccolo_22.png",
+    "piccolo_23.png",
+    "piccolo_24.png",
+    "piccolo_25.png",
+    "piccolo_26.png",
+    "piccolo_27.png",
+    "piccolo_28.png",
+    "piccolo_29.png",
+    "piccolo_30.png",
+    "piccolo_31.png",
+    "piccolo_33.png",
+    "piccolo_34.png",
+    "piccolo_39.png",
+    "piccolo_40.png",
+    "piccolo_41.png",
+    "piccolo_42.png",
+    "piccolo_43.png",
+    "piccolo_44.png",
+    "piccolo_45.png",
+    "piccolo_46.png",
+    "piccolo_48.png",
+    "piccolo_49.png",
+    "piccolo_51.png",
+    "piccolo_58.png",
+    "piccolo_61.png",
+    "piccolo_62.png",
+    "piccolo_64.png",
+    "piccolo_65.png",
+    "piccolo_66.png",
+    "piccolo_68.png",
+    "piccolo_70.png",
+    "piccolo_71.png",
+    "piccolo_72.png",
+    "piccolo_73.png",
+    "piccolo_74.png",
+    "piccolo_81.png",
+    "piccolo_85.png",
+    "piccolo_87.png",
+    "piccolo_89.png",
+    "piccolo_90.png",
+    "piccolo_91.png",
+    "piccolo_92.png",
+    "piccolo_94.png",
+    "piccolo_95.png",
+    "piccolo_102.png",
+    "piccolo_103.png",
+    "piccolo_104.png",
+    "piccolo_106.png",
+    "piccolo_107.png",
+    "piccolo_109.png",
+    "piccolo_110.png",
+    "piccolo_111.png",
+    "piccolo_113.png",
+    "piccolo_114.png",
+    "piccolo_115.png",
+    "piccolo_117.png",
+    "piccolo_118.png",
+    "piccolo_123.png",
+    "piccolo_124.png",
+    "piccolo_125.png",
+    "piccolo_126.png",
+    "piccolo_127.png",
+    "piccolo_128.png",
+    "piccolo_129.png",
+    "piccolo_133.png",
+    "piccolo_135.png",
+    "piccolo_138.png",
+    "piccolo_139.png",
+    "piccolo_140.png",
+    "piccolo_143.png",
+    "piccolo_145.png",
+    "piccolo_147.png",
+    "piccolo_148.png",
+    "piccolo_154.png",
+    "piccolo_155.png",
+    "piccolo_157.png",
+    "piccolo_158.png",
+    "piccolo_159.png",
+    "piccolo_160.png",
+    "piccolo_161.png",
+    "piccolo_162.png",
+    "piccolo_163.png",
+    "piccolo_168.png",
+    "piccolo_171.png",
+    "piccolo_173.png",
+    "piccolo_179.png",
+    "piccolo_182.png",
+    "piccolo_184.png",
+    "piccolo_185.png",
+    "piccolo_186.png",
+    "piccolo_187.png"
+   ],
+   "usos": {
+    "19": [
+     "Combo 2"
+    ],
+    "20": [
+     "Combo 2"
+    ],
+    "73": [
+     "Combo 3"
+    ],
+    "74": [
+     "Combo 3"
+    ],
+    "75": [
+     "Combo 3"
+    ],
+    "28": [
+     "Patada 2"
+    ],
+    "29": [
+     "Patada 2"
+    ],
+    "30": [
+     "Patada 2"
+    ],
+    "36": [
+     "Rayo",
+     "Ki"
+    ],
+    "41": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "21": [
+     "Embestida",
+     "Moverse"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "2": [
+     "Guardia"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Patadas"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "27": [
+     "Patadas"
+    ],
+    "51": [
+     "Poder/aura"
+    ],
+    "52": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "38": [
+     "Daño",
+     "Muerte"
+    ],
+    "61": [
+     "Técnica Makankosappo",
+     "Técnica Rayo de los Ojos"
+    ],
+    "40": [
+     "Técnica Makankosappo",
+     "Técnica Ráfaga de Ki"
+    ],
+    "63": [
+     "Técnica Rayo de los Ojos"
+    ],
+    "92": [
+     "Técnica Hellzone Grenade"
+    ],
+    "93": [
+     "Técnica Hellzone Grenade"
+    ],
+    "104": [
+     "Técnica Light Grenade"
+    ],
+    "106": [
+     "Técnica Light Grenade"
+    ],
+    "42": [
+     "Técnica Ráfaga de Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +299,162 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/08_Super_Hero/Piccolo/191_Orange Piccolo, Sprites BY ANDRÉS GAMEN ANIMATIONS"
+   "pack": "01_Dragon_Ball_Super/08_Super_Hero/Piccolo/191_Orange Piccolo, Sprites BY ANDRÉS GAMEN ANIMATIONS",
+   "packDir": "sprites/01_Dragon_Ball_Super/08_Super_Hero/Piccolo/191_Orange Piccolo, Sprites BY ANDRÉS GAMEN ANIMATIONS",
+   "fotos": [
+    "1483290521635.png",
+    "1483290571498.png",
+    "1483290848112.png",
+    "1483291289801.png",
+    "1483310322407.png",
+    "1483310442176.png",
+    "1483310631618.png",
+    "1483311012880.png",
+    "1483311133373.png",
+    "1483311199945.png",
+    "1483311231681.png",
+    "1483311286653.png",
+    "1483311336929.png",
+    "1483311394480.png",
+    "1483311435008.png",
+    "1483311465536.png",
+    "1483311499143.png",
+    "1483311556563.png",
+    "1483311614203.png",
+    "1483311650789.png",
+    "1483311685535.png",
+    "1483311723069.png",
+    "1483311745566.png",
+    "1483311779355.png",
+    "1483311814038.png",
+    "1483311851935.png",
+    "1483311923492.png",
+    "1483311981083.png",
+    "1483312029141.png",
+    "1483312076045.png",
+    "1483312119283.png",
+    "1483312170541.png",
+    "1483350375305.png",
+    "1483350794155.png",
+    "1483350871286.png",
+    "1483350956064.png",
+    "1483350994959.png",
+    "1483351070416.png",
+    "1483351142768.png",
+    "1483351205721.png",
+    "1483351239878.png",
+    "1483351281668.png",
+    "1483351324482.png",
+    "1483351357903.png",
+    "1483351409240.png",
+    "1483351436378.png",
+    "1483351495934.png",
+    "1483351532654.png",
+    "1483351570637.png",
+    "1483351612814.png",
+    "1483351657734.png",
+    "1483351710664.png",
+    "1483354081117.png",
+    "1483354133861.png",
+    "1483354165787.png",
+    "1483354200640.png",
+    "1483354227332.png",
+    "1483354269019.png",
+    "1483354307064.png",
+    "1483354355733.png",
+    "1483354384660.png",
+    "1483354426658.png",
+    "1483354462245.png",
+    "1483354481000.png",
+    "1483382051446.png",
+    "1483382099093.png",
+    "1483382118888.png",
+    "1483382144291.png",
+    "1483382168573.png",
+    "1483382221942.png",
+    "1483382430415.png",
+    "1483382479691.png"
+   ],
+   "usos": {
+    "49": [
+     "Combo 2"
+    ],
+    "50": [
+     "Combo 2"
+    ],
+    "51": [
+     "Combo 2"
+    ],
+    "45": [
+     "Combo 3"
+    ],
+    "46": [
+     "Combo 3"
+    ],
+    "43": [
+     "Patada 2"
+    ],
+    "44": [
+     "Patada 2"
+    ],
+    "63": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "19": [
+     "Rayo",
+     "Ki"
+    ],
+    "59": [
+     "Embestida",
+     "Moverse"
+    ],
+    "64": [
+     "Guardia"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Patadas"
+    ],
+    "42": [
+     "Patadas"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "31": [
+     "Muerte"
+    ],
+    "71": [
+     "Retrato"
+    ],
+    "14": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "6": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 3

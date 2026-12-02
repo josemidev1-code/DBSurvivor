@@ -44,7 +44,96 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "04_Heroes_y_videojuegos/Cumber/196_KAMBA,Damaged, Andrés Gamen"
+   "pack": "04_Heroes_y_videojuegos/Cumber/196_KAMBA,Damaged, Andrés Gamen",
+   "packDir": "sprites/04_Heroes_y_videojuegos/Cumber/196_KAMBA,Damaged, Andrés Gamen",
+   "fotos": [
+    "1615406275500.png",
+    "1615406338322.png",
+    "1615406383448.png",
+    "1615406413627.png",
+    "1615406446927.png",
+    "1615406467099.png",
+    "1615406486331.png",
+    "1615406515298.png",
+    "1615406548648.png",
+    "1615406571493.png",
+    "1615406590410.png",
+    "1615406612389.png",
+    "1615406657248.png",
+    "1615406728332.png",
+    "1615406756097.png",
+    "1615406785539.png",
+    "1615406890243.png",
+    "1615406922418.png",
+    "1615406949562.png",
+    "1615406988527.png",
+    "1615407012399.png",
+    "1615407203793.png",
+    "1615407225390.png",
+    "1615407258684.png",
+    "1615407278747.png",
+    "1615407300040.png"
+   ],
+   "usos": {
+    "3": [
+     "Guardia",
+     "Rayo (antes)"
+    ],
+    "4": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "12": [
+     "Patadas"
+    ],
+    "7": [
+     "Ki",
+     "Rayo"
+    ],
+    "17": [
+     "Ki",
+     "Combo 2",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "2": [
+     "Poder/aura"
+    ],
+    "8": [
+     "Daño"
+    ],
+    "9": [
+     "Daño"
+    ],
+    "10": [
+     "Muerte"
+    ],
+    "20": [
+     "Combo 3",
+     "Rayo (antes)"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "6": [
+     "Combo 2"
+    ],
+    "15": [
+     "Brazos arriba",
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 52

@@ -44,7 +44,110 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "03_Daima/DeviantArt/469_REY GOMAH (ChrisReinerVV)"
+   "pack": "03_Daima/DeviantArt/469_REY GOMAH (ChrisReinerVV)",
+   "packDir": "sprites/03_Daima/DeviantArt/469_REY GOMAH (ChrisReinerVV)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png"
+   ],
+   "usos": {
+    "5": [
+     "Guardia"
+    ],
+    "6": [
+     "Guardia"
+    ],
+    "7": [
+     "Guardia"
+    ],
+    "11": [
+     "Moverse"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "30": [
+     "Patadas"
+    ],
+    "31": [
+     "Patadas"
+    ],
+    "19": [
+     "Ki"
+    ],
+    "4": [
+     "Ki"
+    ],
+    "15": [
+     "Poder/aura"
+    ],
+    "16": [
+     "Poder/aura"
+    ],
+    "17": [
+     "Poder/aura"
+    ],
+    "18": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "21": [
+     "Muerte"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2"
+    ]
+   }
   }
  ],
  "num": 80

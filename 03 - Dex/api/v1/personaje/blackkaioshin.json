@@ -44,7 +44,117 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/178_Goku black traje kaioshin.Andres Gamen"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/178_Goku black traje kaioshin.Andres Gamen",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/178_Goku black traje kaioshin.Andres Gamen",
+   "fotos": [
+    "1613418055886.png",
+    "1613418078285.png",
+    "1613418096736.png",
+    "1613418122823.png",
+    "1613418146438.png",
+    "1613418168640.png",
+    "1613418184025.png",
+    "1613418205698.png",
+    "1613418222222.png",
+    "1613418237672.png",
+    "1613418253118.png",
+    "1613418272094.png",
+    "1613418353130.png",
+    "1613418369203.png",
+    "1613418399547.png",
+    "1613418421589.png",
+    "1613418447564.png",
+    "1613418479845.png",
+    "1613418498367.png",
+    "1613418529137.png",
+    "1613418566342.png",
+    "1613418584386.png",
+    "1613418599126.png",
+    "1613418616618.png",
+    "1613418631601.png",
+    "1613418646564.png",
+    "1613418665673.png",
+    "1613418681326.png",
+    "1613418708149.png",
+    "1613418720463.png",
+    "1613418749218.png",
+    "1613418767185.png",
+    "1613418785304.png",
+    "1613418813481.png",
+    "1613418830180.png",
+    "1613418850708.png",
+    "1613418862584.png",
+    "1613418891878.png",
+    "1613418905404.png",
+    "1613418929613.png",
+    "1613418943660.png",
+    "1613418963444.png",
+    "1613418977768.png",
+    "1613418992259.png",
+    "Screenshot_20210215-133754.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "6": [
+     "Moverse"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "5": [
+     "Patadas"
+    ],
+    "4": [
+     "Patadas"
+    ],
+    "34": [
+     "Ki"
+    ],
+    "35": [
+     "Ki"
+    ],
+    "26": [
+     "Poder/aura"
+    ],
+    "27": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Daño"
+    ],
+    "40": [
+     "Daño"
+    ],
+    "10": [
+     "Combo 2"
+    ],
+    "11": [
+     "Combo 2"
+    ],
+    "12": [
+     "Combo 3"
+    ],
+    "13": [
+     "Combo 3"
+    ],
+    "32": [
+     "Rayo"
+    ],
+    "30": [
+     "Rayo"
+    ]
+   }
   }
  ],
  "num": 135

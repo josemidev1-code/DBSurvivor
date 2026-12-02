@@ -44,7 +44,87 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/DeviantArt/444_TARBLE SSJ (LSW-Sprite)"
+   "pack": "01_Dragon_Ball_Super/DeviantArt/444_TARBLE SSJ (LSW-Sprite)",
+   "packDir": "sprites/01_Dragon_Ball_Super/DeviantArt/444_TARBLE SSJ (LSW-Sprite)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia",
+     "Ki"
+    ],
+    "22": [
+     "Guardia"
+    ],
+    "1": [
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "12": [
+     "Patadas"
+    ],
+    "27": [
+     "Ki",
+     "Ki (antes)"
+    ],
+    "5": [
+     "Poder/aura"
+    ],
+    "6": [
+     "Poder/aura"
+    ],
+    "20": [
+     "Daño"
+    ],
+    "21": [
+     "Daño"
+    ],
+    "28": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 97

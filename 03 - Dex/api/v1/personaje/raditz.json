@@ -50,7 +50,132 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/00_Saiyans/Raditz/084_Raditz"
+   "pack": "00_Dragon_Ball_Z/00_Saiyans/Raditz/084_Raditz",
+   "packDir": "sprites/00_Dragon_Ball_Z/00_Saiyans/Raditz/084_Raditz",
+   "fotos": [
+    "Raditz_03.png",
+    "Raditz_04.png",
+    "Raditz_05.png",
+    "Raditz_06.png",
+    "Raditz_07.png",
+    "Raditz_09.png",
+    "Raditz_10.png",
+    "Raditz_11.png",
+    "Raditz_12.png",
+    "Raditz_16.png",
+    "Raditz_17.png",
+    "Raditz_20.png",
+    "Raditz_21.png",
+    "Raditz_22.png",
+    "Raditz_23.png",
+    "Raditz_24.png",
+    "Raditz_25.png",
+    "Raditz_30.png",
+    "Raditz_31.png",
+    "Raditz_32.png",
+    "Raditz_33.png",
+    "Raditz_34.png",
+    "Raditz_38.png",
+    "Raditz_39.png",
+    "Raditz_40.png",
+    "Raditz_41.png",
+    "Raditz_42.png",
+    "Raditz_44.png",
+    "Raditz_49.png",
+    "Raditz_51.png",
+    "Raditz_53.png",
+    "Raditz_54.png",
+    "Raditz_59.png",
+    "Raditz_60.png",
+    "Raditz_61.png",
+    "Raditz_65.png",
+    "Raditz_66.png",
+    "Raditz_69.png",
+    "Raditz_73.png",
+    "Raditz_74.png",
+    "Raditz_75.png",
+    "Raditz_77.png",
+    "Raditz_79.png",
+    "Raditz_84.png",
+    "Raditz_86.png",
+    "Raditz_89.png",
+    "Raditz_90.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "6": [
+     "Moverse"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "39": [
+     "Ki"
+    ],
+    "40": [
+     "Ki"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "22": [
+     "Daño"
+    ],
+    "23": [
+     "Daño"
+    ],
+    "27": [
+     "Muerte"
+    ],
+    "10": [
+     "Brazos arriba",
+     "Combo 3"
+    ],
+    "13": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "9": [
+     "Combo 3"
+    ],
+    "19": [
+     "Patada 2"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "29": [
+     "Rayo"
+    ],
+    "28": [
+     "Rayo"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +209,132 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Raditz/085_Raditz Ssj"
+   "pack": "05_Fanmade_y_alternativos/Raditz/085_Raditz Ssj",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Raditz/085_Raditz Ssj",
+   "fotos": [
+    "Raditz Ssj1.png",
+    "Raditz Ssj2.png",
+    "Raditz Ssj3.png",
+    "Raditz Ssj4.png",
+    "Raditz Ssj5.png",
+    "Raditz Ssj6.png",
+    "Raditz Ssj7.png",
+    "Raditz Ssj8.png",
+    "Raditz Ssj9.png",
+    "Raditz Ssj10.png",
+    "Raditz Ssj11.png",
+    "Raditz Ssj12.png",
+    "Raditz Ssj13.png",
+    "Raditz Ssj14.png",
+    "Raditz Ssj15.png",
+    "Raditz Ssj16.png",
+    "Raditz Ssj17.png",
+    "Raditz Ssj18.png",
+    "Raditz Ssj19.png",
+    "Raditz Ssj20.png",
+    "Raditz Ssj21.png",
+    "Raditz Ssj22.png",
+    "Raditz Ssj23.png",
+    "Raditz Ssj24.png",
+    "Raditz Ssj25.png",
+    "Raditz Ssj26.png",
+    "Raditz Ssj27.png",
+    "Raditz Ssj28.png",
+    "Raditz Ssj29.png",
+    "Raditz Ssj30.png",
+    "Raditz Ssj31.png",
+    "Raditz Ssj32.png",
+    "Raditz Ssj33.png",
+    "Raditz Ssj34.png",
+    "Raditz Ssj35.png",
+    "Raditz Ssj36.png",
+    "Raditz Ssj37.png",
+    "Raditz Ssj38.png",
+    "Raditz Ssj39.png",
+    "Raditz Ssj40.png",
+    "Raditz Ssj41.png",
+    "Raditz Ssj42.png",
+    "Raditz Ssj43.png",
+    "Raditz Ssj44.png",
+    "Raditz Ssj45.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "6": [
+     "Moverse"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "39": [
+     "Ki"
+    ],
+    "40": [
+     "Ki"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "30": [
+     "Poder/aura"
+    ],
+    "22": [
+     "Daño"
+    ],
+    "23": [
+     "Daño"
+    ],
+    "27": [
+     "Muerte"
+    ],
+    "15": [
+     "Brazos arriba"
+    ],
+    "9": [
+     "Combo 2"
+    ],
+    "10": [
+     "Combo 2"
+    ],
+    "24": [
+     "Combo 3"
+    ],
+    "25": [
+     "Combo 3"
+    ],
+    "19": [
+     "Patada 2"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "31": [
+     "Rayo"
+    ],
+    "32": [
+     "Rayo"
+    ]
+   }
   }
  ],
  "num": 29

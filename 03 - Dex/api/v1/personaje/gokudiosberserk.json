@@ -50,7 +50,110 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "05_Fanmade_y_alternativos/Goku/207_GOKU SSJ DIOS,BERSERKER,DBS BROLY, ANDRÉS GAMEN ANIMATIONS ✓"
+   "pack": "05_Fanmade_y_alternativos/Goku/207_GOKU SSJ DIOS,BERSERKER,DBS BROLY, ANDRÉS GAMEN ANIMATIONS ✓",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Goku/207_GOKU SSJ DIOS,BERSERKER,DBS BROLY, ANDRÉS GAMEN ANIMATIONS ✓",
+   "fotos": [
+    "1620768200507.png",
+    "1620768218892.png",
+    "1620768241911.png",
+    "1620768262427.png",
+    "1620768286660.png",
+    "1620768322096.png",
+    "1620768342437.png",
+    "1620768366432.png",
+    "1620768386995.png",
+    "1620768408496.png",
+    "1620768439148.png",
+    "1620768474678.png",
+    "1620768496105.png",
+    "1620768514955.png",
+    "1620768532010.png",
+    "1620768556552.png",
+    "1620768582599.png",
+    "1620768601396.png",
+    "1620768628252.png",
+    "1620768775583.png",
+    "1620768794502.png",
+    "1620768827071.png",
+    "1620768891227.png",
+    "1620768908192.png",
+    "1620768925319.png",
+    "1620768944917.png",
+    "1620768966237.png",
+    "1620768982489.png",
+    "1620769000140.png",
+    "1620769017387.png",
+    "1620769036351.png",
+    "1620769050066.png",
+    "1620769063978.png",
+    "1620769078569.png",
+    "1620769091542.png",
+    "1620769106794.png",
+    "1620769124253.png",
+    "1620769154889.png",
+    "1620769986523.png",
+    "1620770015346.png",
+    "1620770176003.png",
+    "1620770199678.png",
+    "1620770424838.png",
+    "1620770457791.png",
+    "1620770477356.png",
+    "1620770522080.png"
+   ],
+   "usos": {
+    "30": [
+     "Combo 2",
+     "Ki"
+    ],
+    "31": [
+     "Combo 2",
+     "Ki"
+    ],
+    "18": [
+     "Rayo",
+     "Guardia"
+    ],
+    "19": [
+     "Rayo"
+    ],
+    "14": [
+     "Embestida",
+     "Moverse"
+    ],
+    "43": [
+     "Guardia"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "23": [
+     "Patadas"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "26": [
+     "Daño"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "28": [
+     "Muerte"
+    ]
+   }
   }
  ],
  "num": 114

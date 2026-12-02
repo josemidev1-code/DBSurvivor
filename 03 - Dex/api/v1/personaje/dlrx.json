@@ -44,7 +44,182 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "05_Fanmade_y_alternativos/DLRX/009_DLRX-v5 Sprite pack"
+   "pack": "05_Fanmade_y_alternativos/DLRX/009_DLRX-v5 Sprite pack",
+   "packDir": "sprites/05_Fanmade_y_alternativos/DLRX/009_DLRX-v5 Sprite pack",
+   "fotos": [
+    "dlexa76 - selection.png",
+    "dlexa84 - selection.png",
+    "dlrxa1 - selection.png",
+    "dlrxa2 - selection.png",
+    "dlrxa3 - selection.png",
+    "dlrxa4 - selection.png",
+    "dlrxa5 - selection.png",
+    "dlrxa6 - selection.png",
+    "dlrxa7 - selection.png",
+    "dlrxa8 - selection.png",
+    "dlrxa9 - selection.png",
+    "dlrxa10 - selection.png",
+    "dlrxa11 - selection.png",
+    "dlrxa12 - selection.png",
+    "dlrxa13 - selection.png",
+    "dlrxa14 - selection.png",
+    "dlrxa15 - selection.png",
+    "dlrxa16 - selection.png",
+    "dlrxa17 - selection.png",
+    "dlrxa18 - selection.png",
+    "dlrxa19 - selection.png",
+    "dlrxa20 - selection.png",
+    "dlrxa21 - selection.png",
+    "dlrxa22 - selection.png",
+    "dlrxa23 - selection.png",
+    "dlrxa24 - selection.png",
+    "dlrxa25 - selection.png",
+    "dlrxa26 - selection.png",
+    "dlrxa27 - selection.png",
+    "dlrxa28 - selection.png",
+    "dlrxa29 - selection.png",
+    "dlrxa30 - selection.png",
+    "dlrxa31 - selection.png",
+    "dlrxa32 - selection.png",
+    "dlrxa33 - selection.png",
+    "dlrxa34 - selection.png",
+    "dlrxa35 - selection.png",
+    "dlrxa36 - selection.png",
+    "dlrxa37 - selection.png",
+    "dlrxa38 - selection.png",
+    "dlrxa39 - selection.png",
+    "dlrxa40 - selection.png",
+    "dlrxa41 - selection.png",
+    "dlrxa42 - selection.png",
+    "dlrxa43 - selection.png",
+    "dlrxa44 - selection.png",
+    "dlrxa45 - selection.png",
+    "dlrxa46 - selection.png",
+    "dlrxa47 - selection.png",
+    "dlrxa48 - selection.png",
+    "dlrxa49 - selection.png",
+    "dlrxa50 - selection.png",
+    "dlrxa51 - selection.png",
+    "dlrxa52 - selection.png",
+    "dlrxa53 - selection.png",
+    "dlrxa54 - selection.png",
+    "dlrxa55 - selection.png",
+    "dlrxa56 - selection.png",
+    "dlrxa57 - selection.png",
+    "dlrxa58 - selection.png",
+    "dlrxa59 - selection.png",
+    "dlrxa60 - selection.png",
+    "dlrxa61 - selection.png",
+    "dlrxa62 - selection.png",
+    "dlrxa63 - selection.png",
+    "dlrxa64 - selection.png",
+    "dlrxa65 - selection.png",
+    "dlrxa66 - selection.png",
+    "dlrxa67 - selection.png",
+    "dlrxa68 - selection.png",
+    "dlrxa69 - selection.png",
+    "dlrxa70 - selection.png",
+    "dlrxa71 - selection.png",
+    "dlrxa72 - selection.png",
+    "dlrxa73 - selection.png",
+    "dlrxa74 - selection.png",
+    "dlrxa75 - selection.png",
+    "dlrxa77 - selection.png",
+    "dlrxa78 - selection.png",
+    "dlrxa79 - selection.png",
+    "dlrxa80 - selection.png",
+    "dlrxa81 - selection.png",
+    "dlrxa82 - selection.png",
+    "dlrxa83 - selection.png",
+    "dlrxa85 - selection.png",
+    "dlrxa86 - selection.png"
+   ],
+   "usos": {
+    "8": [
+     "Guardia"
+    ],
+    "9": [
+     "Guardia"
+    ],
+    "13": [
+     "Moverse"
+    ],
+    "27": [
+     "Puñetazos"
+    ],
+    "29": [
+     "Puñetazos"
+    ],
+    "31": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Patadas"
+    ],
+    "44": [
+     "Patadas"
+    ],
+    "59": [
+     "Ki"
+    ],
+    "72": [
+     "Ki"
+    ],
+    "67": [
+     "Poder/aura"
+    ],
+    "68": [
+     "Poder/aura"
+    ],
+    "46": [
+     "Daño"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "48": [
+     "Muerte"
+    ],
+    "84": [
+     "Retrato"
+    ],
+    "63": [
+     "Poder/aura (antes)"
+    ],
+    "64": [
+     "Poder/aura (antes)"
+    ],
+    "65": [
+     "Poder/aura (antes)"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "30": [
+     "Combo 2"
+    ],
+    "34": [
+     "Combo 3"
+    ],
+    "35": [
+     "Combo 3"
+    ],
+    "36": [
+     "Combo 3"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "38": [
+     "Patada 2"
+    ],
+    "79": [
+     "Rayo"
+    ],
+    "83": [
+     "Rayo"
+    ]
+   }
   }
  ],
  "num": 53

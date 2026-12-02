@@ -50,7 +50,153 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Jiren/069_Jiren"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Jiren/069_Jiren",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Jiren/069_Jiren",
+   "fotos": [
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_01..png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_02.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_03.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_04.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_05.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_06.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_07.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_08.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_09.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_10.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_11.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_12.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_13.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_18.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_19.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_20.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_21.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_22.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_23.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_24.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_25.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_26.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_27.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_28.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_29.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_30.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_31.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_32.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_33.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_34.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_35.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_36.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_37.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_38.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_39.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_40.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_41.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_42.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_43.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_44.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_45.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_46.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_47.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_48.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_49.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_50.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_51.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_53.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_54.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_55.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_56.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_57.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_58.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_59.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_60.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_61.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_62.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_63.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_64.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_65.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_66.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_67.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_68.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_69.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_70.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_71.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_72.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_73.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_74.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_75.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_82.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_83.png",
+    "lsw_sprite_sheet_jiren_the_gray_by_exigeek__by_me__by_keegixe-dbsqnpc_84.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "7": [
+     "Moverse"
+    ],
+    "29": [
+     "Puñetazos"
+    ],
+    "30": [
+     "Puñetazos"
+    ],
+    "31": [
+     "Puñetazos"
+    ],
+    "47": [
+     "Patadas"
+    ],
+    "48": [
+     "Patadas"
+    ],
+    "61": [
+     "Ki",
+     "Rayo"
+    ],
+    "63": [
+     "Ki",
+     "Rayo"
+    ],
+    "70": [
+     "Poder/aura"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "17": [
+     "Daño"
+    ],
+    "18": [
+     "Daño"
+    ],
+    "60": [
+     "Muerte"
+    ],
+    "32": [
+     "Combo 2"
+    ],
+    "33": [
+     "Combo 2"
+    ],
+    "53": [
+     "Combo 3"
+    ],
+    "54": [
+     "Combo 3"
+    ],
+    "44": [
+     "Patada 2"
+    ],
+    "45": [
+     "Patada 2"
+    ],
+    "34": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 136

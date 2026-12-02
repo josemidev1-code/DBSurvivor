@@ -50,7 +50,177 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Bills/020_Bills"
+   "pack": "01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Bills/020_Bills",
+   "packDir": "sprites/01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Bills/020_Bills",
+   "fotos": [
+    "Bills_03.png",
+    "Bills_04.png",
+    "Bills_05.png",
+    "Bills_08.png",
+    "Bills_10.png",
+    "Bills_11.png",
+    "Bills_16.png",
+    "Bills_17.png",
+    "Bills_18.png",
+    "Bills_20.png",
+    "Bills_21.png",
+    "Bills_22.png",
+    "Bills_23.png",
+    "Bills_25.png",
+    "Bills_26.png",
+    "Bills_28.png",
+    "Bills_29.png",
+    "Bills_35.png",
+    "Bills_36.png",
+    "Bills_37.png",
+    "Bills_38.png",
+    "Bills_39.png",
+    "Bills_40.png",
+    "Bills_41.png",
+    "Bills_42.png",
+    "Bills_43.png",
+    "Bills_44.png",
+    "Bills_47.png",
+    "Bills_48.png",
+    "Bills_49.png",
+    "Bills_50.png",
+    "Bills_51.png",
+    "Bills_52.png",
+    "Bills_53.png",
+    "Bills_54.png",
+    "Bills_55.png",
+    "Bills_56.png",
+    "Bills_60.png",
+    "Bills_61.png",
+    "Bills_62.png",
+    "Bills_63.png",
+    "Bills_64.png",
+    "Bills_65.png",
+    "Bills_67.png",
+    "Bills_73.png",
+    "Bills_75.png",
+    "Bills_77.png",
+    "Bills_79.png",
+    "Bills_82.png",
+    "Bills_89.png",
+    "Bills_90.png",
+    "Bills_92.png",
+    "Bills_93.png",
+    "Bills_98.png",
+    "Bills_99.png",
+    "Bills_100.png",
+    "Bills_101.png",
+    "Bills_104.png",
+    "Bills_105.png",
+    "Bills_111.png",
+    "Bills_112.png",
+    "Bills_113.png",
+    "Bills_114.png",
+    "Bills_116.png",
+    "Bills_118.png",
+    "Bills_119.png",
+    "Bills_120.png",
+    "Bills_127.png",
+    "Bills_130.png",
+    "Bills_131.png",
+    "Bills_132.png",
+    "Bills_133.png",
+    "Bills_137.png",
+    "Bills_140.png",
+    "Bills_141.png",
+    "Bills_144.png",
+    "Bills_145.png",
+    "Whis.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "13": [
+     "Moverse"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "19": [
+     "Puñetazos"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "25": [
+     "Patadas"
+    ],
+    "53": [
+     "Ki",
+     "Rayo"
+    ],
+    "56": [
+     "Ki",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "44": [
+     "Poder/aura"
+    ],
+    "45": [
+     "Poder/aura"
+    ],
+    "46": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Daño"
+    ],
+    "42": [
+     "Daño"
+    ],
+    "43": [
+     "Muerte"
+    ],
+    "27": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2"
+    ],
+    "31": [
+     "Combo 3"
+    ],
+    "32": [
+     "Combo 3"
+    ],
+    "33": [
+     "Combo 3"
+    ],
+    "34": [
+     "Patada 2"
+    ],
+    "35": [
+     "Patada 2"
+    ],
+    "75": [
+     "Brazos arriba"
+    ],
+    "54": [
+     "Ki (antes)"
+    ],
+    "62": [
+     "Rayo (antes)"
+    ],
+    "63": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 39

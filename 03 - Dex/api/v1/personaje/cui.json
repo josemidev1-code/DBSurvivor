@@ -44,7 +44,128 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/DeviantArt/439_CUI (TheWarriorFF2)"
+   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/DeviantArt/439_CUI (TheWarriorFF2)",
+   "packDir": "sprites/00_Dragon_Ball_Z/01_Namek_y_Freezer/DeviantArt/439_CUI (TheWarriorFF2)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png",
+    "038.png",
+    "039.png",
+    "040.png",
+    "041.png",
+    "042.png",
+    "043.png",
+    "044.png",
+    "045.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "30": [
+     "Ki"
+    ],
+    "31": [
+     "Ki"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Daño",
+     "Brazos arriba"
+    ],
+    "41": [
+     "Daño"
+    ],
+    "45": [
+     "Muerte"
+    ],
+    "7": [
+     "Combo 2"
+    ],
+    "8": [
+     "Combo 2"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "23": [
+     "Rayo"
+    ],
+    "24": [
+     "Rayo"
+    ],
+    "9": [
+     "Combo 3"
+    ],
+    "10": [
+     "Combo 3"
+    ]
+   }
   }
  ],
  "num": 99

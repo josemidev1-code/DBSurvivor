@@ -44,7 +44,269 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kefla/074_Kefla Super Sayajin"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kefla/074_Kefla Super Sayajin",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Kefla/074_Kefla Super Sayajin",
+   "fotos": [
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_03.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_04.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_05.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_06.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_07.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_08.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_09.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_10.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_11.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_12.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_13.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_14.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_15.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_19.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_20.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_21.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_22.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_24.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_26.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_27.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_34.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_35.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_36.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_37.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_38.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_39.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_40.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_41.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_42.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_43.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_44.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_45.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_46.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_47.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_48.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_49.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_50.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_51.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_53.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_55.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_56.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_57.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_58.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_59.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_60.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_61.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_62.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_63.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_64.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_65.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_66.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_67.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_68.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_69.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_70.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_71.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_72.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_73.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_74.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_75.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_76.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_77.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_78.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_79.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_80.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_81.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_82.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_83.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_84.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_85.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_86.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_87.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_88.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_89.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_91.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_92.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_93.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_94.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_95.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_96.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_97.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_98.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_99.png",
+    "kefla___ultimate_lsw_sheet_by_qsab101-dbust8q_100.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_02.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_03.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_04.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_05.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_06.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_07.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_08.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_09.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_10.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_11.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_12.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_13.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_14.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_15.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_16.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_17.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_18.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_19.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_20.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_21.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_22.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_23.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_24.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_25.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_26.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_27.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_28.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_29.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_30.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_31.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_32.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_33.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_34.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_35.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_36.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_37.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_38.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_39.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_40.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_41.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_42.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_43.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_44.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_45.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_46.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_47.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_48.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_49.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_50.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_51.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_52.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_53.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_54.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_55.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_56.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_57..png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_57.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_58.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_59.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_60.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_61.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_62.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_63.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_65.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_69.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_76.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_79.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_81.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_83.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_84.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_85.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_86.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_87.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_88.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_92.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_93.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_94.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_95.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_96.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_97.png",
+    "saitama_jus_sprites_by_xmaygrrr-d9oqas6_98.png"
+   ],
+   "usos": {
+    "117": [
+     "Guardia",
+     "Ki"
+    ],
+    "118": [
+     "Guardia"
+    ],
+    "136": [
+     "Moverse"
+    ],
+    "56": [
+     "Puñetazos"
+    ],
+    "57": [
+     "Puñetazos"
+    ],
+    "58": [
+     "Puñetazos"
+    ],
+    "59": [
+     "Puñetazos"
+    ],
+    "75": [
+     "Patadas"
+    ],
+    "76": [
+     "Patadas"
+    ],
+    "77": [
+     "Patadas"
+    ],
+    "78": [
+     "Patadas"
+    ],
+    "60": [
+     "Ki",
+     "Combo 2"
+    ],
+    "126": [
+     "Poder/aura"
+    ],
+    "128": [
+     "Poder/aura"
+    ],
+    "129": [
+     "Poder/aura"
+    ],
+    "93": [
+     "Daño"
+    ],
+    "94": [
+     "Daño"
+    ],
+    "97": [
+     "Muerte"
+    ],
+    "61": [
+     "Combo 2"
+    ],
+    "63": [
+     "Combo 3"
+    ],
+    "64": [
+     "Combo 3"
+    ],
+    "71": [
+     "Patada 2"
+    ],
+    "73": [
+     "Patada 2"
+    ],
+    "113": [
+     "Rayo"
+    ],
+    "101": [
+     "Rayo"
+    ],
+    "48": [
+     "Brazos arriba"
+    ],
+    "28": [
+     "Guardia (antes)"
+    ],
+    "29": [
+     "Guardia (antes)"
+    ],
+    "131": [
+     "Ki (antes)"
+    ],
+    "132": [
+     "Ki (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +340,182 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Kefla/202_KEFLA ssjblue,ssjblue evolution, Andrés Gamen"
+   "pack": "05_Fanmade_y_alternativos/Kefla/202_KEFLA ssjblue,ssjblue evolution, Andrés Gamen",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Kefla/202_KEFLA ssjblue,ssjblue evolution, Andrés Gamen",
+   "fotos": [
+    "1615880591728.png",
+    "1615880611580.png",
+    "1615880628928.png",
+    "1615880676612.png",
+    "1615880729338.png",
+    "1615880748086.png",
+    "1615880780483.png",
+    "1615880802654.png",
+    "1615880824670.png",
+    "1615880851776.png",
+    "1615880879421.png",
+    "1615880907397.png",
+    "1615880968848.png",
+    "1615881014028.png",
+    "1615881067251.png",
+    "1615881097410.png",
+    "1615881140465.png",
+    "1615881166591.png",
+    "1615881188941.png",
+    "1615881210022.png",
+    "1615881235672.png",
+    "1615881275219.png",
+    "1615881312256.png",
+    "1615881333186.png",
+    "1615881435541.png",
+    "1615881464206.png",
+    "1615881492116.png",
+    "1615881521429.png",
+    "1615881538808.png",
+    "1615881557330.png",
+    "1615881577117.png",
+    "1615881602236.png",
+    "1615881829316.png",
+    "1615881872962.png",
+    "1615881893703.png",
+    "1615881915845.png",
+    "1615881934178.png",
+    "1615881971231.png",
+    "1615882003520.png",
+    "1615882027717.png",
+    "1615882056748.png",
+    "1615882111692.png",
+    "1615882137351.png",
+    "1615882161400.png",
+    "1615882187322.png",
+    "1615882237543.png",
+    "1615882277638.png",
+    "1615882295057.png",
+    "1615882350075.png",
+    "1615882364886.png",
+    "1615882393886.png",
+    "1615882409318.png",
+    "1615882429070.png",
+    "1615882449481.png",
+    "1615882465099.png",
+    "1615882481525.png",
+    "1615882497733.png",
+    "1615882522938.png",
+    "1615882574959.png",
+    "1615882610536.png",
+    "1615882637414.png",
+    "1615882675617.png",
+    "1615882699874.png",
+    "1615882726381.png",
+    "1615883051034.png",
+    "1615883079787.png",
+    "1615883111567.png",
+    "1615883131118.png",
+    "1615883150226.png",
+    "1615883179283.png",
+    "1615883215299.png",
+    "1615883258359.png",
+    "1615883303213.png",
+    "1615883324585.png",
+    "1615883401309.png",
+    "1615883424724.png",
+    "1615883645718.png",
+    "1615883679426.png",
+    "1615883702767.png",
+    "1615883727122.png",
+    "1615883745170.png",
+    "1615883809423.png",
+    "1615883831611.png",
+    "1615883859093.png",
+    "1615884315973.png",
+    "1615884343653.png",
+    "1615884369524.png",
+    "1615884749338.png"
+   ],
+   "usos": {
+    "30": [
+     "Guardia"
+    ],
+    "26": [
+     "Moverse"
+    ],
+    "34": [
+     "Puñetazos"
+    ],
+    "35": [
+     "Puñetazos"
+    ],
+    "36": [
+     "Puñetazos"
+    ],
+    "40": [
+     "Patadas"
+    ],
+    "41": [
+     "Patadas"
+    ],
+    "54": [
+     "Ki",
+     "Rayo"
+    ],
+    "55": [
+     "Ki"
+    ],
+    "62": [
+     "Poder/aura"
+    ],
+    "63": [
+     "Poder/aura"
+    ],
+    "45": [
+     "Daño"
+    ],
+    "46": [
+     "Daño"
+    ],
+    "48": [
+     "Muerte"
+    ],
+    "82": [
+     "Retrato"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "18": [
+     "Combo 2"
+    ],
+    "37": [
+     "Combo 3"
+    ],
+    "38": [
+     "Combo 3"
+    ],
+    "39": [
+     "Patada 2"
+    ],
+    "42": [
+     "Patada 2"
+    ],
+    "52": [
+     "Rayo"
+    ],
+    "60": [
+     "Brazos arriba"
+    ],
+    "15": [
+     "Guardia (antes)"
+    ],
+    "16": [
+     "Guardia (antes)"
+    ],
+    "64": [
+     "Ki (antes)"
+    ],
+    "66": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 18

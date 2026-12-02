@@ -44,7 +44,151 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/089_Turles"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/089_Turles",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/089_Turles",
+   "fotos": [
+    "Turles1.png",
+    "Turles2.png",
+    "Turles3.png",
+    "Turles4.png",
+    "Turles5.png",
+    "Turles6.png",
+    "Turles7.png",
+    "Turles8.png",
+    "Turles9.png",
+    "Turles10.png",
+    "Turles11.png",
+    "Turles12.png",
+    "Turles13.png",
+    "Turles14.png",
+    "Turles15.png",
+    "Turles16.png",
+    "Turles17.png",
+    "Turles18.png",
+    "Turles19.png",
+    "Turles20.png",
+    "Turles21.png",
+    "Turles22.png",
+    "Turles23.png",
+    "Turles24.png",
+    "Turles25.png",
+    "Turles26.png",
+    "Turles27.png",
+    "Turles28.png",
+    "Turles29.png",
+    "Turles30.png",
+    "Turles31.png",
+    "Turles32.png",
+    "Turles33.png",
+    "Turles34.png",
+    "Turles35.png",
+    "Turles36.png",
+    "Turles37.png",
+    "Turles38.png",
+    "Turles39.png",
+    "Turles40.png",
+    "Turles41.png",
+    "Turles42.png",
+    "Turles43.png",
+    "Turles44.png",
+    "Turles45.png",
+    "Turles46.png",
+    "Turles47.png",
+    "Turles48.png",
+    "Turles49.png",
+    "Turles50.png",
+    "Turles51.png",
+    "Turles52.png",
+    "Turles53.png",
+    "Turles54.png",
+    "Turles55.png",
+    "Turles56.png",
+    "Turles57.png",
+    "Turles58.png",
+    "Turles59.png",
+    "Turles60.png",
+    "Turles61.png",
+    "Turles62.png",
+    "Turles63.png",
+    "Turles64.png",
+    "Turles65.png",
+    "Turles66.png",
+    "Turles67.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "22": [
+     "Patadas"
+    ],
+    "55": [
+     "Ki"
+    ],
+    "56": [
+     "Ki"
+    ],
+    "50": [
+     "Poder/aura"
+    ],
+    "51": [
+     "Poder/aura"
+    ],
+    "52": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "38": [
+     "Muerte"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "15": [
+     "Combo 2"
+    ],
+    "20": [
+     "Combo 3"
+    ],
+    "21": [
+     "Combo 3"
+    ],
+    "19": [
+     "Patada 2"
+    ],
+    "25": [
+     "Patada 2"
+    ],
+    "47": [
+     "Rayo"
+    ],
+    "54": [
+     "Rayo"
+    ],
+    "64": [
+     "Brazos arriba"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +222,192 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/236_TURLES SSJ MALIGNO, ANDRÉS GAMEN ANIMATIONS ✓"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/236_TURLES SSJ MALIGNO, ANDRÉS GAMEN ANIMATIONS ✓",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Turles/236_TURLES SSJ MALIGNO, ANDRÉS GAMEN ANIMATIONS ✓",
+   "fotos": [
+    "1626053626202.png",
+    "1626053652321.png",
+    "1626053771389.png",
+    "1626053790217.png",
+    "1626053831704.png",
+    "1626053864042.png",
+    "1626053892245.png",
+    "1626053908334.png",
+    "1626053935590.png",
+    "1626053976780.png",
+    "1626053997975.png",
+    "1626054213074.png",
+    "1626054245961.png",
+    "1626054266341.png",
+    "1626054330755.png",
+    "1626054361399.png",
+    "1626054428465.png",
+    "1626054454716.png",
+    "1626054471859.png",
+    "1626054509010.png",
+    "1626054552263.png",
+    "1626058350618.png",
+    "1626058395383.png",
+    "1626058419131.png",
+    "1626058440669.png",
+    "1626058456021.png",
+    "1626058614011.png",
+    "1626059449617.png",
+    "1626059600099.png",
+    "1626061274582.png",
+    "1626061295603.png",
+    "1626061317556.png",
+    "1626061337893.png",
+    "1626061356464.png",
+    "1626061395320.png",
+    "1626061423144.png",
+    "1626061449667.png",
+    "1626061470720.png",
+    "1626061505152.png",
+    "1626061523562.png",
+    "1626061543015.png",
+    "1626061567250.png",
+    "1626061616067.png",
+    "1626061656281.png",
+    "1626061678203.png",
+    "1626061738696.png",
+    "1626061854789.png",
+    "1626061888953.png",
+    "1626061924289.png",
+    "1626061964628.png",
+    "1626061985727.png",
+    "1626062007698.png",
+    "1626062052901.png",
+    "1626062073606.png",
+    "1626062257171.png",
+    "1626062279111.png",
+    "1626062575791.png",
+    "1626062631556.png",
+    "1626062668330.png",
+    "1626062687029.png",
+    "1626062711849.png",
+    "1626062782774.png",
+    "1626062815510.png",
+    "1626062921936.png",
+    "1626062945936.png",
+    "1626062971394.png",
+    "1626063005851.png",
+    "1626063046038.png",
+    "1626063067381.png",
+    "1626063115688.png",
+    "1626063242135.png",
+    "1626063295609.png",
+    "1626063331249.png",
+    "1626064047595.png",
+    "1626064094030.png",
+    "1626064148419.png",
+    "1626064199328.png",
+    "1626064240137.png",
+    "1626064267051.png",
+    "1626064305474.png",
+    "1626064416922.png",
+    "1626064445812.png",
+    "1626064467411.png",
+    "1626064537752.png",
+    "1626064624286.png",
+    "1626064676272.png",
+    "1626064743760.png",
+    "1626068803238.png",
+    "1626068860257.png",
+    "1626068901699.png",
+    "1626069112727.png",
+    "1626069159635.png",
+    "1626069235391.png",
+    "1626069265527.png",
+    "1626069451215.png",
+    "1626069483016.png",
+    "1626069514087.png",
+    "1626069561308.png",
+    "1626069584564.png"
+   ],
+   "usos": {
+    "9": [
+     "Guardia"
+    ],
+    "10": [
+     "Guardia"
+    ],
+    "77": [
+     "Moverse"
+    ],
+    "64": [
+     "Puñetazos"
+    ],
+    "65": [
+     "Puñetazos"
+    ],
+    "66": [
+     "Puñetazos"
+    ],
+    "48": [
+     "Patadas"
+    ],
+    "49": [
+     "Patadas"
+    ],
+    "17": [
+     "Ki"
+    ],
+    "18": [
+     "Ki"
+    ],
+    "84": [
+     "Poder/aura"
+    ],
+    "85": [
+     "Poder/aura"
+    ],
+    "86": [
+     "Poder/aura"
+    ],
+    "42": [
+     "Daño"
+    ],
+    "43": [
+     "Daño"
+    ],
+    "39": [
+     "Muerte"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "67": [
+     "Combo 2"
+    ],
+    "68": [
+     "Combo 2"
+    ],
+    "69": [
+     "Combo 2"
+    ],
+    "60": [
+     "Combo 3"
+    ],
+    "63": [
+     "Combo 3"
+    ],
+    "52": [
+     "Patada 2"
+    ],
+    "55": [
+     "Patada 2"
+    ],
+    "29": [
+     "Rayo"
+    ],
+    "34": [
+     "Rayo"
+    ],
+    "30": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 38

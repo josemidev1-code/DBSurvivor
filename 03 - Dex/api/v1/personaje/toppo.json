@@ -50,7 +50,175 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Toppo/087_Toppo"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Toppo/087_Toppo",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Toppo/087_Toppo",
+   "fotos": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_04.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_05.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_06.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_07.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_08.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_09.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_10.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_11.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_12.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_13.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_14.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_15.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_16.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_17.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_18.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_19.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_20.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_21.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_22.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_23.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_24.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_25.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_26.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_27.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_28.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_29.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_30.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_31.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_32.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_33.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_34.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_35.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_36.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_37.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_38.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_40.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_41.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_42.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_43.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_44.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_45.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_46.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_47.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_48.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_49.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_50.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_51.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_52.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_53.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_54.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_55.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_56.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_57.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_58.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_59.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_60.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_61.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_62.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_63.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_64.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_65.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_66.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_67.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_68.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_69.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_70.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_71.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_72.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_73.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_74.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_75.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_76.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_77.png",
+    "toppo_sprite_sheet_by_thekrillmaster-dbpuw71_78.png"
+   ],
+   "usos": {
+    "12": [
+     "Guardia",
+     "Ki"
+    ],
+    "16": [
+     "Moverse"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "19": [
+     "Puñetazos"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Patadas"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "59": [
+     "Ki",
+     "Ki (antes)"
+    ],
+    "52": [
+     "Poder/aura"
+    ],
+    "53": [
+     "Poder/aura"
+    ],
+    "54": [
+     "Poder/aura"
+    ],
+    "44": [
+     "Daño"
+    ],
+    "38": [
+     "Daño"
+    ],
+    "50": [
+     "Muerte"
+    ],
+    "27": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2"
+    ],
+    "33": [
+     "Combo 3"
+    ],
+    "34": [
+     "Combo 3"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "22": [
+     "Patada 2"
+    ],
+    "72": [
+     "Rayo"
+    ],
+    "75": [
+     "Rayo"
+    ],
+    "73": [
+     "Brazos arriba"
+    ],
+    "74": [
+     "Brazos arriba"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "3": [
+     "Guardia (antes)"
+    ],
+    "60": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 44

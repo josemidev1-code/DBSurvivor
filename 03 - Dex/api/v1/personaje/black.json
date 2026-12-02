@@ -44,7 +44,177 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/040_Goku Black 2"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/040_Goku Black 2",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/040_Goku Black 2",
+   "fotos": [
+    "Black-2_03.png",
+    "Black-2_04.png",
+    "Black-2_05.png",
+    "Black-2_06.png",
+    "Black-2_07.png",
+    "Black-2_08.png",
+    "Black-2_09.png",
+    "Black-2_10.png",
+    "Black-2_11.png",
+    "Black-2_12.png",
+    "Black-2_13.png",
+    "Black-2_14.png",
+    "Black-2_15.png",
+    "Black-2_16.png",
+    "Black-2_17.png",
+    "Black-2_18.png",
+    "Black-2_19.png",
+    "Black-2_24.png",
+    "Black-2_25.png",
+    "Black-2_26.png",
+    "Black-2_27.png",
+    "Black-2_30.png",
+    "Black-2_31.png",
+    "Black-2_32.png",
+    "Black-2_33.png",
+    "Black-2_35.png",
+    "Black-2_36.png",
+    "Black-2_37.png",
+    "Black-2_38.png",
+    "Black-2_39.png",
+    "Black-2_40.png",
+    "Black-2_41.png",
+    "Black-2_46.png",
+    "Black-2_47.png",
+    "Black-2_48.png",
+    "Black-2_49.png",
+    "Black-2_50.png",
+    "Black-2_51.png",
+    "Black-2_52.png",
+    "Black-2_53.png",
+    "Black-2_55.png",
+    "Black-2_56.png",
+    "Black-2_57.png",
+    "Black-2_58.png",
+    "Black-2_59.png",
+    "Black-2_62.png",
+    "Black-2_63.png",
+    "Black-2_64.png",
+    "Black-2_65.png",
+    "Black-2_67.png",
+    "Black-2_68.png",
+    "Black-2_69.png",
+    "Black-2_70.png",
+    "Black-2_71.png",
+    "Black-2_72.png",
+    "Black-2_73.png",
+    "Black-2_74.png",
+    "Black-2_75.png",
+    "Black-2_82.png",
+    "Black-2_89.png",
+    "Black-2_94.png",
+    "Black-2_95.png",
+    "Black-2_96.png",
+    "Black-2_97.png",
+    "Black-2_98.png",
+    "Black-2_99.png",
+    "Black-2_100.png",
+    "Black-2_101.png",
+    "Black-2_102.png",
+    "Black-2_103.png",
+    "Black-2_106.png",
+    "Black-2_107.png",
+    "Black-2_108.png",
+    "Black-2_109.png",
+    "Black-2_110.png",
+    "Black-2_111.png",
+    "Black-2_112.png",
+    "Black-2_115.png",
+    "Black-2_117.png",
+    "Black-2_120.png",
+    "Black-2_121.png",
+    "Black-2_122.png",
+    "Black-2_125.png",
+    "Black-2_126.png",
+    "Black-2_131.png",
+    "Black-2_133.png",
+    "Black-2_134.png",
+    "Black-2_135.png",
+    "Black-2_136.png",
+    "Black-2_137.png",
+    "Black-2_138.png",
+    "Black-2_139.png"
+   ],
+   "usos": {
+    "43": [
+     "Combo 2"
+    ],
+    "44": [
+     "Combo 2",
+     "Rayo",
+     "Ki"
+    ],
+    "45": [
+     "Combo 3",
+     "Rayo",
+     "Ki"
+    ],
+    "47": [
+     "Combo 3"
+    ],
+    "35": [
+     "Patada 2"
+    ],
+    "36": [
+     "Patada 2"
+    ],
+    "29": [
+     "Embestida",
+     "Moverse"
+    ],
+    "69": [
+     "Muerte"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "4": [
+     "Guardia"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "32": [
+     "Patadas"
+    ],
+    "33": [
+     "Patadas"
+    ],
+    "34": [
+     "Patadas"
+    ],
+    "70": [
+     "Poder/aura"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "63": [
+     "Daño"
+    ],
+    "64": [
+     "Daño"
+    ],
+    "46": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "48": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +248,251 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Goku Black/043_Goku Black SSJ(versión 2)"
+   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Goku Black/043_Goku Black SSJ(versión 2)",
+   "packDir": "sprites/01_Dragon_Ball_Super/09_Generales_y_manga/Goku Black/043_Goku Black SSJ(versión 2)",
+   "fotos": [
+    "Goku Black Ssj(2 Versão)1.png",
+    "Goku Black Ssj(2 Versão)2.png",
+    "Goku Black Ssj(2 Versão)3.png",
+    "Goku Black Ssj(2 Versão)4.png",
+    "Goku Black Ssj(2 Versão)5.png",
+    "Goku Black Ssj(2 Versão)6.png",
+    "Goku Black Ssj(2 Versão)7.png",
+    "Goku Black Ssj(2 Versão)8.png",
+    "Goku Black Ssj(2 Versão)9.png",
+    "Goku Black Ssj(2 Versão)10.png",
+    "Goku Black Ssj(2 Versão)11.png",
+    "Goku Black Ssj(2 Versão)12.png",
+    "Goku Black Ssj(2 Versão)13.png",
+    "Goku Black Ssj(2 Versão)14.png",
+    "Goku Black Ssj(2 Versão)15.png",
+    "Goku Black Ssj(2 Versão)16.png",
+    "Goku Black Ssj(2 Versão)17.png",
+    "Goku Black Ssj(2 Versão)18.png",
+    "Goku Black Ssj(2 Versão)19.png",
+    "Goku Black Ssj(2 Versão)20.png",
+    "Goku Black Ssj(2 Versão)21.png",
+    "Goku Black Ssj(2 Versão)22.png",
+    "Goku Black Ssj(2 Versão)23.png",
+    "Goku Black Ssj(2 Versão)24.png",
+    "Goku Black Ssj(2 Versão)25.png",
+    "Goku Black Ssj(2 Versão)26.png",
+    "Goku Black Ssj(2 Versão)27.png",
+    "Goku Black Ssj(2 Versão)28.png",
+    "Goku Black Ssj(2 Versão)29.png",
+    "Goku Black Ssj(2 Versão)30.png",
+    "Goku Black Ssj(2 Versão)31.png",
+    "Goku Black Ssj(2 Versão)32.png",
+    "Goku Black Ssj(2 Versão)33.png",
+    "Goku Black Ssj(2 Versão)34.png",
+    "Goku Black Ssj(2 Versão)35.png",
+    "Goku Black Ssj(2 Versão)36.png",
+    "Goku Black Ssj(2 Versão)37.png",
+    "Goku Black Ssj(2 Versão)38.png",
+    "Goku Black Ssj(2 Versão)39.png",
+    "Goku Black Ssj(2 Versão)40.png",
+    "Goku Black Ssj(2 Versão)41.png",
+    "Goku Black Ssj(2 Versão)42.png",
+    "Goku Black Ssj(2 Versão)43.png",
+    "Goku Black Ssj(2 Versão)44.png",
+    "Goku Black Ssj(2 Versão)45.png",
+    "Goku Black Ssj(2 Versão)46.png",
+    "Goku Black Ssj(2 Versão)47.png",
+    "Goku Black Ssj(2 Versão)48.png",
+    "Goku Black Ssj(2 Versão)49.png",
+    "Goku Black Ssj(2 Versão)50.png",
+    "Goku Black Ssj(2 Versão)51.png",
+    "Goku Black Ssj(2 Versão)52.png",
+    "Goku Black Ssj(2 Versão)53.png",
+    "Goku Black Ssj(2 Versão)54.png",
+    "Goku Black Ssj(2 Versão)55.png",
+    "Goku Black Ssj(2 Versão)56.png",
+    "Goku Black Ssj(2 Versão)57.png",
+    "Goku Black Ssj(2 Versão)58.png",
+    "Goku Black Ssj(2 Versão)59.png",
+    "Goku Black Ssj(2 Versão)60.png",
+    "Goku Black Ssj(2 Versão)61.png",
+    "Goku Black Ssj(2 Versão)62.png",
+    "Goku Black Ssj(2 Versão)63.png",
+    "Goku Black Ssj(2 Versão)64.png",
+    "Goku Black Ssj(2 Versão)65.png",
+    "Goku Black Ssj(2 Versão)66.png",
+    "Goku Black Ssj(2 Versão)67.png",
+    "Goku Black Ssj(2 Versão)68.png",
+    "Goku Black Ssj(2 Versão)69.png",
+    "Goku Black Ssj(2 Versão)70.png",
+    "Goku Black Ssj(2 Versão)71.png",
+    "Goku Black Ssj(2 Versão)72.png",
+    "Goku Black Ssj(2 Versão)73.png",
+    "Goku Black Ssj(2 Versão)74.png",
+    "Goku Black Ssj(2 Versão)75.png",
+    "Goku Black Ssj(2 Versão)76.png",
+    "Goku Black Ssj(2 Versão)77.png",
+    "Goku Black Ssj(2 Versão)78.png",
+    "Goku Black Ssj(2 Versão)79.png",
+    "Goku Black Ssj(2 Versão)80.png",
+    "Goku Black Ssj(2 Versão)81.png",
+    "Goku Black Ssj(2 Versão)82.png",
+    "Goku Black Ssj(2 Versão)83.png",
+    "Goku Black Ssj(2 Versão)84.png",
+    "Goku Black Ssj(2 Versão)85.png",
+    "Goku Black Ssj(2 Versão)86.png",
+    "Goku Black Ssj(2 Versão)87.png",
+    "Goku Black Ssj(2 Versão)88.png",
+    "Goku Black Ssj(2 Versão)89.png",
+    "Goku Black Ssj(2 Versão)90.png",
+    "Goku Black Ssj(2 Versão)91.png",
+    "Goku Black Ssj(2 Versão)92.png",
+    "Goku Black Ssj(2 Versão)93.png",
+    "Goku Black Ssj(2 Versão)94.png",
+    "Goku Black Ssj(2 Versão)95.png",
+    "Goku Black Ssj(2 Versão)96.png",
+    "Goku Black Ssj(2 Versão)97.png",
+    "Goku Black Ssj(2 Versão)98.png",
+    "Goku Black Ssj(2 Versão)99.png",
+    "Goku Black Ssj(2 Versão)100.png",
+    "Goku Black Ssj(2 Versão)101.png",
+    "Goku Black Ssj(2 Versão)102.png",
+    "Goku Black Ssj(2 Versão)103.png",
+    "Goku Black Ssj(2 Versão)104.png",
+    "Goku Black Ssj(2 Versão)105.png",
+    "Goku Black Ssj(2 Versão)106.png",
+    "Goku Black Ssj(2 Versão)107.png",
+    "Goku Black Ssj(2 Versão)108.png",
+    "Goku Black Ssj(2 Versão)109.png",
+    "Goku Black Ssj(2 Versão)110.png",
+    "Goku Black Ssj(2 Versão)111.png",
+    "Goku Black Ssj(2 Versão)112.png",
+    "Goku Black Ssj(2 Versão)113.png",
+    "Goku Black Ssj(2 Versão)114.png",
+    "Goku Black Ssj(2 Versão)115.png",
+    "Goku Black Ssj(2 Versão)116.png",
+    "Goku Black Ssj(2 Versão)117.png",
+    "Goku Black Ssj(2 Versão)118.png",
+    "Goku Black Ssj(2 Versão)119.png",
+    "Goku Black Ssj(2 Versão)120.png",
+    "Goku Black Ssj(2 Versão)121.png",
+    "Goku Black Ssj(2 Versão)122.png",
+    "Goku Black Ssj(2 Versão)123.png",
+    "Goku Black Ssj(2 Versão)124.png",
+    "Goku Black Ssj(2 Versão)125.png",
+    "Goku Black Ssj(2 Versão)126.png",
+    "Goku Black Ssj(2 Versão)127.png",
+    "Goku Black Ssj(2 Versão)128.png",
+    "Goku Black Ssj(2 Versão)129.png",
+    "Goku Black Ssj(2 Versão)130.png",
+    "Goku Black Ssj(2 Versão)131.png",
+    "Goku Black Ssj(2 Versão)132.png",
+    "Goku Black Ssj(2 Versão)133.png",
+    "Goku Black Ssj(2 Versão)134.png",
+    "Goku Black Ssj(2 Versão)135.png",
+    "Goku Black Ssj(2 Versão)136.png",
+    "Goku Black Ssj(2 Versão)137.png",
+    "Goku Black Ssj(2 Versão)138.png",
+    "Goku Black Ssj(2 Versão)139.png",
+    "Goku Black Ssj(2 Versão)140.png",
+    "Goku Black Ssj(2 Versão)141.png",
+    "Goku Black Ssj(2 Versão)142.png",
+    "Goku Black Ssj(2 Versão)143.png",
+    "Goku Black Ssj(2 Versão)144.png",
+    "Goku Black Ssj(2 Versão)145.png",
+    "Goku Black Ssj(2 Versão)146.png",
+    "Goku Black Ssj(2 Versão)147.png",
+    "Goku Black Ssj(2 Versão)148.png",
+    "Goku Black Ssj(2 Versão)149.png",
+    "Goku Black Ssj(2 Versão)150.png",
+    "Goku Black Ssj(2 Versão)151.png",
+    "Goku Black Ssj(2 Versão)152.png",
+    "Goku Black Ssj(2 Versão)153.png",
+    "Goku Black Ssj(2 Versão)154.png",
+    "Goku Black Ssj(2 Versão)155.png",
+    "Goku Black Ssj(2 Versão)156.png",
+    "Goku Black Ssj(2 Versão)157.png",
+    "Goku Black Ssj(2 Versão)158.png",
+    "Goku Black Ssj(2 Versão)159.png",
+    "Goku Black Ssj(2 Versão)160.png",
+    "Goku Black Ssj(2 Versão)161.png",
+    "Goku Black Ssj(2 Versão)162.png",
+    "Goku Black Ssj(2 Versão)163.png",
+    "Goku Black Ssj(2 Versão)164.png",
+    "Goku Black Ssj(2 Versão)165.png",
+    "Goku Black Ssj(2 Versão)166.png"
+   ],
+   "usos": {
+    "46": [
+     "Combo 2"
+    ],
+    "47": [
+     "Combo 2"
+    ],
+    "51": [
+     "Patada 2"
+    ],
+    "52": [
+     "Patada 2"
+    ],
+    "10": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "43": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "20": [
+     "Brazos arriba"
+    ],
+    "142": [
+     "Embestida",
+     "Moverse"
+    ],
+    "39": [
+     "Muerte"
+    ],
+    "11": [
+     "Guardia"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "44": [
+     "Puñetazos"
+    ],
+    "45": [
+     "Puñetazos"
+    ],
+    "48": [
+     "Patadas"
+    ],
+    "49": [
+     "Patadas"
+    ],
+    "50": [
+     "Patadas"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "30": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Daño"
+    ],
+    "38": [
+     "Daño"
+    ],
+    "84": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "85": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -112,7 +526,193 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/041_Goku Black Rose"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/041_Goku Black Rose",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Goku Black/041_Goku Black Rose",
+   "fotos": [
+    "Goku-Rose_03.png",
+    "Goku-Rose_04.png",
+    "Goku-Rose_05.png",
+    "Goku-Rose_06.png",
+    "Goku-Rose_07.png",
+    "Goku-Rose_08.png",
+    "Goku-Rose_09.png",
+    "Goku-Rose_10.png",
+    "Goku-Rose_11.png",
+    "Goku-Rose_12.png",
+    "Goku-Rose_13.png",
+    "Goku-Rose_14.png",
+    "Goku-Rose_15.png",
+    "Goku-Rose_17.png",
+    "Goku-Rose_18.png",
+    "Goku-Rose_19.png",
+    "Goku-Rose_20.png",
+    "Goku-Rose_21.png",
+    "Goku-Rose_22.png",
+    "Goku-Rose_23.png",
+    "Goku-Rose_24.png",
+    "Goku-Rose_25.png",
+    "Goku-Rose_26.png",
+    "Goku-Rose_27.png",
+    "Goku-Rose_28.png",
+    "Goku-Rose_29.png",
+    "Goku-Rose_30.png",
+    "Goku-Rose_31.png",
+    "Goku-Rose_32.png",
+    "Goku-Rose_34.png",
+    "Goku-Rose_35.png",
+    "Goku-Rose_36.png",
+    "Goku-Rose_37.png",
+    "Goku-Rose_38.png",
+    "Goku-Rose_39.png",
+    "Goku-Rose_40.png",
+    "Goku-Rose_41.png",
+    "Goku-Rose_42.png",
+    "Goku-Rose_43.png",
+    "Goku-Rose_44.png",
+    "Goku-Rose_45.png",
+    "Goku-Rose_46.png",
+    "Goku-Rose_47.png",
+    "Goku-Rose_48.png",
+    "Goku-Rose_49.png",
+    "Goku-Rose_50.png",
+    "Goku-Rose_51.png",
+    "Goku-Rose_52.png",
+    "Goku-Rose_53.png",
+    "Goku-Rose_55.png",
+    "Goku-Rose_56.png",
+    "Goku-Rose_57.png",
+    "Goku-Rose_58.png",
+    "Goku-Rose_59.png",
+    "Goku-Rose_60.png",
+    "Goku-Rose_61.png",
+    "Goku-Rose_63.png",
+    "Goku-Rose_65.png",
+    "Goku-Rose_66.png",
+    "Goku-Rose_67.png",
+    "Goku-Rose_69.png",
+    "Goku-Rose_70.png",
+    "Goku-Rose_71.png",
+    "Goku-Rose_72.png",
+    "Goku-Rose_73.png",
+    "Goku-Rose_74.png",
+    "Goku-Rose_75.png",
+    "Goku-Rose_76.png",
+    "Goku-Rose_77.png",
+    "Goku-Rose_78.png",
+    "Goku-Rose_79.png",
+    "Goku-Rose_82.png",
+    "Goku-Rose_83.png",
+    "Goku-Rose_84.png",
+    "Goku-Rose_85.png",
+    "Goku-Rose_86.png",
+    "Goku-Rose_87.png",
+    "Goku-Rose_88.png",
+    "Goku-Rose_89.png",
+    "Goku-Rose_90.png",
+    "Goku-Rose_92.png",
+    "Goku-Rose_94.png",
+    "Goku-Rose_95.png",
+    "Goku-Rose_96.png",
+    "Goku-Rose_99.png",
+    "Goku-Rose_100.png",
+    "Goku-Rose_103.png",
+    "Goku-Rose_104.png",
+    "Goku-Rose_107.png",
+    "Goku-Rose_108.png",
+    "Goku-Rose_109.png",
+    "Goku-Rose_110.png",
+    "Goku-Rose_111.png",
+    "Goku-Rose_112.png",
+    "Goku-Rose_113.png",
+    "Goku-Rose_114.png",
+    "Goku-Rose_118.png",
+    "Goku-Rose_120.png",
+    "Goku-Rose_121.png",
+    "Goku-Rose_122.png",
+    "Goku-Rose_123.png"
+   ],
+   "usos": {
+    "33": [
+     "Combo 2"
+    ],
+    "34": [
+     "Combo 2"
+    ],
+    "35": [
+     "Combo 3"
+    ],
+    "36": [
+     "Combo 3"
+    ],
+    "40": [
+     "Patada 2"
+    ],
+    "41": [
+     "Patada 2"
+    ],
+    "29": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "30": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "21": [
+     "Embestida",
+     "Moverse"
+    ],
+    "22": [
+     "Embestida",
+     "Moverse"
+    ],
+    "56": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "31": [
+     "Puñetazos"
+    ],
+    "32": [
+     "Puñetazos"
+    ],
+    "37": [
+     "Patadas"
+    ],
+    "38": [
+     "Patadas"
+    ],
+    "39": [
+     "Patadas"
+    ],
+    "27": [
+     "Poder/aura"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "52": [
+     "Daño"
+    ],
+    "54": [
+     "Daño"
+    ],
+    "72": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "97": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 14

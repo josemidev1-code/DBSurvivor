@@ -44,7 +44,124 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/00_Saiyans/Saibaman/086_Saibaman"
+   "pack": "00_Dragon_Ball_Z/00_Saiyans/Saibaman/086_Saibaman",
+   "packDir": "sprites/00_Dragon_Ball_Z/00_Saiyans/Saibaman/086_Saibaman",
+   "fotos": [
+    "Saibaman 1.png",
+    "Saibaman 2.png",
+    "Saibaman 3.png",
+    "Saibaman 4.png",
+    "Saibaman 5.png",
+    "Saibaman 6.png",
+    "Saibaman 7.png",
+    "Saibaman 8.png",
+    "Saibaman 9.png",
+    "Saibaman 10.png",
+    "Saibaman 11.png",
+    "Saibaman 12.png",
+    "Saibaman 13.png",
+    "Saibaman 14.png",
+    "Saibaman 15.png",
+    "Saibaman 16.png",
+    "Saibaman 17.png",
+    "Saibaman 18.png",
+    "Saibaman 19.png",
+    "Saibaman 20.png",
+    "Saibaman 21.png",
+    "Saibaman 22.png",
+    "Saibaman 23.png",
+    "Saibaman 24.png",
+    "Saibaman 25.png",
+    "Saibaman 26.png",
+    "Saibaman 27.png",
+    "Saibaman 28.png",
+    "Saibaman 29.png",
+    "Saibaman 30.png",
+    "Saibaman 31.png",
+    "Saibaman 32.png",
+    "Saibaman 33.png",
+    "Saibaman 34.png",
+    "Saibaman 35.png",
+    "Saibaman 36.png",
+    "Saibaman 37.png",
+    "Saibaman 38.png",
+    "Saibaman 39.png",
+    "Saibaman 40.png",
+    "Saibaman 41.png",
+    "Saibaman 42.png",
+    "Saibaman 43.png",
+    "Saibaman 44.png",
+    "Saibaman 45.png",
+    "Saibaman 46.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "15": [
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Patadas"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "25": [
+     "Ki"
+    ],
+    "26": [
+     "Ki"
+    ],
+    "29": [
+     "Poder/aura"
+    ],
+    "30": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Poder/aura"
+    ],
+    "17": [
+     "Daño"
+    ],
+    "21": [
+     "Daño"
+    ],
+    "24": [
+     "Muerte"
+    ],
+    "10": [
+     "Combo 2"
+    ],
+    "11": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 3"
+    ],
+    "16": [
+     "Combo 3"
+    ],
+    "34": [
+     "Rayo"
+    ],
+    "40": [
+     "Rayo"
+    ],
+    "33": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 30

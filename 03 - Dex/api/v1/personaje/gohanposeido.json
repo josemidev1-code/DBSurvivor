@@ -50,7 +50,157 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Gohan/036_Gohan Possuido"
+   "pack": "05_Fanmade_y_alternativos/Gohan/036_Gohan Possuido",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Gohan/036_Gohan Possuido",
+   "fotos": [
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_03.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_04.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_05.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_06.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_09.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_10.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_11.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_12.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_13.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_15.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_16.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_17.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_18.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_20.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_21.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_25.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_26.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_28.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_29.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_31.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_32.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_33.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_34.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_35.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_36.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_37.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_38.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_42.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_43.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_44.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_45.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_46.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_47.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_48.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_49.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_50.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_51.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_52.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_56.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_57.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_60.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_62.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_63.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_64.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_65.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_66.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_69.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_74.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_76.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_78.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_79.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_80.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_81.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_82.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_83.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_84.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_85.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_86.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_87.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_92.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_94.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_95.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_96.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_97.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_98.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_99.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_100.png",
+    "gohan_adulte_possession_xenoverse_v2_by_mangal666-dajhlib_101.png"
+   ],
+   "usos": {
+    "4": [
+     "Guardia",
+     "Ki"
+    ],
+    "5": [
+     "Guardia"
+    ],
+    "10": [
+     "Moverse"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "20": [
+     "Patadas"
+    ],
+    "54": [
+     "Patadas"
+    ],
+    "46": [
+     "Ki",
+     "Ki (antes)"
+    ],
+    "43": [
+     "Poder/aura"
+    ],
+    "44": [
+     "Poder/aura"
+    ],
+    "45": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "37": [
+     "Muerte"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "24": [
+     "Combo 2"
+    ],
+    "49": [
+     "Combo 3"
+    ],
+    "50": [
+     "Combo 3"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "61": [
+     "Rayo"
+    ],
+    "63": [
+     "Rayo"
+    ],
+    "17": [
+     "Brazos arriba"
+    ],
+    "64": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 49

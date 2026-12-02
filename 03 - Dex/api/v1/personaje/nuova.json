@@ -44,7 +44,63 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "02_GT/DeviantArt/470_NUOVA SHENRON (azazel300)"
+   "pack": "02_GT/DeviantArt/470_NUOVA SHENRON (azazel300)",
+   "packDir": "sprites/02_GT/DeviantArt/470_NUOVA SHENRON (azazel300)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "12": [
+     "Guardia",
+     "Poder/aura"
+    ],
+    "1": [
+     "Moverse"
+    ],
+    "2": [
+     "Puñetazos"
+    ],
+    "3": [
+     "Puñetazos"
+    ],
+    "4": [
+     "Patadas"
+    ],
+    "5": [
+     "Patadas"
+    ],
+    "10": [
+     "Ki"
+    ],
+    "11": [
+     "Ki"
+    ],
+    "13": [
+     "Poder/aura"
+    ],
+    "7": [
+     "Daño"
+    ],
+    "8": [
+     "Daño"
+    ]
+   }
   }
  ],
  "num": 79

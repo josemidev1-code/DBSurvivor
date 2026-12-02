@@ -44,7 +44,171 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/104_Zamasu"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/104_Zamasu",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/104_Zamasu",
+   "fotos": [
+    "Zamasu_02.png",
+    "Zamasu_03.png",
+    "Zamasu_04.png",
+    "Zamasu_05.png",
+    "Zamasu_06.png",
+    "Zamasu_07.png",
+    "Zamasu_08.png",
+    "Zamasu_09.png",
+    "Zamasu_10.png",
+    "Zamasu_11.png",
+    "Zamasu_13.png",
+    "Zamasu_14.png",
+    "Zamasu_15.png",
+    "Zamasu_16.png",
+    "Zamasu_18.png",
+    "Zamasu_24.png",
+    "Zamasu_25.png",
+    "Zamasu_26.png",
+    "Zamasu_27.png",
+    "Zamasu_28.png",
+    "Zamasu_31.png",
+    "Zamasu_32.png",
+    "Zamasu_33.png",
+    "Zamasu_34.png",
+    "Zamasu_35.png",
+    "Zamasu_36.png",
+    "Zamasu_37.png",
+    "Zamasu_40.png",
+    "Zamasu_42.png",
+    "Zamasu_43.png",
+    "Zamasu_44.png",
+    "Zamasu_46.png",
+    "Zamasu_47.png",
+    "Zamasu_49.png",
+    "Zamasu_50.png",
+    "Zamasu_51.png",
+    "Zamasu_52.png",
+    "Zamasu_53.png",
+    "Zamasu_54.png",
+    "Zamasu_55.png",
+    "Zamasu_56.png",
+    "Zamasu_58.png",
+    "Zamasu_61.png",
+    "Zamasu_62.png",
+    "Zamasu_63.png",
+    "Zamasu_64.png",
+    "Zamasu_65.png",
+    "Zamasu_66.png",
+    "Zamasu_67.png",
+    "Zamasu_68.png",
+    "Zamasu_70.png",
+    "Zamasu_72.png",
+    "Zamasu_74.png",
+    "Zamasu_79.png",
+    "Zamasu_80.png",
+    "Zamasu_81.png",
+    "Zamasu_82.png",
+    "Zamasu_83.png",
+    "Zamasu_84.png",
+    "Zamasu_85.png",
+    "Zamasu_86.png",
+    "Zamasu_87.png",
+    "Zamasu_88.png",
+    "Zamasu_89.png",
+    "Zamasu_90.png",
+    "Zamasu_93.png",
+    "Zamasu_94.png",
+    "Zamasu_95.png",
+    "Zamasu_97.png",
+    "Zamasu_98.png",
+    "Zamasu_100.png",
+    "Zamasu_101.png",
+    "Zamasu_102.png",
+    "Zamasu_107.png",
+    "Zamasu_110.png",
+    "Zamasu_111.png",
+    "Zamasu_113.png"
+   ],
+   "usos": {
+    "16": [
+     "Guardia",
+     "Puñetazos"
+    ],
+    "4": [
+     "Moverse"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "42": [
+     "Ki",
+     "Rayo"
+    ],
+    "37": [
+     "Ki",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "31": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "43": [
+     "Daño"
+    ],
+    "44": [
+     "Daño"
+    ],
+    "46": [
+     "Muerte"
+    ],
+    "8": [
+     "Brazos arriba"
+    ],
+    "18": [
+     "Combo 2"
+    ],
+    "19": [
+     "Combo 2"
+    ],
+    "57": [
+     "Combo 3"
+    ],
+    "58": [
+     "Combo 3"
+    ],
+    "60": [
+     "Combo 3"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "24": [
+     "Patada 2"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ],
+    "36": [
+     "Ki (antes)"
+    ],
+    "53": [
+     "Rayo (antes)"
+    ],
+    "55": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +242,189 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/105_Zamasu e Black Fusion"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/105_Zamasu e Black Fusion",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/105_Zamasu e Black Fusion",
+   "fotos": [
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_03.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_04.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_05.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_06.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_07.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_08.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_09.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_10.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_11.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_13.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_16.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_17.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_18.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_20.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_21.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_22.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_26.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_31.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_32.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_33.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_34.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_35.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_40.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_41.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_42.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_45.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_46.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_47.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_48.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_49.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_50.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_51.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_52.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_53.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_54.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_56.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_57.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_58.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_59.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_60.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_61.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_62.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_63.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_65.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_66.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_67.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_69.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_70.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_71.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_72.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_73.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_74.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_75.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_76.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_77.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_78.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_79.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_80.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_81.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_84.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_85.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_86.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_89.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_92.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_93.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_94.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_95.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_98.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_101.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_102.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_103.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_107.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_108.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_111.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_113.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_114.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_115.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_116.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_117.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_120.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_126.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_128.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_130.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_131.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_137.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_140.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_143.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_146.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_148.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_150.png",
+    "merged_zamasu_by_mv95_by_mv95-dauyk22_152.png"
+   ],
+   "usos": {
+    "32": [
+     "Guardia",
+     "Puñetazos"
+    ],
+    "30": [
+     "Moverse"
+    ],
+    "33": [
+     "Puñetazos"
+    ],
+    "43": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Patadas"
+    ],
+    "51": [
+     "Patadas"
+    ],
+    "46": [
+     "Ki",
+     "Combo 2",
+     "Rayo"
+    ],
+    "70": [
+     "Ki",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "59": [
+     "Poder/aura"
+    ],
+    "60": [
+     "Poder/aura"
+    ],
+    "61": [
+     "Poder/aura"
+    ],
+    "54": [
+     "Daño"
+    ],
+    "55": [
+     "Daño"
+    ],
+    "58": [
+     "Muerte"
+    ],
+    "44": [
+     "Combo 2"
+    ],
+    "45": [
+     "Combo 2"
+    ],
+    "47": [
+     "Combo 3"
+    ],
+    "49": [
+     "Combo 3"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "40": [
+     "Patada 2"
+    ],
+    "86": [
+     "Brazos arriba"
+    ],
+    "87": [
+     "Brazos arriba"
+    ],
+    "18": [
+     "Guardia (antes)"
+    ],
+    "19": [
+     "Guardia (antes)"
+    ],
+    "72": [
+     "Ki (antes)"
+    ],
+    "69": [
+     "Rayo (antes)"
+    ],
+    "71": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 42

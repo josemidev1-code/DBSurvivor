@@ -50,7 +50,76 @@
     "beam": "falta",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/DeviantArt/438_KIBITOSHIN (ErickFl)"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/DeviantArt/438_KIBITOSHIN (ErickFl)",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/DeviantArt/438_KIBITOSHIN (ErickFl)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "11": [
+     "Ki"
+    ],
+    "16": [
+     "Ki"
+    ],
+    "2": [
+     "Poder/aura"
+    ],
+    "4": [
+     "Poder/aura"
+    ],
+    "20": [
+     "Daño"
+    ],
+    "19": [
+     "Daño"
+    ]
+   }
   }
  ],
  "num": 100

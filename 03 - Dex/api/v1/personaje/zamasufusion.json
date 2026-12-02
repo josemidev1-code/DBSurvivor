@@ -44,7 +44,215 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/106_Zamasu e Black Fusão Desmanchando"
+   "pack": "01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/106_Zamasu e Black Fusão Desmanchando",
+   "packDir": "sprites/01_Dragon_Ball_Super/03_Trunks_del_futuro/Zamasu/106_Zamasu e Black Fusão Desmanchando",
+   "fotos": [
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_03.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_04.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_05.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_06.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_07.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_08.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_09.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_10.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_11.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_13.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_14.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_15.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_16.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_18.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_19.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_20.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_21.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_22.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_23.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_24.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_27.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_28.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_29.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_33.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_34.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_35.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_37.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_40.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_42.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_44.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_45.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_47.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_48.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_49.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_50.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_52.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_53.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_55.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_56.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_57.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_59.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_60.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_61.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_68.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_71.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_72.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_73.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_74.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_75.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_76.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_77.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_78.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_79.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_81.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_82.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_83.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_84.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_85.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_86.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_87.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_89.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_92.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_93.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_94.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_95.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_96.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_97.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_98.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_100.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_101.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_102.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_103.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_104.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_105.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_106.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_107.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_109.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_110.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_112.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_118.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_119.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_120.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_121.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_122.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_123.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_125.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_126.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_127.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_128.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_129.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_130.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_132.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_133.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_135.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_136.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_137.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_138.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_143.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_144.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_145.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_146.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_147.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_148.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_149.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_150.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_151.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_152.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_153.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_154.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_156.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_158.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_159.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_161.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_162.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_166.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_169.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_170.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_172.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_174.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_180.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_181.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_182.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_184.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_185.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_186.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_188.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_189.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_195.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_196.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_197.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_199.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_200.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_202.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_203.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_204.png",
+    "Zamasu-e-Black-Fusão-Se-Desmanchando_205.png"
+   ],
+   "usos": {
+    "2": [
+     "Guardia"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "31": [
+     "Moverse"
+    ],
+    "44": [
+     "Puñetazos"
+    ],
+    "84": [
+     "Puñetazos"
+    ],
+    "79": [
+     "Puñetazos"
+    ],
+    "47": [
+     "Patadas"
+    ],
+    "48": [
+     "Patadas"
+    ],
+    "68": [
+     "Ki",
+     "Rayo"
+    ],
+    "69": [
+     "Ki",
+     "Combo 2",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "112": [
+     "Poder/aura"
+    ],
+    "113": [
+     "Poder/aura"
+    ],
+    "70": [
+     "Combo 2"
+    ],
+    "76": [
+     "Patada 2"
+    ],
+    "77": [
+     "Patada 2"
+    ],
+    "135": [
+     "Brazos arriba"
+    ],
+    "58": [
+     "Combo 3"
+    ],
+    "53": [
+     "Combo 3"
+    ],
+    "65": [
+     "Ki (antes)"
+    ],
+    "125": [
+     "Rayo (antes)"
+    ],
+    "126": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 111

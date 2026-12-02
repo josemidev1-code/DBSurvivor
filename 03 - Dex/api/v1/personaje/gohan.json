@@ -50,7 +50,167 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "07_Personajes_sin_saga_concreta/Gohan/033_Gohan"
+   "pack": "07_Personajes_sin_saga_concreta/Gohan/033_Gohan",
+   "packDir": "sprites/07_Personajes_sin_saga_concreta/Gohan/033_Gohan",
+   "fotos": [
+    "Gohan_03.png",
+    "Gohan_04.png",
+    "Gohan_05.png",
+    "Gohan_06.png",
+    "Gohan_07.png",
+    "Gohan_08.png",
+    "Gohan_09.png",
+    "Gohan_10.png",
+    "Gohan_15.png",
+    "Gohan_16.png",
+    "Gohan_17.png",
+    "Gohan_18.png",
+    "Gohan_19.png",
+    "Gohan_20.png",
+    "Gohan_21.png",
+    "Gohan_23.png",
+    "Gohan_24.png",
+    "Gohan_27.png",
+    "Gohan_31.png",
+    "Gohan_32.png",
+    "Gohan_33.png",
+    "Gohan_34.png",
+    "Gohan_37.png",
+    "Gohan_38.png",
+    "Gohan_39.png",
+    "Gohan_40.png",
+    "Gohan_41.png",
+    "Gohan_42.png",
+    "Gohan_43.png",
+    "Gohan_44.png",
+    "Gohan_45.png",
+    "Gohan_46.png",
+    "Gohan_47.png",
+    "Gohan_48.png",
+    "Gohan_52.png",
+    "Gohan_53.png",
+    "Gohan_54.png",
+    "Gohan_58.png",
+    "Gohan_60.png",
+    "Gohan_61.png",
+    "Gohan_64.png",
+    "Gohan_65.png",
+    "Gohan_66.png",
+    "Gohan_67.png",
+    "Gohan_69.png",
+    "Gohan_73.png",
+    "Gohan_78.png",
+    "Gohan_79.png",
+    "Gohan_80.png",
+    "Gohan_81.png",
+    "Gohan_82.png",
+    "Gohan_83.png",
+    "Gohan_84.png",
+    "Gohan_85.png",
+    "Gohan_89.png",
+    "Gohan_91.png",
+    "Gohan_92.png",
+    "Gohan_93.png",
+    "Gohan_94.png",
+    "Gohan_95.png",
+    "Gohan_99.png",
+    "Gohan_100.png",
+    "Gohan_102.png",
+    "Gohan_104.png",
+    "Gohan_105.png",
+    "Gohan_106.png",
+    "Gohan_107.png",
+    "Gohan_108.png"
+   ],
+   "usos": {
+    "27": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2"
+    ],
+    "30": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "32": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "56": [
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "58": [
+     "Rayo"
+    ],
+    "19": [
+     "Brazos arriba",
+     "Técnica Masenko"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "52": [
+     "Ki"
+    ],
+    "55": [
+     "Ki"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "49": [
+     "Daño"
+    ],
+    "53": [
+     "Muerte"
+    ],
+    "39": [
+     "Técnica Masenko"
+    ],
+    "57": [
+     "Técnica Kamehameha",
+     "Ki (antes)"
+    ],
+    "59": [
+     "Técnica Kamehameha"
+    ],
+    "36": [
+     "Técnica Ráfaga de Ki"
+    ],
+    "38": [
+     "Técnica Ráfaga de Ki"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +244,144 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/037_Teen Gohan SSJ"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/037_Teen Gohan SSJ",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/037_Teen Gohan SSJ",
+   "fotos": [
+    "Kid Gohan SSJ 1.png",
+    "Kid Gohan SSJ 2.png",
+    "Kid Gohan SSJ 3.png",
+    "Kid Gohan SSJ 4.png",
+    "Kid Gohan SSJ 5.png",
+    "Kid Gohan SSJ 6.png",
+    "Kid Gohan SSJ 7.png",
+    "Kid Gohan SSJ 8.png",
+    "Kid Gohan SSJ 9.png",
+    "Kid Gohan SSJ 10.png",
+    "Kid Gohan SSJ 11.png",
+    "Kid Gohan SSJ 12.png",
+    "Kid Gohan SSJ 13.png",
+    "Kid Gohan SSJ 14.png",
+    "Kid Gohan SSJ 16.png",
+    "Kid Gohan SSJ 17.png",
+    "Kid Gohan SSJ 18.png",
+    "Kid Gohan SSJ 19.png",
+    "Kid Gohan SSJ 20.png",
+    "Kid Gohan SSJ 21.png",
+    "Kid Gohan SSJ 22.png",
+    "Kid Gohan SSJ 23.png",
+    "Kid Gohan SSJ 24.png",
+    "Kid Gohan SSJ 25.png",
+    "Kid Gohan SSJ 26.png",
+    "Kid Gohan SSJ 27.png",
+    "Kid Gohan SSJ 28.png",
+    "Kid Gohan SSJ 29.png",
+    "Kid Gohan SSJ 30.png",
+    "Kid Gohan SSJ 31.png",
+    "Kid Gohan SSJ 32.png",
+    "Kid Gohan SSJ 33.png",
+    "Kid Gohan SSJ 34.png",
+    "Kid Gohan SSJ 35.png",
+    "Kid Gohan SSJ 36.png",
+    "Kid Gohan SSJ 37.png",
+    "Kid Gohan SSJ 38.png",
+    "Kid Gohan SSJ 39.png",
+    "Kid Gohan SSJ 40.png",
+    "Kid Gohan SSJ 41.png",
+    "Kid Gohan SSJ 42.png",
+    "Kid Gohan SSJ 43.png",
+    "Kid Gohan SSJ 44.png",
+    "Kid Gohan SSJ 45.png",
+    "Kid Gohan SSJ 46.png",
+    "Kid Gohan SSJ 47.png",
+    "Kid Gohan SSJ 48.png",
+    "Kid Gohan SSJ 49.png",
+    "Kid Gohan SSJ 50.png",
+    "Kid Gohan SSJ 51.png",
+    "Kid Gohan SSJ 52.png",
+    "Kid Gohan SSJ 53.png",
+    "Kid Gohan SSJ 54.png",
+    "Kid Gohan SSJ 55.png",
+    "Kid Gohan SSJ 56.png",
+    "Kid Gohan SSJ 57.png"
+   ],
+   "usos": {
+    "27": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 2"
+    ],
+    "37": [
+     "Combo 3"
+    ],
+    "38": [
+     "Combo 3"
+    ],
+    "12": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "13": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "2": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "10": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "6": [
+     "Embestida",
+     "Moverse"
+    ],
+    "29": [
+     "Muerte"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "24": [
+     "Daño"
+    ],
+    "25": [
+     "Daño"
+    ],
+    "51": [
+     "Ki (antes)"
+    ],
+    "53": [
+     "Ki (antes)"
+    ],
+    "50": [
+     "Rayo (antes)"
+    ],
+    "54": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +415,158 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/038_Teen Gohan SSJ2"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/038_Teen Gohan SSJ2",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/038_Teen Gohan SSJ2",
+   "fotos": [
+    "Teen-Gohan_03.png",
+    "Teen-Gohan_04.png",
+    "Teen-Gohan_05.png",
+    "Teen-Gohan_06.png",
+    "Teen-Gohan_07.png",
+    "Teen-Gohan_08.png",
+    "Teen-Gohan_09.png",
+    "Teen-Gohan_11.png",
+    "Teen-Gohan_12.png",
+    "Teen-Gohan_13.png",
+    "Teen-Gohan_14.png",
+    "Teen-Gohan_16.png",
+    "Teen-Gohan_17.png",
+    "Teen-Gohan_18.png",
+    "Teen-Gohan_19.png",
+    "Teen-Gohan_20.png",
+    "Teen-Gohan_21.png",
+    "Teen-Gohan_22.png",
+    "Teen-Gohan_23.png",
+    "Teen-Gohan_24.png",
+    "Teen-Gohan_25.png",
+    "Teen-Gohan_26.png",
+    "Teen-Gohan_27.png",
+    "Teen-Gohan_28.png",
+    "Teen-Gohan_30.png",
+    "Teen-Gohan_31.png",
+    "Teen-Gohan_32.png",
+    "Teen-Gohan_33.png",
+    "Teen-Gohan_34.png",
+    "Teen-Gohan_35.png",
+    "Teen-Gohan_36.png",
+    "Teen-Gohan_38.png",
+    "Teen-Gohan_39.png",
+    "Teen-Gohan_40.png",
+    "Teen-Gohan_41.png",
+    "Teen-Gohan_45.png",
+    "Teen-Gohan_47.png",
+    "Teen-Gohan_48.png",
+    "Teen-Gohan_50.png",
+    "Teen-Gohan_51.png",
+    "Teen-Gohan_52.png",
+    "Teen-Gohan_56.png",
+    "Teen-Gohan_58.png",
+    "Teen-Gohan_59.png",
+    "Teen-Gohan_63.png",
+    "Teen-Gohan_64.png",
+    "Teen-Gohan_65.png",
+    "Teen-Gohan_66.png",
+    "Teen-Gohan_67.png",
+    "Teen-Gohan_68.png",
+    "Teen-Gohan_71.png",
+    "Teen-Gohan_75.png",
+    "Teen-Gohan_76.png",
+    "Teen-Gohan_77.png",
+    "Teen-Gohan_78.png",
+    "Teen-Gohan_80.png",
+    "Teen-Gohan_81.png",
+    "Teen-Gohan_82.png",
+    "Teen-Gohan_83.png"
+   ],
+   "usos": {
+    "27": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 2",
+     "Daño"
+    ],
+    "29": [
+     "Combo 2"
+    ],
+    "20": [
+     "Combo 3"
+    ],
+    "25": [
+     "Combo 3"
+    ],
+    "17": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "18": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "2": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "14": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "44": [
+     "Brazos arriba"
+    ],
+    "45": [
+     "Brazos arriba"
+    ],
+    "46": [
+     "Brazos arriba"
+    ],
+    "6": [
+     "Embestida",
+     "Moverse"
+    ],
+    "34": [
+     "Muerte"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "30": [
+     "Daño"
+    ],
+    "55": [
+     "Ki (antes)"
+    ],
+    "57": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "54": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +600,179 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico",
+   "fotos": [
+    "Gohan Mistic 1.png",
+    "Gohan Mistic 2.png",
+    "Gohan Mistic 3.png",
+    "Gohan Mistic 4.png",
+    "Gohan Mistic 5.png",
+    "Gohan Mistic 6.png",
+    "Gohan Mistic 7.png",
+    "Gohan Mistic 8.png",
+    "Gohan Mistic 9.png",
+    "Gohan Mistic 10.png",
+    "Gohan Mistic 11.png",
+    "Gohan Mistic 12.png",
+    "Gohan Mistic 13.png",
+    "Gohan Mistic 14.png",
+    "Gohan Mistic 15.png",
+    "Gohan Mistic 16.png",
+    "Gohan Mistic 17.png",
+    "Gohan Mistic 18.png",
+    "Gohan Mistic 19.png",
+    "Gohan Mistic 20.png",
+    "Gohan Mistic 21.png",
+    "Gohan Mistic 22.png",
+    "Gohan Mistic 23.png",
+    "Gohan Mistic 24.png",
+    "Gohan Mistic 25.png",
+    "Gohan Mistic 26.png",
+    "Gohan Mistic 27.png",
+    "Gohan Mistic 28.png",
+    "Gohan Mistic 29.png",
+    "Gohan Mistic 30.png",
+    "Gohan Mistic 31.png",
+    "Gohan Mistic 32.png",
+    "Gohan Mistic 33.png",
+    "Gohan Mistic 34.png",
+    "Gohan Mistic 35.png",
+    "Gohan Mistic 36.png",
+    "Gohan Mistic 37.png",
+    "Gohan Mistic 38.png",
+    "Gohan Mistic 39.png",
+    "Gohan Mistic 40.png",
+    "Gohan Mistic 41.png",
+    "Gohan Mistic 42.png",
+    "Gohan Mistic 43.png",
+    "Gohan Mistic 44.png",
+    "Gohan Mistic 45.png",
+    "Gohan Mistic 46.png",
+    "Gohan Mistic 47.png",
+    "Gohan Mistic 48.png",
+    "Gohan Mistic 49.png",
+    "Gohan Mistic 50.png",
+    "Gohan Mistic 51.png",
+    "Gohan Mistic 52.png",
+    "Gohan Mistic 53.png",
+    "Gohan Mistic 54.png",
+    "Gohan Mistic 55.png",
+    "Gohan Mistic 56.png",
+    "Gohan Mistic 57.png",
+    "Gohan Mistic 58.png",
+    "Gohan Mistic 59.png",
+    "Gohan Mistic 60.png",
+    "Gohan Mistic 61.png",
+    "Gohan Mistic 62.png",
+    "Gohan Mistic 63.png",
+    "Gohan Mistic 64.png",
+    "Gohan Mistic 65.png",
+    "Gohan Mistic 66.png",
+    "Gohan Mistic 67.png",
+    "Gohan Mistic 68.png",
+    "Gohan Mistic 69.png",
+    "Gohan Mistic 70.png",
+    "Gohan Mistic 71.png",
+    "Gohan Mistic 72.png",
+    "Gohan Mistic 73.png",
+    "Gohan Mistic 74.png",
+    "Gohan Mistic 75.png",
+    "Gohan Mistic 76.png",
+    "Gohan Mistic 77.png",
+    "Gohan Mistic 78.png",
+    "Gohan Mistic 79.png",
+    "Gohan Mistic 80.png",
+    "Gohan Mistic 81.png",
+    "Gohan Mistic 82.png",
+    "Gohan Mistic 83.png",
+    "Gohan Mistic 84.png",
+    "Gohan Mistic 85.png",
+    "Gohan Mistic 86.png",
+    "Gohan Mistic 87.png",
+    "Gohan Mistic 88.png",
+    "Gohan Mistic 89.png",
+    "Gohan Mistic 90.png",
+    "Gohan Mistic 91.png",
+    "Gohan Mistic 92.png",
+    "Gohan Mistic 93.png",
+    "Gohan Mistic 94.png",
+    "Gohan Mistic 95.png"
+   ],
+   "usos": {
+    "49": [
+     "Patada 2",
+     "Patadas"
+    ],
+    "52": [
+     "Patada 2"
+    ],
+    "74": [
+     "Rayo",
+     "Ki"
+    ],
+    "76": [
+     "Rayo",
+     "Ki"
+    ],
+    "4": [
+     "Brazos arriba"
+    ],
+    "24": [
+     "Embestida",
+     "Moverse"
+    ],
+    "69": [
+     "Muerte"
+    ],
+    "12": [
+     "Guardia"
+    ],
+    "13": [
+     "Guardia"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "43": [
+     "Puñetazos"
+    ],
+    "50": [
+     "Patadas"
+    ],
+    "51": [
+     "Patadas"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "72": [
+     "Poder/aura"
+    ],
+    "73": [
+     "Poder/aura"
+    ],
+    "62": [
+     "Daño"
+    ],
+    "63": [
+     "Daño"
+    ],
+    "75": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "77": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 7

@@ -78,6 +78,26 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-cont
 .leyenda{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:18px;margin:6px 0}
 .leyenda span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #000;vertical-align:middle}
 .leyenda .l1::before{background:var(--ok)}.leyenda .l2::before{background:var(--mid)}.leyenda .l3::before{background:var(--bad)}
+.extra{margin-top:18px}
+.extra h2{font-family:var(--pix);font-size:11px;color:var(--orange);margin:18px 0 8px}
+.faltan{display:flex;flex-wrap:wrap;gap:6px}
+.faltan span{font-family:var(--pix);font-size:8px;padding:6px 8px;border:2px solid #000;background:var(--panel2)}
+.faltan .falta{box-shadow:0 0 0 2px var(--bad)}.faltan .quieta{box-shadow:0 0 0 2px var(--mid)}
+.gifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gif{background:var(--panel);border:3px solid #000;box-shadow:0 0 0 2px var(--edge);padding:6px;margin:0}
+.gif img{width:100%;aspect-ratio:2/1;display:block;background:#140802}
+.gif figcaption{font-family:var(--pix);font-size:8px;margin-top:6px;line-height:1.6}
+.gif figcaption small{display:block;font-family:var(--vt);font-size:16px;color:var(--dim)}
+.gif.aqui{box-shadow:0 0 0 3px var(--ki)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.foto{background:#e9e2d6;border:2px solid #000;box-shadow:0 0 0 2px #5a3a20;margin:0;position:relative;padding:2px}
+.foto img{width:100%;height:84px;object-fit:contain;display:block}
+.foto figcaption{font-family:var(--vt);font-size:14px;color:#1a0a00;line-height:1.05;min-height:1em;text-align:center}
+.foto .n{position:absolute;left:2px;top:1px;font-family:var(--pix);font-size:6px;color:#5a3a20}
+.foto.usado{box-shadow:0 0 0 2px var(--ok)}.foto.libre{opacity:.82}
+.opc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;color:var(--dim)}
+.opc button{font-family:var(--pix);font-size:8px;padding:6px 8px;background:var(--panel2);color:var(--ink);border:2px solid #000;box-shadow:0 0 0 2px var(--edge);cursor:pointer}
+.opc button[aria-pressed=true]{background:var(--ki);color:#1a0a00}
 .cargando{font-family:var(--pix);font-size:10px;text-align:center;padding:60px;color:var(--ki)}
 footer{color:var(--dim);font-size:16px;margin:30px 0 10px;text-align:center}
 </style>
@@ -92,6 +112,7 @@ footer{color:var(--dim);font-size:16px;margin:30px 0 10px;text-align:center}
   <footer>Datos del anime: <a href="https://dragonball-api.com" target="_blank" rel="noopener">dragonball-api.com</a> · lo que no tiene la API, inventado como en el anime · API propia en <a href="api/v1/personaje/index.json">api/v1/personaje/</a></footer>
 </div>
 <script src="datos.js"></script>
+<script src="gifs.js"></script>
 <script src="../02 - Código del juego/ui_imagenes.js"></script>
 <script src="../02 - Código del juego/animaciones_juego.js"></script>
 <script>
@@ -203,11 +224,40 @@ function ficha(id,fn){
       <p class="desc"><a href="api/v1/personaje/${esc(p.id)}.json">api/v1/personaje/${esc(p.id)}.json</a>${p.api?` · fuente: <a href="${esc(p.api.url)}" target="_blank" rel="noopener">dragonball-api #${p.api.id} (${esc(p.api.nombre)})</a>`:''}</p>
     </div>
   </div>`;
+  app.insertAdjacentHTML('beforeend',extra(p,f));
+  cargarPack(f);
+  app.querySelectorAll('[data-solo]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+    app.querySelectorAll('.foto.usado').forEach(x=>x.hidden=on)});
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{location.hash=p.id+'/'+b.dataset.f});
   const ref=H.anims.Idle?H.anims.Idle.h:60;
   animar($('#grande'),H.anims.Idle,{suelo:.86,ref:ref*0.75});
   app.querySelectorAll('canvas[data-hoja]').forEach(c=>animar(c,H.anims[c.dataset.hoja]||H.anims.Idle,{suelo:.92,ref}));
 }
+// ---------- debajo de la ficha: lo que falta, cómo se ve en el juego y el pack original ----------
+const G=window.DEX_GIFS||{};
+// En la copia publicada los fotogramas van empaquetados (PACKS_ONLINE); en el PC se leen de sprites/.
+function fotoSrc(f,i,n){const P=(window.PACK_IMG||{})[f.packDir];return P?P[i]:'../'+encodeURI(f.packDir)+'/'+encodeURIComponent(n)}
+function cargarPack(f){const u=(window.PACKS_ONLINE||{})[f.packDir];if(!u||(window.PACK_IMG||{})[f.packDir])return;
+  const s=document.createElement('script');s.src=u;s.onload=()=>{const y=scrollY;ruta();scrollTo(0,y)};document.head.appendChild(s)}
+function extra(p,f){
+  const fal=ANIM.filter(a=>a[0]!=='portrait'&&f.animaciones[a[0]]!=='animada');
+  const faltan=fal.length?`<div class="faltan">${fal.map(a=>`<span class="${f.animaciones[a[0]]}">${a[1]} · ${f.animaciones[a[0]]==='falta'?'FALTA':'1 FOTOGRAMA'}</span>`).join('')}</div>`
+    :'<p class="desc">No le falta ninguna animación.</p>';
+  const g=G[p.id];
+  const tec=g?`<div class="gifs">${g.tecnicas.map((t,i)=>`<figure class="gif"><img src="${esc(t.gif)}" alt="${esc(t.name)} en el juego" loading="lazy"><figcaption>TECLA ${i+1} · ${esc(t.name)}</figcaption></figure>`).join('')}</div>`
+    :'<p class="desc">Aún sin grabar. Vamos poco a poco: de momento están Goku, Vegeta, Gohan, Piccolo y Krilin.</p>';
+  const tra=g?(g.formas.length?`<div class="gifs">${g.formas.map(t=>`<figure class="gif ${t.n===f.n?'aqui':''}"><img src="${esc(t.gif)}" alt="Transformación en ${esc(t.nombre)}" loading="lazy"><figcaption>${esc(t.desde)} → ${esc(t.nombre)}${t.n<=4?`<small>En partida: al llegar al nivel ${[0,10,20,30,40][t.n]}</small>`:'<small>Solo con el deseo de Shenron (no se alcanza subiendo de nivel)</small>'}</figcaption></figure>`).join('')}</div>`:'<p class="desc">No tiene transformaciones.</p>'):'';
+  const fotos=f.fotos||[],usados=Object.keys(f.usos||{}).length;
+  const pack=f.packDir?`<p class="desc">Pack: <b>${esc(f.packDir.split('/').pop())}</b><br><small>sprites/${esc(f.packDir.replace(/^sprites\//,''))}</small><br>${fotos.length} fotogramas · ${usados} usados en el juego (borde verde) · ${fotos.length-usados} sin usar</p>
+    <div class="opc"><button data-solo aria-pressed="false">VER SOLO LOS SIN USAR</button></div>
+    <div class="fotos">${fotos.map((n,i)=>{const u=(f.usos||{})[i];return `<figure class="foto ${u?'usado':'libre'}" title="${esc(n)}"><span class="n">${i}</span><img src="${fotoSrc(f,i,n)}" alt="" loading="lazy"><figcaption>${u?esc(u.join(', ')):''}</figcaption></figure>`}).join('')}</div>`
+    :'<p class="desc">No se ha encontrado el pack.</p>';
+  return `<section class="extra">
+    <h2>LE FALTA (${esc(f.nombre)})</h2>${faltan}
+    <h2>EN EL JUEGO · TÉCNICAS</h2>${tec}
+    ${g?`<h2>EN EL JUEGO · TRANSFORMACIONES</h2>${tra}`:''}
+    <h2>SPRITES ORIGINALES DE ESTA FORMA</h2>${pack}
+  </section>`}
 function ruta(){const h=decodeURIComponent(location.hash.slice(1));if(h){const[id,f]=h.split('/');ficha(id,f)}else lista()}
 addEventListener('hashchange',ruta);ruta();
 })();

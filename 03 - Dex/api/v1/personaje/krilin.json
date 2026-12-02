@@ -50,7 +50,175 @@
     "beam": "animada",
     "up": "animada"
    },
-   "pack": "07_Personajes_sin_saga_concreta/Krilin/075_Kuririn"
+   "pack": "07_Personajes_sin_saga_concreta/Krilin/075_Kuririn",
+   "packDir": "sprites/07_Personajes_sin_saga_concreta/Krilin/075_Kuririn",
+   "fotos": [
+    "Kuririn_03.png",
+    "Kuririn_04.png",
+    "Kuririn_05.png",
+    "Kuririn_06.png",
+    "Kuririn_07.png",
+    "Kuririn_10.png",
+    "Kuririn_13.png",
+    "Kuririn_15.png",
+    "Kuririn_16.png",
+    "Kuririn_17.png",
+    "Kuririn_18.png",
+    "Kuririn_19.png",
+    "Kuririn_21.png",
+    "Kuririn_22.png",
+    "Kuririn_28.png",
+    "Kuririn_29.png",
+    "Kuririn_30.png",
+    "Kuririn_31.png",
+    "Kuririn_32.png",
+    "Kuririn_33.png",
+    "Kuririn_34.png",
+    "Kuririn_35.png",
+    "Kuririn_36.png",
+    "Kuririn_38.png",
+    "Kuririn_43.png",
+    "Kuririn_44.png",
+    "Kuririn_45.png",
+    "Kuririn_46.png",
+    "Kuririn_47.png",
+    "Kuririn_48.png",
+    "Kuririn_49.png",
+    "Kuririn_50.png",
+    "Kuririn_51.png",
+    "Kuririn_55.png",
+    "Kuririn_56.png",
+    "Kuririn_57.png",
+    "Kuririn_59.png",
+    "Kuririn_60.png",
+    "Kuririn_61.png",
+    "Kuririn_63.png",
+    "Kuririn_64.png",
+    "Kuririn_65.png",
+    "Kuririn_66.png",
+    "Kuririn_67.png",
+    "Kuririn_69.png",
+    "Kuririn_70.png",
+    "Kuririn_71.png",
+    "Kuririn_77.png",
+    "Kuririn_78.png",
+    "Kuririn_81.png",
+    "Kuririn_82.png",
+    "Kuririn_84.png",
+    "Kuririn_85.png",
+    "Kuririn_88.png",
+    "Kuririn_89.png",
+    "Kuririn_90.png",
+    "Kuririn_92.png",
+    "Kuririn_94.png",
+    "Kuririn_95.png",
+    "Kuririn_96.png",
+    "Kuririn_97.png",
+    "Kuririn_98.png",
+    "Kuririn_99.png",
+    "Kuririn_100.png",
+    "Kuririn_101.png",
+    "Kuririn_109.png",
+    "Kuririn_111.png",
+    "Kuririn_112.png",
+    "Kuririn_113.png",
+    "Kuririn_114.png",
+    "Kuririn_115.png",
+    "Kuririn_117.png",
+    "Kuririn_122.png",
+    "Kuririn_123.png",
+    "Kuririn_124.png",
+    "Kuririn_125.png",
+    "Kuririn_126.png",
+    "Kuririn_127.png",
+    "Kuririn_128.png",
+    "Kuririn_130.png",
+    "Kuririn_131.png"
+   ],
+   "usos": {
+    "23": [
+     "Combo 3"
+    ],
+    "24": [
+     "Combo 3"
+    ],
+    "19": [
+     "Patada 2"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "44": [
+     "Rayo",
+     "Ki",
+     "Rayo (antes)",
+     "Ki (antes)"
+    ],
+    "38": [
+     "Rayo",
+     "Ki"
+    ],
+    "66": [
+     "Brazos arriba"
+    ],
+    "67": [
+     "Brazos arriba",
+     "Técnica Kienzan"
+    ],
+    "11": [
+     "Embestida",
+     "Moverse"
+    ],
+    "7": [
+     "Guardia"
+    ],
+    "8": [
+     "Guardia"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "2": [
+     "Poder/aura"
+    ],
+    "3": [
+     "Poder/aura"
+    ],
+    "4": [
+     "Poder/aura"
+    ],
+    "21": [
+     "Daño"
+    ],
+    "22": [
+     "Daño"
+    ],
+    "31": [
+     "Muerte"
+    ],
+    "69": [
+     "Técnica Kienzan"
+    ],
+    "32": [
+     "Técnica Taiyoken"
+    ],
+    "56": [
+     "Rayo (antes)",
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 4

@@ -50,7 +50,164 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "07_Personajes_sin_saga_concreta/Goku/063_Goku kaioken"
+   "pack": "07_Personajes_sin_saga_concreta/Goku/063_Goku kaioken",
+   "packDir": "sprites/07_Personajes_sin_saga_concreta/Goku/063_Goku kaioken",
+   "fotos": [
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_01.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_02.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_03.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_04.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_05.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_06.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_07.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_08.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_09.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_10.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_11.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_12.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_13.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_14.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_15.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_16.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_17.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_18.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_19.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_20.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_21.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_22.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_23.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_24.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_25.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_26.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_27.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_28.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_29.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_30.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_31.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_32.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_33.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_34.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_35.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_36.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_37.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_38.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_39.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_40.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_41.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_42.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_43.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_44.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_45.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_46.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_47.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_48.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_49.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_50.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_51.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_52.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_53.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_54.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_55.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_56.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_57.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_58.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_59.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_60.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_61.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_62.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_63.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_64.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_65.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_66.png",
+    "goku__kaioken__lsw_by_qsab101-d8qo5ju_67.png"
+   ],
+   "usos": {
+    "31": [
+     "Combo 2"
+    ],
+    "32": [
+     "Combo 2"
+    ],
+    "34": [
+     "Combo 2"
+    ],
+    "51": [
+     "Combo 3"
+    ],
+    "52": [
+     "Combo 3"
+    ],
+    "59": [
+     "Rayo"
+    ],
+    "63": [
+     "Rayo"
+    ],
+    "20": [
+     "Embestida",
+     "Moverse"
+    ],
+    "35": [
+     "Brazos arriba"
+    ],
+    "8": [
+     "Guardia"
+    ],
+    "9": [
+     "Guardia"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "23": [
+     "Patadas"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "25": [
+     "Patadas"
+    ],
+    "57": [
+     "Ki"
+    ],
+    "62": [
+     "Ki"
+    ],
+    "12": [
+     "Poder/aura"
+    ],
+    "13": [
+     "Poder/aura"
+    ],
+    "14": [
+     "Poder/aura"
+    ],
+    "46": [
+     "Daño"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "50": [
+     "Muerte"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "22": [
+     "Patada 2"
+    ]
+   }
   },
   {
    "n": 3,
@@ -84,7 +241,151 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Goku/050_Goku God"
+   "pack": "01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Goku/050_Goku God",
+   "packDir": "sprites/01_Dragon_Ball_Super/00_Dioses_y_Super_Saiyan_God/Goku/050_Goku God",
+   "fotos": [
+    "Goku-God_03.png",
+    "Goku-God_04.png",
+    "Goku-God_05.png",
+    "Goku-God_06.png",
+    "Goku-God_07.png",
+    "Goku-God_08.png",
+    "Goku-God_09.png",
+    "Goku-God_10.png",
+    "Goku-God_11.png",
+    "Goku-God_12.png",
+    "Goku-God_14.png",
+    "Goku-God_15.png",
+    "Goku-God_16.png",
+    "Goku-God_17.png",
+    "Goku-God_18.png",
+    "Goku-God_21.png",
+    "Goku-God_23.png",
+    "Goku-God_24.png",
+    "Goku-God_25.png",
+    "Goku-God_26.png",
+    "Goku-God_27.png",
+    "Goku-God_28.png",
+    "Goku-God_30.png",
+    "Goku-God_31.png",
+    "Goku-God_32.png",
+    "Goku-God_33.png",
+    "Goku-God_34.png",
+    "Goku-God_35.png",
+    "Goku-God_36.png",
+    "Goku-God_37.png",
+    "Goku-God_38.png",
+    "Goku-God_39.png",
+    "Goku-God_40.png",
+    "Goku-God_41.png",
+    "Goku-God_42.png",
+    "Goku-God_43.png",
+    "Goku-God_44.png",
+    "Goku-God_45.png",
+    "Goku-God_46.png",
+    "Goku-God_47.png",
+    "Goku-God_50.png",
+    "Goku-God_51.png",
+    "Goku-God_52.png",
+    "Goku-God_55.png",
+    "Goku-God_56.png",
+    "Goku-God_57.png",
+    "Goku-God_60.png",
+    "Goku-God_62.png",
+    "Goku-God_63.png",
+    "Goku-God_68.png",
+    "Goku-God_69.png",
+    "Goku-God_70.png",
+    "Goku-God_73.png",
+    "Goku-God_74.png",
+    "Goku-God_76.png",
+    "Goku-God_79.png",
+    "Goku-God_82.png",
+    "Goku-God_83.png",
+    "Goku-God_84.png",
+    "Goku-God_85.png",
+    "Goku-God_86.png",
+    "Goku-God_87.png"
+   ],
+   "usos": {
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2",
+     "Embestida",
+     "Moverse"
+    ],
+    "58": [
+     "Combo 3"
+    ],
+    "59": [
+     "Combo 3"
+    ],
+    "36": [
+     "Patada 2"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "60": [
+     "Rayo"
+    ],
+    "61": [
+     "Rayo"
+    ],
+    "54": [
+     "Muerte"
+    ],
+    "5": [
+     "Guardia"
+    ],
+    "6": [
+     "Guardia"
+    ],
+    "7": [
+     "Guardia"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "27": [
+     "Puñetazos"
+    ],
+    "32": [
+     "Patadas"
+    ],
+    "33": [
+     "Patadas"
+    ],
+    "42": [
+     "Ki"
+    ],
+    "43": [
+     "Ki"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "51": [
+     "Daño"
+    ],
+    "52": [
+     "Daño"
+    ],
+    "13": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 25

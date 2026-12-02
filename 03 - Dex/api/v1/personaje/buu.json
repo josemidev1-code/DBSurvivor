@@ -50,7 +50,162 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/077_Majin Buu"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/077_Majin Buu",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/077_Majin Buu",
+   "fotos": [
+    "Fat_Buu1.png",
+    "Fat_Buu2.png",
+    "Fat_Buu3.png",
+    "Fat_Buu4.png",
+    "Fat_Buu5.png",
+    "Fat_Buu6.png",
+    "Fat_Buu7.png",
+    "Fat_Buu8.png",
+    "Fat_Buu9.png",
+    "Fat_Buu10.png",
+    "Fat_Buu11.png",
+    "Fat_Buu12.png",
+    "Fat_Buu13.png",
+    "Fat_Buu14.png",
+    "Fat_Buu15.png",
+    "Fat_Buu16.png",
+    "Fat_Buu17.png",
+    "Fat_Buu18.png",
+    "Fat_Buu19.png",
+    "Fat_Buu20.png",
+    "Fat_Buu21.png",
+    "Fat_Buu22.png",
+    "Fat_Buu23.png",
+    "Fat_Buu24.png",
+    "Fat_Buu25.png",
+    "Fat_Buu26.png",
+    "Fat_Buu27.png",
+    "Fat_Buu28.png",
+    "Fat_Buu29.png",
+    "Fat_Buu30.png",
+    "Fat_Buu31.png",
+    "Fat_Buu32.png",
+    "Fat_Buu33.png",
+    "Fat_Buu34.png",
+    "Fat_Buu35.png",
+    "Fat_Buu36.png",
+    "Fat_Buu37.png",
+    "Fat_Buu38.png",
+    "Fat_Buu39.png",
+    "Fat_Buu40.png",
+    "Fat_Buu41.png",
+    "Fat_Buu42.png",
+    "Fat_Buu43.png",
+    "Fat_Buu44.png",
+    "Fat_Buu45.png",
+    "Fat_Buu46.png",
+    "Fat_Buu47.png",
+    "Fat_Buu48.png",
+    "Fat_Buu49.png",
+    "Fat_Buu50.png",
+    "Fat_Buu51.png",
+    "Fat_Buu52.png",
+    "Fat_Buu53.png",
+    "Fat_Buu54.png",
+    "Fat_Buu55.png",
+    "Fat_Buu56.png",
+    "Fat_Buu57.png",
+    "Fat_Buu58.png",
+    "Fat_Buu59.png",
+    "Fat_Buu60.png",
+    "Fat_Buu61.png",
+    "Fat_Buu62.png",
+    "Fat_Buu63.png",
+    "Fat_Buu64.png",
+    "Fat_Buu65.png",
+    "Fat_Buu66.png",
+    "Fat_Buu67.png",
+    "Fat_Buu68.png",
+    "Fat_Buu69.png",
+    "Fat_Buu70.png",
+    "Fat_Buu71.png",
+    "Fat_Buu72.png",
+    "Fat_Buu73.png",
+    "Fat_Buu74.png",
+    "Fat_Buu75.png"
+   ],
+   "usos": {
+    "34": [
+     "Combo 2",
+     "Puñetazos"
+    ],
+    "37": [
+     "Combo 2"
+    ],
+    "36": [
+     "Combo 2",
+     "Puñetazos"
+    ],
+    "42": [
+     "Combo 3"
+    ],
+    "43": [
+     "Combo 3"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "22": [
+     "Patada 2"
+    ],
+    "56": [
+     "Rayo",
+     "Ki"
+    ],
+    "57": [
+     "Rayo",
+     "Ki",
+     "Técnica Rayo Chocolate"
+    ],
+    "13": [
+     "Embestida",
+     "Moverse"
+    ],
+    "12": [
+     "Guardia"
+    ],
+    "35": [
+     "Puñetazos"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "20": [
+     "Patadas"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Daño"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "33": [
+     "Muerte"
+    ],
+    "54": [
+     "Técnica Rayo Chocolate"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ],
+    "2": [
+     "Guardia (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +239,185 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/079_Majin Buu(Flaco)"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/079_Majin Buu(Flaco)",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/079_Majin Buu(Flaco)",
+   "fotos": [
+    "Majin Buu(Magro)1.png",
+    "Majin Buu(Magro)2.png",
+    "Majin Buu(Magro)3.png",
+    "Majin Buu(Magro)4.png",
+    "Majin Buu(Magro)5.png",
+    "Majin Buu(Magro)6.png",
+    "Majin Buu(Magro)7.png",
+    "Majin Buu(Magro)8.png",
+    "Majin Buu(Magro)9.png",
+    "Majin Buu(Magro)10.png",
+    "Majin Buu(Magro)11.png",
+    "Majin Buu(Magro)12.png",
+    "Majin Buu(Magro)13.png",
+    "Majin Buu(Magro)14.png",
+    "Majin Buu(Magro)15.png",
+    "Majin Buu(Magro)16.png",
+    "Majin Buu(Magro)17.png",
+    "Majin Buu(Magro)18.png",
+    "Majin Buu(Magro)19.png",
+    "Majin Buu(Magro)20.png",
+    "Majin Buu(Magro)21.png",
+    "Majin Buu(Magro)22.png",
+    "Majin Buu(Magro)23.png",
+    "Majin Buu(Magro)24.png",
+    "Majin Buu(Magro)25.png",
+    "Majin Buu(Magro)26.png",
+    "Majin Buu(Magro)27.png",
+    "Majin Buu(Magro)28.png",
+    "Majin Buu(Magro)29.png",
+    "Majin Buu(Magro)30.png",
+    "Majin Buu(Magro)31.png",
+    "Majin Buu(Magro)32.png",
+    "Majin Buu(Magro)33.png",
+    "Majin Buu(Magro)34.png",
+    "Majin Buu(Magro)35.png",
+    "Majin Buu(Magro)36.png",
+    "Majin Buu(Magro)37.png",
+    "Majin Buu(Magro)38.png",
+    "Majin Buu(Magro)39.png",
+    "Majin Buu(Magro)40.png",
+    "Majin Buu(Magro)41.png",
+    "Majin Buu(Magro)42.png",
+    "Majin Buu(Magro)43.png",
+    "Majin Buu(Magro)44.png",
+    "Majin Buu(Magro)45.png",
+    "Majin Buu(Magro)46.png",
+    "Majin Buu(Magro)47.png",
+    "Majin Buu(Magro)48.png",
+    "Majin Buu(Magro)49.png",
+    "Majin Buu(Magro)50.png",
+    "Majin Buu(Magro)51.png",
+    "Majin Buu(Magro)52.png",
+    "Majin Buu(Magro)53.png",
+    "Majin Buu(Magro)54.png",
+    "Majin Buu(Magro)55.png",
+    "Majin Buu(Magro)56.png",
+    "Majin Buu(Magro)57.png",
+    "Majin Buu(Magro)58.png",
+    "Majin Buu(Magro)59.png",
+    "Majin Buu(Magro)60.png",
+    "Majin Buu(Magro)61.png",
+    "Majin Buu(Magro)62.png",
+    "Majin Buu(Magro)63.png",
+    "Majin Buu(Magro)64.png",
+    "Majin Buu(Magro)65.png",
+    "Majin Buu(Magro)66.png",
+    "Majin Buu(Magro)67.png",
+    "Majin Buu(Magro)68.png",
+    "Majin Buu(Magro)69.png",
+    "Majin Buu(Magro)70.png",
+    "Majin Buu(Magro)71.png",
+    "Majin Buu(Magro)72.png",
+    "Majin Buu(Magro)73.png",
+    "Majin Buu(Magro)74.png",
+    "Majin Buu(Magro)75.png",
+    "Majin Buu(Magro)76.png",
+    "Majin Buu(Magro)77.png",
+    "Majin Buu(Magro)78.png",
+    "Majin Buu(Magro)79.png",
+    "Majin Buu(Magro)80.png",
+    "Majin Buu(Magro)81.png",
+    "Majin Buu(Magro)82.png",
+    "Majin Buu(Magro)83.png",
+    "Majin Buu(Magro)84.png",
+    "Majin Buu(Magro)85.png",
+    "Majin Buu(Magro)86.png",
+    "Majin Buu(Magro)87.png",
+    "Majin Buu(Magro)88.png",
+    "Majin Buu(Magro)89.png",
+    "Majin Buu(Magro)90.png",
+    "Majin Buu(Magro)91.png",
+    "Majin Buu(Magro)92.png"
+   ],
+   "usos": {
+    "28": [
+     "Combo 2"
+    ],
+    "29": [
+     "Combo 2"
+    ],
+    "30": [
+     "Combo 3"
+    ],
+    "31": [
+     "Combo 3"
+    ],
+    "36": [
+     "Patada 2"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "87": [
+     "Rayo",
+     "Ki"
+    ],
+    "89": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "7": [
+     "Embestida",
+     "Moverse"
+    ],
+    "4": [
+     "Guardia"
+    ],
+    "5": [
+     "Guardia"
+    ],
+    "27": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "34": [
+     "Patadas"
+    ],
+    "35": [
+     "Patadas"
+    ],
+    "52": [
+     "Poder/aura"
+    ],
+    "53": [
+     "Poder/aura"
+    ],
+    "54": [
+     "Poder/aura"
+    ],
+    "43": [
+     "Daño"
+    ],
+    "48": [
+     "Daño"
+    ],
+    "50": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "2": [
+     "Guardia (antes)"
+    ],
+    "88": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +451,145 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/080_Super Buu"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/080_Super Buu",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/080_Super Buu",
+   "fotos": [
+    "Super Boo 1.png",
+    "Super Boo 2.png",
+    "Super Boo 3.png",
+    "Super Boo 4.png",
+    "Super Boo 5.png",
+    "Super Boo 6.png",
+    "Super Boo 7.png",
+    "Super Boo 9.png",
+    "Super Boo 10.png",
+    "Super Boo 11.png",
+    "Super Boo 12.png",
+    "Super Boo 13.png",
+    "Super Boo 14.png",
+    "Super Boo 15.png",
+    "Super Boo 16.png",
+    "Super Boo 17.png",
+    "Super Boo 18.png",
+    "Super Boo 19.png",
+    "Super Boo 20.png",
+    "Super Boo 21.png",
+    "Super Boo 22.png",
+    "Super Boo 23.png",
+    "Super Boo 24.png",
+    "Super Boo 25.png",
+    "Super Boo 26.png",
+    "Super Boo 27.png",
+    "Super Boo 28.png",
+    "Super Boo 29.png",
+    "Super Boo 30.png",
+    "Super Boo 31.png",
+    "Super Boo 32.png",
+    "Super Boo 33.png",
+    "Super Boo 34.png",
+    "Super Boo 35.png",
+    "Super Boo 36.png",
+    "Super Boo 37.png",
+    "Super Boo 38.png",
+    "Super Boo 39.png",
+    "Super Boo 40.png",
+    "Super Boo 41.png",
+    "Super Boo 42.png",
+    "Super Boo 43.png",
+    "Super Boo 44.png",
+    "Super Boo 45.png",
+    "Super Boo 46.png",
+    "Super Boo 47.png",
+    "Super Boo 48.png",
+    "Super Boo 49.png",
+    "Super Boo 50.png",
+    "Super Boo 51.png",
+    "Super Boo 52.png",
+    "Super Boo 53.png",
+    "Super Boo 54.png",
+    "Super Boo 55.png",
+    "Super Boo 56.png",
+    "Super Boo 57.png",
+    "Super Boo 58.png",
+    "Super Boo 59.png",
+    "Super Boo 60.png",
+    "Super Boo 61.png",
+    "Super Boo 62.png",
+    "Super Boo 63.png"
+   ],
+   "usos": {
+    "15": [
+     "Combo 2"
+    ],
+    "18": [
+     "Combo 2",
+     "Patada 2"
+    ],
+    "19": [
+     "Combo 3",
+     "Patada 2"
+    ],
+    "20": [
+     "Combo 3"
+    ],
+    "51": [
+     "Rayo",
+     "Ki"
+    ],
+    "56": [
+     "Rayo",
+     "Ki"
+    ],
+    "8": [
+     "Brazos arriba"
+    ],
+    "9": [
+     "Embestida",
+     "Moverse"
+    ],
+    "2": [
+     "Guardia"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "42": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Daño"
+    ],
+    "30": [
+     "Daño"
+    ],
+    "32": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +623,157 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/078_Majin Buu Gohan"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/078_Majin Buu Gohan",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/078_Majin Buu Gohan",
+   "fotos": [
+    "Buu 1.png",
+    "Buu 2.png",
+    "Buu 3.png",
+    "Buu 4.png",
+    "Buu 5.png",
+    "Buu 6.png",
+    "Buu 7.png",
+    "Buu 8.png",
+    "Buu 9.png",
+    "Buu 10.png",
+    "buu 11.png",
+    "buu 12.png",
+    "buu 13.png",
+    "Buu 14.png",
+    "Buu 15.png",
+    "Buu 16.png",
+    "Buu 17.png",
+    "Buu 18.png",
+    "Buu 19.png",
+    "Buu 20.png",
+    "Buu 21.png",
+    "Buu 22.png",
+    "Buu 23.png",
+    "Buu_24.png",
+    "Buu_25.png",
+    "Buu_26.png",
+    "Buu_27.png",
+    "Buu_28.png",
+    "Buu_29.png",
+    "Buu_30.png",
+    "Buu_31.png",
+    "Buu_32.png",
+    "Buu_33.png",
+    "Buu_34.png",
+    "Buu_35.png",
+    "Buu_36.png",
+    "Buu_37.png",
+    "Buu_38.png",
+    "Buu_39.png",
+    "Buu_40.png",
+    "Buu_41.png",
+    "Buu_42.png",
+    "Buu_43.png",
+    "Buu_44.png",
+    "Buu_45.png",
+    "Buu_46.png",
+    "Buu_47.png",
+    "Buu_48.png",
+    "Buu_49.png",
+    "Buu_50.png",
+    "Buu_51.png",
+    "Buu_52.png",
+    "Buu_53.png",
+    "Buu_54.png",
+    "Buu_55.png",
+    "Buu_56.png",
+    "Buu_57.png",
+    "Buu_58.png",
+    "Buu_59.png",
+    "Buu_60.png",
+    "Buu_61.png",
+    "Buu_62.png",
+    "Buu_63.png",
+    "Buu_64.png",
+    "Buu_65.png",
+    "Buu_66.png",
+    "Buu_67.png",
+    "Buu_68.png",
+    "Buu_69.png",
+    "Buu_70.png"
+   ],
+   "usos": {
+    "13": [
+     "Combo 2"
+    ],
+    "16": [
+     "Combo 2",
+     "Patada 2"
+    ],
+    "17": [
+     "Combo 3",
+     "Patada 2"
+    ],
+    "18": [
+     "Combo 3"
+    ],
+    "2": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "12": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "59": [
+     "Brazos arriba"
+    ],
+    "4": [
+     "Embestida",
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "15": [
+     "Patadas"
+    ],
+    "30": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Poder/aura"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "29": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ],
+    "33": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "34": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 4,
@@ -186,7 +807,161 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/076_Kid Buu"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/076_Kid Buu",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/076_Kid Buu",
+   "fotos": [
+    "Kid-Buu_03.png",
+    "Kid-Buu_04.png",
+    "Kid-Buu_05.png",
+    "Kid-Buu_08.png",
+    "Kid-Buu_09.png",
+    "Kid-Buu_10.png",
+    "Kid-Buu_11.png",
+    "Kid-Buu_12.png",
+    "Kid-Buu_13.png",
+    "Kid-Buu_14.png",
+    "Kid-Buu_15.png",
+    "Kid-Buu_16.png",
+    "Kid-Buu_19.png",
+    "Kid-Buu_22.png",
+    "Kid-Buu_23.png",
+    "Kid-Buu_24.png",
+    "Kid-Buu_25.png",
+    "Kid-Buu_27.png",
+    "Kid-Buu_28.png",
+    "Kid-Buu_29.png",
+    "Kid-Buu_30.png",
+    "Kid-Buu_31.png",
+    "Kid-Buu_35.png",
+    "Kid-Buu_36.png",
+    "Kid-Buu_37.png",
+    "Kid-Buu_38.png",
+    "Kid-Buu_39.png",
+    "Kid-Buu_40.png",
+    "Kid-Buu_41.png",
+    "Kid-Buu_42.png",
+    "Kid-Buu_43.png",
+    "Kid-Buu_45.png",
+    "Kid-Buu_48.png",
+    "Kid-Buu_49.png",
+    "Kid-Buu_50.png",
+    "Kid-Buu_51.png",
+    "Kid-Buu_52.png",
+    "Kid-Buu_53.png",
+    "Kid-Buu_54.png",
+    "Kid-Buu_56.png",
+    "Kid-Buu_57.png",
+    "Kid-Buu_58.png",
+    "Kid-Buu_60.png",
+    "Kid-Buu_61.png",
+    "Kid-Buu_62.png",
+    "Kid-Buu_63.png",
+    "Kid-Buu_64.png",
+    "Kid-Buu_67.png",
+    "Kid-Buu_69.png",
+    "Kid-Buu_70.png",
+    "Kid-Buu_71.png",
+    "Kid-Buu_72.png",
+    "Kid-Buu_73.png",
+    "Kid-Buu_74.png",
+    "Kid-Buu_76.png",
+    "Kid-Buu_77.png",
+    "Kid-Buu_78.png",
+    "Kid-Buu_79.png",
+    "Kid-Buu_83.png",
+    "Kid-Buu_84.png",
+    "Kid-Buu_85.png",
+    "Kid-Buu_86.png",
+    "Kid-Buu_87.png",
+    "Kid-Buu_88.png",
+    "Kid-Buu_89.png",
+    "Kid-Buu_93.png",
+    "Kid-Buu_94.png",
+    "Kid-Buu_95.png",
+    "Kid-Buu_96.png",
+    "Kid-Buu_97.png",
+    "Kid-Buu_99.png",
+    "Kid-Buu_103.png",
+    "Kid-Buu_105.png",
+    "Kid-Buu_106.png",
+    "Kid-Buu_108.png",
+    "Kid-Buu_112.png",
+    "Kid-Buu_115.png",
+    "Kid-Buu_117.png",
+    "Kid-Buu_118.png",
+    "Kid-Buu_120.png"
+   ],
+   "usos": {
+    "15": [
+     "Combo 2"
+    ],
+    "18": [
+     "Combo 2",
+     "Patada 2"
+    ],
+    "19": [
+     "Combo 3",
+     "Patada 2"
+    ],
+    "20": [
+     "Combo 3"
+    ],
+    "72": [
+     "Rayo",
+     "Ki"
+    ],
+    "68": [
+     "Rayo",
+     "Ki"
+    ],
+    "8": [
+     "Embestida",
+     "Moverse"
+    ],
+    "4": [
+     "Guardia",
+     "Guardia (antes)"
+    ],
+    "5": [
+     "Guardia"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "26": [
+     "Daño"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "31": [
+     "Muerte"
+    ],
+    "3": [
+     "Guardia (antes)"
+    ]
+   }
   }
  ],
  "num": 37

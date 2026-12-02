@@ -50,7 +50,152 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/017_Broly Segunda Forma"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/017_Broly Segunda Forma",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/017_Broly Segunda Forma",
+   "fotos": [
+    "Broly_03.png",
+    "Broly_04.png",
+    "Broly_05.png",
+    "Broly_06.png",
+    "Broly_07.png",
+    "Broly_08.png",
+    "Broly_09.png",
+    "Broly_10.png",
+    "Broly_11.png",
+    "Broly_12.png",
+    "Broly_13.png",
+    "Broly_16.png",
+    "Broly_22.png",
+    "Broly_23.png",
+    "Broly_25.png",
+    "Broly_26.png",
+    "Broly_27.png",
+    "Broly_28.png",
+    "Broly_29.png",
+    "Broly_30.png",
+    "Broly_31.png",
+    "Broly_32.png",
+    "Broly_33.png",
+    "Broly_34.png",
+    "Broly_35.png",
+    "Broly_36.png",
+    "Broly_37.png",
+    "Broly_38.png",
+    "Broly_42.png",
+    "Broly_43.png",
+    "Broly_44.png",
+    "Broly_45.png",
+    "Broly_46.png",
+    "Broly_47.png",
+    "Broly_48.png",
+    "Broly_49.png",
+    "Broly_52.png",
+    "Broly_53.png",
+    "Broly_57.png",
+    "Broly_60.png",
+    "Broly_61.png",
+    "Broly_62.png",
+    "Broly_63.png",
+    "Broly_66.png",
+    "Broly_67.png",
+    "Broly_68.png",
+    "Broly_74.png",
+    "Broly_77.png",
+    "Broly_78.png",
+    "Broly_79.png",
+    "Broly_80.png",
+    "Broly_81.png",
+    "Broly_85.png",
+    "Broly_86.png",
+    "Broly_87.png",
+    "Broly_88.png",
+    "Broly_89.png",
+    "Broly_90.png",
+    "Broly_92.png",
+    "Broly_93.png",
+    "Broly_94.png",
+    "Broly_95.png",
+    "Broly_96.png"
+   ],
+   "usos": {
+    "19": [
+     "Combo 2"
+    ],
+    "20": [
+     "Combo 2"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "25": [
+     "Patada 2"
+    ],
+    "26": [
+     "Patada 2"
+    ],
+    "58": [
+     "Rayo",
+     "Ki"
+    ],
+    "55": [
+     "Rayo",
+     "Ki"
+    ],
+    "4": [
+     "Embestida",
+     "Moverse"
+    ],
+    "41": [
+     "Guardia"
+    ],
+    "42": [
+     "Guardia"
+    ],
+    "15": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "21": [
+     "Patadas"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Daño"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "37": [
+     "Muerte"
+    ],
+    "54": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "47": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +229,122 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/019_Broly Terceira forma"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/019_Broly Terceira forma",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/019_Broly Terceira forma",
+   "fotos": [
+    "Broly-SSJ_03.png",
+    "Broly-SSJ_04.png",
+    "Broly-SSJ_05.png",
+    "Broly-SSJ_06.png",
+    "Broly-SSJ_09.png",
+    "Broly-SSJ_10.png",
+    "Broly-SSJ_14.png",
+    "Broly-SSJ_15.png",
+    "Broly-SSJ_16.png",
+    "Broly-SSJ_19.png",
+    "Broly-SSJ_21.png",
+    "Broly-SSJ_22.png",
+    "Broly-SSJ_23.png",
+    "Broly-SSJ_29.png",
+    "Broly-SSJ_30.png",
+    "Broly-SSJ_31.png",
+    "Broly-SSJ_33.png",
+    "Broly-SSJ_34.png",
+    "Broly-SSJ_36.png",
+    "Broly-SSJ_40.png",
+    "Broly-SSJ_41.png",
+    "Broly-SSJ_42.png",
+    "Broly-SSJ_45.png",
+    "Broly-SSJ_47.png",
+    "Broly-SSJ_48.png",
+    "Broly-SSJ_50.png",
+    "Broly-SSJ_51.png",
+    "Broly-SSJ_53.png",
+    "Broly-SSJ_59.png",
+    "Broly-SSJ_60.png",
+    "Broly-SSJ_63.png",
+    "Broly-SSJ_64.png",
+    "Broly-SSJ_65.png",
+    "Broly-SSJ_67.png",
+    "Broly-SSJ_70.png",
+    "Broly-SSJ_73.png",
+    "Broly-SSJ_74.png",
+    "Broly-SSJ_77.png",
+    "Broly-SSJ_78.png",
+    "Broly-SSJ_80.png",
+    "Broly-SSJ_81.png",
+    "Broly-SSJ_84.png",
+    "Broly-SSJ_85.png",
+    "Broly-SSJ_86.png",
+    "Broly-SSJ_88.png",
+    "Broly-SSJ_90.png",
+    "Broly-SSJ_91.png"
+   ],
+   "usos": {
+    "11": [
+     "Combo 2"
+    ],
+    "12": [
+     "Combo 2"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "1": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "45": [
+     "Rayo",
+     "Ki"
+    ],
+    "3": [
+     "Embestida",
+     "Moverse"
+    ],
+    "2": [
+     "Guardia"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "18": [
+     "Poder/aura"
+    ],
+    "31": [
+     "Daño"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "33": [
+     "Muerte"
+    ],
+    "42": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "43": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +378,156 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/016_Broly Full Power"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/016_Broly Full Power",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Broly/016_Broly Full Power",
+   "fotos": [
+    "Broly 1.png",
+    "Broly 2.png",
+    "Broly 3.png",
+    "Broly 4.png",
+    "Broly 5.png",
+    "Broly 6.png",
+    "Broly 7.png",
+    "Broly 8.png",
+    "Broly 9.png",
+    "Broly 10.png",
+    "Broly 11.png",
+    "Broly 12.png",
+    "Broly 13.png",
+    "Broly 14.png",
+    "Broly 15.png",
+    "Broly 16.png",
+    "Broly 17.png",
+    "Broly 18.png",
+    "Broly 19.png",
+    "Broly 20.png",
+    "Broly 21.png",
+    "Broly 22.png",
+    "Broly 23.png",
+    "Broly 24.png",
+    "Broly 25.png",
+    "Broly 26.png",
+    "Broly 27.png",
+    "Broly 28.png",
+    "Broly 29.png",
+    "Broly 30.png",
+    "Broly 31.png",
+    "Broly 32.png",
+    "Broly 33.png",
+    "Broly 34.png",
+    "Broly 35.png",
+    "Broly 36.png",
+    "Broly 37.png",
+    "Broly 38.png",
+    "Broly 39.png",
+    "Broly 40.png",
+    "Broly 41.png",
+    "Broly 42.png",
+    "Broly 43.png",
+    "Broly 44.png",
+    "Broly 45.png",
+    "Broly 46.png",
+    "Broly 47.png",
+    "Broly 48.png",
+    "Broly 49.png",
+    "Broly 50.png",
+    "Broly 51.png",
+    "Broly 52.png",
+    "Broly 53.png",
+    "Broly 54.png",
+    "Broly 55.png",
+    "Broly 56.png",
+    "Broly 57.png",
+    "Broly 58.png",
+    "Broly 59.png",
+    "Broly 60.png",
+    "Broly 61.png",
+    "Broly 62.png",
+    "Broly 63.png",
+    "Broly 64.png",
+    "Broly 65.png",
+    "Broly 66.png",
+    "Broly 67.png",
+    "Broly 68.png",
+    "Broly 69.png",
+    "Broly 70.png",
+    "Broly 71.png",
+    "Broly 72.png",
+    "Broly 73.png",
+    "Broly 74.png",
+    "Broly 75.png"
+   ],
+   "usos": {
+    "23": [
+     "Combo 2"
+    ],
+    "24": [
+     "Combo 2"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "40": [
+     "Patada 2"
+    ],
+    "62": [
+     "Rayo",
+     "Ki"
+    ],
+    "66": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "13": [
+     "Embestida",
+     "Moverse"
+    ],
+    "69": [
+     "Guardia"
+    ],
+    "70": [
+     "Guardia"
+    ],
+    "20": [
+     "Puñetazos"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "34": [
+     "Patadas"
+    ],
+    "35": [
+     "Patadas"
+    ],
+    "36": [
+     "Patadas"
+    ],
+    "56": [
+     "Poder/aura"
+    ],
+    "57": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Daño"
+    ],
+    "39": [
+     "Daño"
+    ],
+    "41": [
+     "Muerte"
+    ],
+    "68": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +561,124 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Broly/018_Broly Ssj4"
+   "pack": "05_Fanmade_y_alternativos/Broly/018_Broly Ssj4",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Broly/018_Broly Ssj4",
+   "fotos": [
+    "Broly Ssj4 1.png",
+    "Broly Ssj4 2.png",
+    "Broly Ssj4 3.png",
+    "Broly Ssj4 4.png",
+    "Broly Ssj4 5.png",
+    "Broly Ssj4 6.png",
+    "Broly Ssj4 7.png",
+    "Broly Ssj4 8.png",
+    "Broly Ssj4 9.png",
+    "Broly Ssj4 10.png",
+    "Broly Ssj4 11.png",
+    "Broly Ssj4 12.png",
+    "Broly Ssj4 13.png",
+    "Broly Ssj4 14.png",
+    "Broly Ssj4 15.png",
+    "Broly Ssj4 16.png",
+    "Broly Ssj4 17.png",
+    "Broly Ssj4 18.png",
+    "Broly Ssj4 19.png",
+    "Broly Ssj4 20.png",
+    "Broly Ssj4 21.png",
+    "Broly Ssj4 22.png",
+    "Broly Ssj4 23.png",
+    "Broly Ssj4 24.png",
+    "Broly Ssj4 25.png",
+    "Broly Ssj4 26.png",
+    "Broly Ssj4 27.png",
+    "Broly Ssj4 28.png",
+    "Broly Ssj4 29.png",
+    "Broly Ssj4 30.png",
+    "Broly Ssj4 31.png",
+    "Broly Ssj4 32.png",
+    "Broly Ssj4 33.png",
+    "Broly Ssj4 34.png",
+    "Broly Ssj4 35.png",
+    "Broly Ssj4 36.png",
+    "Broly Ssj4 37.png",
+    "Broly Ssj4 38.png",
+    "Broly Ssj4 39.png",
+    "Broly Ssj4 40.png",
+    "Broly Ssj4 41.png",
+    "Broly Ssj4 42.png",
+    "Broly Ssj4 43.png",
+    "Broly Ssj4 44.png",
+    "Broly Ssj4 45.png",
+    "Broly Ssj4 46.png",
+    "Broly Ssj4 47.png",
+    "Broly Ssj4 48.png",
+    "Broly Ssj4 49.png"
+   ],
+   "usos": {
+    "12": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "43": [
+     "Rayo",
+     "Ki"
+    ],
+    "45": [
+     "Rayo",
+     "Ki"
+    ],
+    "2": [
+     "Brazos arriba"
+    ],
+    "4": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "15": [
+     "Patadas"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "38": [
+     "Poder/aura"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "29": [
+     "Daño"
+    ],
+    "30": [
+     "Muerte"
+    ]
+   }
   }
  ],
  "num": 11

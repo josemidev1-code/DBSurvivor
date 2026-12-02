@@ -50,7 +50,184 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Goku/282_GOKU YADRAT SSJ"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Goku/282_GOKU YADRAT SSJ",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Goku/282_GOKU YADRAT SSJ",
+   "fotos": [
+    "001 - selection.png",
+    "002 - selection.png",
+    "003 - selection.png",
+    "005 - selection.png",
+    "006 - selection.png",
+    "007 - selection.png",
+    "008 - selection.png",
+    "009 - selection.png",
+    "010 - selection.png",
+    "011 - selection.png",
+    "012 - selection.png",
+    "013 - selection.png",
+    "014 - selection.png",
+    "015 - selection.png",
+    "016 - selection.png",
+    "017 - selection.png",
+    "018 - selection.png",
+    "019 - selection.png",
+    "020 - selection.png",
+    "021 - selection.png",
+    "022 - selection.png",
+    "023 - selection.png",
+    "024 - selection.png",
+    "025 - selection.png",
+    "026 - selection.png",
+    "027 - selection.png",
+    "028 - selection.png",
+    "029 - selection.png",
+    "030 - selection.png",
+    "031 - selection.png",
+    "032 - selection.png",
+    "033 - selection.png",
+    "034 - selection.png",
+    "035 - selection.png",
+    "036 - selection.png",
+    "037 - selection.png",
+    "038 - selection.png",
+    "039 - selection.png",
+    "040 - selection.png",
+    "041 - selection.png",
+    "042 - selection.png",
+    "043 - selection.png",
+    "044 - selection.png",
+    "045 - selection.png",
+    "046 - selection.png",
+    "047 - selection.png",
+    "048 - selection.png",
+    "049 - selection.png",
+    "050 - selection.png",
+    "051 - selection.png",
+    "052 - selection.png",
+    "053 - selection.png",
+    "054 - selection.png",
+    "055 - selection.png",
+    "056 - selection.png",
+    "057 - selection.png",
+    "058 - selection.png",
+    "059 - selection.png",
+    "060 - selection.png",
+    "061 - selection.png",
+    "062 - selection.png",
+    "063 - selection.png",
+    "064 - selection.png",
+    "065 - selection.png",
+    "066 - selection.png",
+    "067 - selection.png",
+    "068 - selection.png",
+    "069 - selection.png",
+    "070 - selection.png",
+    "071 - selection.png",
+    "072 - selection.png",
+    "073 - selection.png",
+    "074 - selection.png",
+    "075 - selection.png",
+    "076 - selection.png",
+    "077 - selection.png",
+    "078 - selection.png",
+    "079 - selection.png",
+    "080 - selection.png",
+    "081 - selection.png",
+    "082 - selection.png",
+    "083 - selection.png",
+    "084 - selection.png",
+    "085 - selection.png",
+    "086 - selection.png",
+    "087 - selection.png",
+    "088 - selection.png",
+    "089 - selection.png",
+    "090 - selection.png",
+    "091 - selection.png",
+    "092 - selection.png",
+    "093 - selection.png",
+    "094 - selection.png",
+    "095 - selection.png",
+    "096 - selection.png",
+    "097 - selection.png"
+   ],
+   "usos": {
+    "70": [
+     "Combo 2"
+    ],
+    "72": [
+     "Combo 2"
+    ],
+    "58": [
+     "Combo 3"
+    ],
+    "59": [
+     "Combo 3"
+    ],
+    "34": [
+     "Patada 2"
+    ],
+    "37": [
+     "Patada 2"
+    ],
+    "57": [
+     "Rayo",
+     "Ki"
+    ],
+    "64": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)"
+    ],
+    "21": [
+     "Embestida",
+     "Moverse"
+    ],
+    "18": [
+     "Guardia"
+    ],
+    "19": [
+     "Guardia"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "38": [
+     "Patadas"
+    ],
+    "39": [
+     "Patadas"
+    ],
+    "53": [
+     "Poder/aura"
+    ],
+    "54": [
+     "Poder/aura"
+    ],
+    "55": [
+     "Poder/aura"
+    ],
+    "49": [
+     "Daño"
+    ],
+    "50": [
+     "Daño"
+    ],
+    "63": [
+     "Ki (antes)"
+    ],
+    "80": [
+     "Rayo (antes)"
+    ],
+    "82": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 130

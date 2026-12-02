@@ -50,7 +50,151 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/088_Trunks Armadura"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/088_Trunks Armadura",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/088_Trunks Armadura",
+   "fotos": [
+    "Trunks Armadura 0.png",
+    "Trunks Armadura 1.png",
+    "Trunks Armadura 2.png",
+    "Trunks Armadura 3.png",
+    "Trunks Armadura 4.png",
+    "Trunks Armadura 5.png",
+    "Trunks Armadura 6.png",
+    "Trunks Armadura 7.png",
+    "Trunks Armadura 8.png",
+    "Trunks Armadura 9.png",
+    "Trunks Armadura 10.png",
+    "Trunks Armadura 11.png",
+    "Trunks Armadura 12.png",
+    "Trunks Armadura 13.png",
+    "Trunks Armadura 14.png",
+    "Trunks Armadura 15.png",
+    "Trunks Armadura 16.png",
+    "Trunks Armadura 17.png",
+    "Trunks Armadura 18.png",
+    "Trunks Armadura 19.png",
+    "Trunks Armadura 20.png",
+    "Trunks Armadura 21.png",
+    "Trunks Armadura 22.png",
+    "Trunks Armadura 23.png",
+    "Trunks Armadura 24.png",
+    "Trunks Armadura 25.png",
+    "Trunks Armadura 26.png",
+    "Trunks Armadura 27.png",
+    "Trunks Armadura 28.png",
+    "Trunks Armadura 29.png",
+    "Trunks Armadura 30.png",
+    "Trunks Armadura 31.png",
+    "Trunks Armadura 32.png",
+    "Trunks Armadura 33.png",
+    "Trunks Armadura 34.png",
+    "Trunks Armadura 35.png",
+    "Trunks Armadura 36.png",
+    "Trunks Armadura 37.png",
+    "Trunks Armadura 38.png",
+    "Trunks Armadura 39.png",
+    "Trunks Armadura 40.png",
+    "Trunks Armadura 41.png",
+    "Trunks Armadura 42.png",
+    "Trunks Armadura 43.png",
+    "Trunks Armadura 44.png",
+    "Trunks Armadura 45.png",
+    "Trunks Armadura 46.png",
+    "Trunks Armadura 47.png",
+    "Trunks Armadura 48.png",
+    "Trunks Armadura 49.png",
+    "Trunks Armadura 50.png",
+    "Trunks Armadura 51.png",
+    "Trunks Armadura 52.png",
+    "Trunks Armadura 53.png",
+    "Trunks Armadura 55.png",
+    "Trunks Armadura 56.png",
+    "Trunks Armadura 57.png",
+    "Trunks Armadura 58.png",
+    "Trunks Armadura 59.png",
+    "Trunks Armadura 60.png",
+    "Trunks Armadura 61.png",
+    "Trunks Armadura 62.png",
+    "Trunks Armadura 63.png",
+    "Trunks Armadura 64.png",
+    "Trunks Armadura 65.png",
+    "Trunks Armadura 66.png",
+    "Trunks Armadura 67.png",
+    "Trunks Armadura 68.png",
+    "Trunks Armadura 69.png",
+    "Trunks Armadura 70.png",
+    "Trunks Armadura 71.png",
+    "Trunks Armadura 72.png",
+    "Trunks Armadura 73.png",
+    "Trunks Armadura 74.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "4": [
+     "Moverse"
+    ],
+    "5": [
+     "Puñetazos"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "34": [
+     "Ki",
+     "Combo 2"
+    ],
+    "35": [
+     "Ki",
+     "Combo 2"
+    ],
+    "60": [
+     "Poder/aura"
+    ],
+    "61": [
+     "Poder/aura"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "30": [
+     "Muerte"
+    ],
+    "11": [
+     "Patada 2"
+    ],
+    "12": [
+     "Patada 2"
+    ],
+    "45": [
+     "Brazos arriba"
+    ],
+    "51": [
+     "Rayo"
+    ],
+    "52": [
+     "Rayo"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "24": [
+     "Combo 3"
+    ]
+   }
   }
  ],
  "num": 138

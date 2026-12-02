@@ -44,7 +44,202 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Caulifla/024_Caulifla"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Caulifla/024_Caulifla",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Caulifla/024_Caulifla",
+   "fotos": [
+    "Caulifla1.png",
+    "Caulifla2.png",
+    "Caulifla3.png",
+    "Caulifla4.png",
+    "Caulifla5.png",
+    "Caulifla6.png",
+    "Caulifla7.png",
+    "Caulifla8.png",
+    "Caulifla9.png",
+    "Caulifla10.png",
+    "Caulifla11.png",
+    "Caulifla12.png",
+    "Caulifla13.png",
+    "Caulifla14.png",
+    "Caulifla15.png",
+    "Caulifla16.png",
+    "Caulifla17.png",
+    "Caulifla18.png",
+    "Caulifla19.png",
+    "Caulifla20.png",
+    "Caulifla21.png",
+    "Caulifla22.png",
+    "Caulifla23.png",
+    "Caulifla24.png",
+    "Caulifla25.png",
+    "Caulifla26.png",
+    "Caulifla27.png",
+    "Caulifla28.png",
+    "Caulifla29.png",
+    "Caulifla30.png",
+    "Caulifla31.png",
+    "Caulifla32.png",
+    "Caulifla33.png",
+    "Caulifla34.png",
+    "Caulifla35.png",
+    "Caulifla36.png",
+    "Caulifla37.png",
+    "Caulifla38.png",
+    "Caulifla39.png",
+    "Caulifla40.png",
+    "Caulifla41.png",
+    "Caulifla42.png",
+    "Caulifla43.png",
+    "Caulifla44.png",
+    "Caulifla45.png",
+    "Caulifla46.png",
+    "Caulifla47.png",
+    "Caulifla48.png",
+    "Caulifla49.png",
+    "Caulifla50.png",
+    "Caulifla51.png",
+    "Caulifla52.png",
+    "Caulifla53.png",
+    "Caulifla54.png",
+    "Caulifla55.png",
+    "Caulifla56.png",
+    "Caulifla57.png",
+    "Caulifla58.png",
+    "Caulifla59.png",
+    "Caulifla60.png",
+    "Caulifla61.png",
+    "Caulifla62.png",
+    "Caulifla63.png",
+    "Caulifla64.png",
+    "Caulifla65.png",
+    "Caulifla66.png",
+    "Caulifla67.png",
+    "Caulifla68.png",
+    "Caulifla69.png",
+    "Caulifla70.png",
+    "Caulifla71.png",
+    "Caulifla72.png",
+    "Caulifla73.png",
+    "Caulifla74.png",
+    "Caulifla75.png",
+    "Caulifla76.png",
+    "Caulifla77.png",
+    "Caulifla78.png",
+    "Caulifla79.png",
+    "Caulifla80.png",
+    "Caulifla81.png",
+    "Caulifla82.png",
+    "Caulifla83.png",
+    "Caulifla84.png",
+    "Caulifla85.png",
+    "Caulifla86.png",
+    "Caulifla87.png",
+    "Caulifla88.png",
+    "Caulifla89.png",
+    "Caulifla90.png",
+    "Caulifla91.png",
+    "Caulifla92.png",
+    "Caulifla93.png",
+    "Caulifla94.png",
+    "Caulifla95.png",
+    "Caulifla96.png",
+    "Caulifla97.png",
+    "Caulifla98.png",
+    "Caulifla99.png",
+    "Caulifla100.png",
+    "Caulifla101.png",
+    "Caulifla102.png",
+    "Caulifla103.png"
+   ],
+   "usos": {
+    "8": [
+     "Guardia"
+    ],
+    "9": [
+     "Guardia"
+    ],
+    "19": [
+     "Moverse"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "52": [
+     "Patadas"
+    ],
+    "53": [
+     "Patadas"
+    ],
+    "70": [
+     "Ki",
+     "Rayo"
+    ],
+    "73": [
+     "Ki",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "59": [
+     "Poder/aura"
+    ],
+    "60": [
+     "Poder/aura"
+    ],
+    "61": [
+     "Poder/aura"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "30": [
+     "Daño"
+    ],
+    "33": [
+     "Muerte"
+    ],
+    "63": [
+     "Combo 2"
+    ],
+    "64": [
+     "Combo 2"
+    ],
+    "49": [
+     "Combo 3"
+    ],
+    "51": [
+     "Combo 3"
+    ],
+    "50": [
+     "Patada 2"
+    ],
+    "56": [
+     "Patada 2"
+    ],
+    "43": [
+     "Brazos arriba"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ],
+    "76": [
+     "Ki (antes)"
+    ],
+    "67": [
+     "Rayo (antes)"
+    ],
+    "68": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 19

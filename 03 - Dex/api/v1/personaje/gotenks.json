@@ -50,7 +50,198 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gotenks/065_Gotenks Base"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gotenks/065_Gotenks Base",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Gotenks/065_Gotenks Base",
+   "fotos": [
+    "Gotenks Base1.png",
+    "Gotenks Base2.png",
+    "Gotenks Base3.png",
+    "Gotenks Base4.png",
+    "Gotenks Base5.png",
+    "Gotenks Base6.png",
+    "Gotenks Base7.png",
+    "Gotenks Base8.png",
+    "Gotenks Base9.png",
+    "Gotenks Base10.png",
+    "Gotenks Base11.png",
+    "Gotenks Base12.png",
+    "Gotenks Base13.png",
+    "Gotenks Base14.png",
+    "Gotenks Base15.png",
+    "Gotenks Base16.png",
+    "Gotenks Base17.png",
+    "Gotenks Base18.png",
+    "Gotenks Base19.png",
+    "Gotenks Base20.png",
+    "Gotenks Base21.png",
+    "Gotenks Base22.png",
+    "Gotenks Base23.png",
+    "Gotenks Base24.png",
+    "Gotenks Base25.png",
+    "Gotenks Base26.png",
+    "Gotenks Base27.png",
+    "Gotenks Base28.png",
+    "Gotenks Base29.png",
+    "Gotenks Base30.png",
+    "Gotenks Base31.png",
+    "Gotenks Base32.png",
+    "Gotenks Base33.png",
+    "Gotenks Base34.png",
+    "Gotenks Base35.png",
+    "Gotenks Base36.png",
+    "Gotenks Base37.png",
+    "Gotenks Base38.png",
+    "Gotenks Base39.png",
+    "Gotenks Base40.png",
+    "Gotenks Base41.png",
+    "Gotenks Base42.png",
+    "Gotenks Base43.png",
+    "Gotenks Base44.png",
+    "Gotenks Base45.png",
+    "Gotenks Base46.png",
+    "Gotenks Base47.png",
+    "Gotenks Base49.png",
+    "Gotenks Base50.png",
+    "Gotenks Base51.png",
+    "Gotenks Base52.png",
+    "Gotenks Base53.png",
+    "Gotenks Base54.png",
+    "Gotenks Base55.png",
+    "Gotenks Base56.png",
+    "Gotenks Base57.png",
+    "Gotenks Base58.png",
+    "Gotenks Base59.png",
+    "Gotenks Base60.png",
+    "Gotenks Base61.png",
+    "Gotenks Base62.png",
+    "Gotenks Base63.png",
+    "Gotenks Base64.png",
+    "Gotenks Base65.png",
+    "Gotenks Base66.png",
+    "Gotenks Base67.png",
+    "Gotenks Base68.png",
+    "Gotenks Base69.png",
+    "Gotenks Base70.png",
+    "Gotenks Base71.png",
+    "Gotenks Base72.png",
+    "Gotenks Base73.png",
+    "Gotenks Base74.png",
+    "Gotenks Base75.png",
+    "Gotenks Base76.png",
+    "Gotenks Base77.png",
+    "Gotenks Base78.png",
+    "Gotenks Base79.png",
+    "Gotenks Base80.png",
+    "Gotenks Base81.png",
+    "Gotenks Base82.png",
+    "Gotenks Base83.png",
+    "Gotenks Base84.png",
+    "Gotenks Base85.png",
+    "Gotenks Base86.png",
+    "Gotenks Base87.png",
+    "Gotenks Base88.png",
+    "Gotenks Base89.png",
+    "Gotenks Base90.png",
+    "Gotenks Base91.png",
+    "Gotenks Base92.png",
+    "Gotenks Base93.png",
+    "Gotenks Base94.png",
+    "Gotenks Base95.png",
+    "Gotenks Base96.png",
+    "Gotenks Base97.png",
+    "Gotenks Base98.png",
+    "Gotenks Base99.png",
+    "Gotenks Base100.png",
+    "Gotenks Base101.png",
+    "Gotenks Base102.png",
+    "Gotenks Base103.png",
+    "Gotenks Base104.png",
+    "Gotenks Base105.png",
+    "Gotenks Base106.png",
+    "Gotenks Base107.png",
+    "Gotenks Base108.png",
+    "Gotenks Base109.png"
+   ],
+   "usos": {
+    "29": [
+     "Guardia"
+    ],
+    "30": [
+     "Guardia"
+    ],
+    "35": [
+     "Moverse"
+    ],
+    "62": [
+     "Puñetazos"
+    ],
+    "63": [
+     "Puñetazos"
+    ],
+    "64": [
+     "Puñetazos"
+    ],
+    "65": [
+     "Puñetazos"
+    ],
+    "59": [
+     "Patadas"
+    ],
+    "60": [
+     "Patadas"
+    ],
+    "45": [
+     "Ki"
+    ],
+    "82": [
+     "Ki"
+    ],
+    "84": [
+     "Poder/aura"
+    ],
+    "85": [
+     "Poder/aura"
+    ],
+    "86": [
+     "Poder/aura"
+    ],
+    "71": [
+     "Daño"
+    ],
+    "93": [
+     "Daño"
+    ],
+    "90": [
+     "Muerte"
+    ],
+    "55": [
+     "Combo 2"
+    ],
+    "56": [
+     "Combo 2"
+    ],
+    "43": [
+     "Combo 3"
+    ],
+    "44": [
+     "Combo 3"
+    ],
+    "48": [
+     "Patada 2"
+    ],
+    "49": [
+     "Patada 2"
+    ],
+    "78": [
+     "Rayo"
+    ],
+    "98": [
+     "Rayo"
+    ],
+    "83": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 17

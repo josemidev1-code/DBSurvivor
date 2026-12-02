@@ -50,7 +50,212 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "02_GT/Goku/261_GOKU SSJ4 GT"
+   "pack": "02_GT/Goku/261_GOKU SSJ4 GT",
+   "packDir": "sprites/02_GT/Goku/261_GOKU SSJ4 GT",
+   "fotos": [
+    "001 - selection.png",
+    "002 - selection.png",
+    "003 - selection.png",
+    "004 - selection.png",
+    "005 - selection.png",
+    "006 - selection.png",
+    "007 - selection.png",
+    "008 - selection.png",
+    "009 - selection.png",
+    "010 - selection.png",
+    "011 - selection.png",
+    "012 - selection.png",
+    "013 - selection.png",
+    "014 - selection.png",
+    "015 - selection.png",
+    "016 - selection.png",
+    "017 - selection.png",
+    "018 - selection.png",
+    "019 - selection.png",
+    "020 - selection.png",
+    "021 - selection.png",
+    "022 - selection.png",
+    "023 - selection.png",
+    "024 - selection.png",
+    "025 - selection.png",
+    "026 - selection.png",
+    "027 - selection.png",
+    "028 - selection.png",
+    "029 - selection.png",
+    "030 - selection.png",
+    "031 - selection.png",
+    "032 - selection.png",
+    "033 - selection.png",
+    "034 - selection.png",
+    "035 - selection.png",
+    "036 - selection.png",
+    "037 - selection.png",
+    "038 - selection.png",
+    "039 - selection.png",
+    "040 - selection.png",
+    "041 - selection.png",
+    "042 - selection.png",
+    "043 - selection.png",
+    "044 - selection.png",
+    "045 - selection.png",
+    "046 - selection.png",
+    "047 - selection.png",
+    "048 - selection.png",
+    "049 - selection.png",
+    "050 - selection.png",
+    "051 - selection.png",
+    "052 - selection.png",
+    "053 - selection.png",
+    "054 - selection.png",
+    "055 - selection.png",
+    "057 - selection.png",
+    "058 - selection.png",
+    "059 - selection.png",
+    "060 - selection.png",
+    "061 - selection.png",
+    "062 - selection.png",
+    "063 - selection.png",
+    "064 - selection.png",
+    "065 - selection.png",
+    "066 - selection.png",
+    "067 - selection.png",
+    "068 - selection.png",
+    "069 - selection.png",
+    "070 - selection.png",
+    "071 - selection.png",
+    "072 - selection.png",
+    "073 - selection.png",
+    "074 - selection.png",
+    "075 - selection.png",
+    "076 - selection.png",
+    "077 - selection.png",
+    "078 - selection.png",
+    "079 - selection.png",
+    "080 - selection.png",
+    "081 - selection.png",
+    "082 - selection.png",
+    "083 - selection.png",
+    "084 - selection.png",
+    "085 - selection.png",
+    "086 - selection.png",
+    "087 - selection.png",
+    "088 - selection.png",
+    "089 - selection.png",
+    "090 - selection.png",
+    "091 - selection.png",
+    "092 - selection.png",
+    "093 - selection.png",
+    "094 - selection.png",
+    "095 - selection.png",
+    "096 - selection.png",
+    "097 - selection.png",
+    "098 - selection.png",
+    "099 - selection.png",
+    "100 - selection.png",
+    "101 - selection.png",
+    "102 - selection.png",
+    "103 - selection.png",
+    "104 - selection.png",
+    "105 - selection.png",
+    "106 - selection.png",
+    "107 - selection.png",
+    "108 - selection.png",
+    "109 - selection.png",
+    "110 - selection.png",
+    "111 - selection.png",
+    "112 - selection.png",
+    "113 - selection.png",
+    "114 - selection.png",
+    "115 - selection.png",
+    "116 - selection.png",
+    "117 - selection.png",
+    "118 - selection.png",
+    "119 - selection.png",
+    "120 - selection.png",
+    "121 - selection.png",
+    "122 - selection.png",
+    "123 - selection.png",
+    "124 - selection.png"
+   ],
+   "usos": {
+    "78": [
+     "Combo 2"
+    ],
+    "80": [
+     "Combo 2",
+     "Rayo",
+     "Ki"
+    ],
+    "87": [
+     "Combo 3"
+    ],
+    "88": [
+     "Combo 3"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "83": [
+     "Patada 2"
+    ],
+    "9": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "76": [
+     "Embestida",
+     "Moverse"
+    ],
+    "10": [
+     "Guardia"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "23": [
+     "Puñetazos"
+    ],
+    "24": [
+     "Puñetazos"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "42": [
+     "Poder/aura"
+    ],
+    "43": [
+     "Poder/aura"
+    ],
+    "20": [
+     "Daño",
+     "Muerte"
+    ],
+    "32": [
+     "Daño"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "110": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "118": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 23

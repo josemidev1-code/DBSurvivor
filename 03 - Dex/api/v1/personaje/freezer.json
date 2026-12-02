@@ -50,7 +50,143 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/028_Freeza Primeira Forma"
+   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/028_Freeza Primeira Forma",
+   "packDir": "sprites/00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/028_Freeza Primeira Forma",
+   "fotos": [
+    "Freeza Primeira Forma 1.png",
+    "Freeza Primeira Forma 2.png",
+    "Freeza Primeira Forma 3.png",
+    "Freeza Primeira Forma 4.png",
+    "Freeza Primeira Forma 5.png",
+    "Freeza Primeira Forma 6.png",
+    "Freeza Primeira Forma 7.png",
+    "Freeza Primeira Forma 8.png",
+    "Freeza Primeira Forma 9.png",
+    "Freeza Primeira Forma 10.png",
+    "Freeza Primeira Forma 11.png",
+    "Freeza Primeira Forma 12.png",
+    "Freeza Primeira Forma 13.png",
+    "Freeza Primeira Forma 14.png",
+    "Freeza Primeira Forma 15.png",
+    "Freeza Primeira Forma 16.png",
+    "Freeza Primeira Forma 17.png",
+    "Freeza Primeira Forma 18.png",
+    "Freeza Primeira Forma 19.png",
+    "Freeza Primeira Forma 20.png",
+    "Freeza Primeira Forma 21.png",
+    "Freeza Primeira Forma 22.png",
+    "Freeza Primeira Forma 23.png",
+    "Freeza Primeira Forma 24.png",
+    "Freeza Primeira Forma 25.png",
+    "Freeza Primeira Forma 26.png",
+    "Freeza Primeira Forma 27.png",
+    "Freeza Primeira Forma 28.png",
+    "Freeza Primeira Forma 29.png",
+    "Freeza Primeira Forma 30.png",
+    "Freeza Primeira Forma 31.png",
+    "Freeza Primeira Forma 32.png",
+    "Freeza Primeira Forma 33.png",
+    "Freeza Primeira Forma 34.png",
+    "Freeza Primeira Forma 35.png",
+    "Freeza Primeira Forma 36.png",
+    "Freeza Primeira Forma 37.png",
+    "Freeza Primeira Forma 38.png",
+    "Freeza Primeira Forma 39.png",
+    "Freeza Primeira Forma 40.png",
+    "Freeza Primeira Forma 41.png",
+    "Freeza Primeira Forma 43.png",
+    "Freeza Primeira Forma 44.png",
+    "Freeza Primeira Forma 45.png",
+    "Freeza Primeira Forma 46.png",
+    "Freeza Primeira Forma 47.png",
+    "Freeza Primeira Forma 48.png",
+    "Freeza Primeira Forma 49.png",
+    "Freeza Primeira Forma 50.png",
+    "Freeza Primeira Forma 51.png",
+    "Freeza Primeira Forma 52.png",
+    "Freeza Primeira Forma 53.png",
+    "Freeza Primeira Forma 54.png",
+    "Freeza Primeira Forma 55.png",
+    "Freeza Primeira Forma 56.png",
+    "Freeza Primeira Forma 57.png",
+    "Freeza Primeira Forma 58.png",
+    "Freeza Primeira Forma 59.png",
+    "Freeza Primeira Forma 60.png"
+   ],
+   "usos": {
+    "10": [
+     "Combo 2"
+    ],
+    "11": [
+     "Combo 2"
+    ],
+    "12": [
+     "Combo 3"
+    ],
+    "13": [
+     "Combo 3"
+    ],
+    "24": [
+     "Patada 2"
+    ],
+    "25": [
+     "Patada 2"
+    ],
+    "37": [
+     "Rayo",
+     "Ki"
+    ],
+    "39": [
+     "Rayo",
+     "Ki"
+    ],
+    "6": [
+     "Brazos arriba"
+    ],
+    "4": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Patadas"
+    ],
+    "23": [
+     "Patadas"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "35": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "29": [
+     "Daño"
+    ],
+    "30": [
+     "Daño"
+    ],
+    "33": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +220,111 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/029_Freeza Terceira Forma"
+   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/029_Freeza Terceira Forma",
+   "packDir": "sprites/00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/029_Freeza Terceira Forma",
+   "fotos": [
+    "Freeza Segunda Forma 1.png",
+    "Freeza Segunda Forma 2.png",
+    "Freeza Segunda Forma 3.png",
+    "Freeza Segunda Forma 4.png",
+    "Freeza Segunda Forma 5.png",
+    "Freeza Segunda Forma 6.png",
+    "Freeza Segunda Forma 7.png",
+    "Freeza Segunda Forma 8.png",
+    "Freeza Segunda Forma 9.png",
+    "Freeza Segunda Forma 10.png",
+    "Freeza Segunda Forma 11.png",
+    "Freeza Segunda Forma 12.png",
+    "Freeza Segunda Forma 13.png",
+    "Freeza Segunda Forma 14.png",
+    "Freeza Segunda Forma 15.png",
+    "Freeza Segunda Forma 16.png",
+    "Freeza Segunda Forma 18.png",
+    "Freeza Segunda Forma 19.png",
+    "Freeza Segunda Forma 20.png",
+    "Freeza Segunda Forma 21.png",
+    "Freeza Segunda Forma 23.png",
+    "Freeza Segunda Forma 24.png",
+    "Freeza Segunda Forma 25.png",
+    "Freeza Segunda Forma 26.png",
+    "Freeza Segunda Forma 27.png",
+    "Freeza Segunda Forma 28.png",
+    "Freeza Segunda Forma 29.png",
+    "Freeza Segunda Forma 30.png",
+    "Freeza Segunda Forma 31.png",
+    "Freeza Segunda Forma 32.png",
+    "Freeza Segunda Forma 33.png",
+    "Freeza Segunda Forma 34.png",
+    "Freeza Segunda Forma 35.png",
+    "Freeza Segunda Forma 37.png",
+    "Freeza Segunda Forma 38.png",
+    "Freeza Segunda Forma 39.png",
+    "Freeza Segunda Forma 17.png",
+    "Freeza Segunda Forma 22.png"
+   ],
+   "usos": {
+    "13": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "18": [
+     "Patada 2"
+    ],
+    "0": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "26": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "1": [
+     "Embestida",
+     "Moverse"
+    ],
+    "6": [
+     "Puñetazos"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "15": [
+     "Patadas"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "20": [
+     "Poder/aura"
+    ],
+    "21": [
+     "Poder/aura"
+    ],
+    "11": [
+     "Daño"
+    ],
+    "12": [
+     "Daño"
+    ],
+    "19": [
+     "Muerte"
+    ],
+    "27": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +358,151 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/026_Freeza Forma Final"
+   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/026_Freeza Forma Final",
+   "packDir": "sprites/00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/026_Freeza Forma Final",
+   "fotos": [
+    "Freeza 1.png",
+    "Freeza 2.png",
+    "Freeza 3.png",
+    "Freeza 4.png",
+    "Freeza 5.png",
+    "Freeza 6.png",
+    "Freeza 7.png",
+    "Freeza 8.png",
+    "Freeza 9.png",
+    "Freeza 10.png",
+    "Freeza 11.png",
+    "Freeza 12.png",
+    "Freeza 13.png",
+    "Freeza 14.png",
+    "Freeza 15.png",
+    "Freeza 16.png",
+    "Freeza 17.png",
+    "Freeza 18.png",
+    "Freeza 19.png",
+    "Freeza 20.png",
+    "Freeza 21.png",
+    "Freeza 22.png",
+    "Freeza 23.png",
+    "Freeza 24.png",
+    "Freeza 25.png",
+    "Freeza 26.png",
+    "Freeza 27.png",
+    "Freeza 28.png",
+    "Freeza 29.png",
+    "Freeza 30.png",
+    "Freeza 31.png",
+    "Freeza 32.png",
+    "Freeza 33.png",
+    "Freeza 34.png",
+    "Freeza 35.png",
+    "Freeza 36.png",
+    "Freeza 37.png",
+    "Freeza 38.png",
+    "Freeza 39.png",
+    "Freeza 40.png",
+    "Freeza 41.png",
+    "Freeza 42.png",
+    "Freeza 43.png",
+    "Freeza 44.png",
+    "Freeza 45.png",
+    "Freeza 46.png",
+    "Freeza 47.png",
+    "Freeza 48.png",
+    "Freeza 49.png",
+    "Freeza 50.png",
+    "Freeza 51.png",
+    "Freeza 52.png",
+    "Freeza 53.png",
+    "Freeza 54.png",
+    "Freeza 55.png",
+    "Freeza 56.png",
+    "Freeza 57.png",
+    "Freeza 58.png",
+    "Freeza 59.png",
+    "Freeza 60.png",
+    "Freeza 61.png",
+    "Freeza 62.png",
+    "Freeza 63.png",
+    "Freeza 64.png"
+   ],
+   "usos": {
+    "13": [
+     "Combo 2"
+    ],
+    "14": [
+     "Combo 2"
+    ],
+    "15": [
+     "Combo 3"
+    ],
+    "16": [
+     "Combo 3"
+    ],
+    "30": [
+     "Patada 2"
+    ],
+    "31": [
+     "Patada 2"
+    ],
+    "48": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "53": [
+     "Rayo",
+     "Ki"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "29": [
+     "Patadas"
+    ],
+    "44": [
+     "Poder/aura"
+    ],
+    "45": [
+     "Poder/aura"
+    ],
+    "46": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "37": [
+     "Muerte"
+    ],
+    "49": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +536,173 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/027_Freeza Full Power"
+   "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/027_Freeza Full Power",
+   "packDir": "sprites/00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/027_Freeza Full Power",
+   "fotos": [
+    "Freeza Full Power 1.png",
+    "Freeza Full Power 2.png",
+    "Freeza Full Power 3.png",
+    "Freeza Full Power 4.png",
+    "Freeza Full Power 5.png",
+    "Freeza Full Power 6.png",
+    "Freeza Full Power 7.png",
+    "Freeza Full Power 8.png",
+    "Freeza Full Power 9.png",
+    "Freeza Full Power 10.png",
+    "Freeza Full Power 11.png",
+    "Freeza Full Power 12.png",
+    "Freeza Full Power 13.png",
+    "Freeza Full Power 14.png",
+    "Freeza Full Power 15.png",
+    "Freeza Full Power 16.png",
+    "Freeza Full Power 17.png",
+    "Freeza Full Power 18.png",
+    "Freeza Full Power 19.png",
+    "Freeza Full Power 20.png",
+    "Freeza Full Power 21.png",
+    "Freeza Full Power 22.png",
+    "Freeza Full Power 23.png",
+    "Freeza Full Power 24.png",
+    "Freeza Full Power 25.png",
+    "Freeza Full Power 26.png",
+    "Freeza Full Power 27.png",
+    "Freeza Full Power 28.png",
+    "Freeza Full Power 29.png",
+    "Freeza Full Power 30.png",
+    "Freeza Full Power 31.png",
+    "Freeza Full Power 32.png",
+    "Freeza Full Power 33.png",
+    "Freeza Full Power 34.png",
+    "Freeza Full Power 35.png",
+    "Freeza Full Power 36.png",
+    "Freeza Full Power 37.png",
+    "Freeza Full Power 38.png",
+    "Freeza Full Power 39.png",
+    "Freeza Full Power 40.png",
+    "Freeza Full Power 41.png",
+    "Freeza Full Power 42.png",
+    "Freeza Full Power 43.png",
+    "Freeza Full Power 44.png",
+    "Freeza Full Power 45.png",
+    "Freeza Full Power 46.png",
+    "Freeza Full Power 47.png",
+    "Freeza Full Power 48.png",
+    "Freeza Full Power 49.png",
+    "Freeza Full Power 50.png",
+    "Freeza Full Power 51.png",
+    "Freeza Full Power 52.png",
+    "Freeza Full Power 53.png",
+    "Freeza Full Power 54.png",
+    "Freeza Full Power 55.png",
+    "Freeza Full Power 56.png",
+    "Freeza Full Power 57.png",
+    "Freeza Full Power 58.png",
+    "Freeza Full Power 59.png",
+    "Freeza Full Power 60.png",
+    "Freeza Full Power 61.png",
+    "Freeza Full Power 62.png",
+    "Freeza Full Power 63.png",
+    "Freeza Full Power 64.png",
+    "Freeza Full Power 65.png",
+    "Freeza Full Power 66.png",
+    "Freeza Full Power 67.png",
+    "Freeza Full Power 68.png",
+    "Freeza Full Power 69.png",
+    "Freeza Full Power 70.png",
+    "Freeza Full Power 71.png",
+    "Freeza Full Power 72.png",
+    "Freeza Full Power 73.png",
+    "Freeza Full Power 74.png",
+    "Freeza Full Power 75.png",
+    "Freeza Full Power 76.png",
+    "Freeza Full Power 77.png",
+    "Freeza Full Power 78.png",
+    "Freeza Full Power 79.png",
+    "Freeza Full Power 80.png",
+    "Freeza Full Power 81.png",
+    "Freeza Full Power 82.png",
+    "Freeza Full Power 83.png",
+    "Freeza Full Power 84.png",
+    "Freeza Full Power 85.png",
+    "Freeza Full Power 86.png",
+    "Freeza Full Power 87.png",
+    "Freeza Full Power 88.png",
+    "Freeza Full Power 89.png"
+   ],
+   "usos": {
+    "48": [
+     "Combo 2"
+    ],
+    "49": [
+     "Combo 2"
+    ],
+    "50": [
+     "Combo 3"
+    ],
+    "51": [
+     "Combo 3"
+    ],
+    "40": [
+     "Patada 2"
+    ],
+    "41": [
+     "Patada 2"
+    ],
+    "64": [
+     "Rayo",
+     "Ki"
+    ],
+    "65": [
+     "Rayo",
+     "Ki"
+    ],
+    "80": [
+     "Brazos arriba"
+    ],
+    "34": [
+     "Embestida",
+     "Moverse"
+    ],
+    "5": [
+     "Guardia"
+    ],
+    "6": [
+     "Guardia"
+    ],
+    "45": [
+     "Puñetazos"
+    ],
+    "46": [
+     "Puñetazos"
+    ],
+    "47": [
+     "Puñetazos"
+    ],
+    "36": [
+     "Patadas"
+    ],
+    "39": [
+     "Patadas"
+    ],
+    "61": [
+     "Poder/aura"
+    ],
+    "62": [
+     "Poder/aura"
+    ],
+    "63": [
+     "Poder/aura"
+    ],
+    "53": [
+     "Daño"
+    ],
+    "54": [
+     "Daño"
+    ],
+    "59": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 4,
@@ -186,7 +736,145 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/01_Resurreccion_de_Freezer_y_Whis/Freezer/030_Golden Freeza"
+   "pack": "01_Dragon_Ball_Super/01_Resurreccion_de_Freezer_y_Whis/Freezer/030_Golden Freeza",
+   "packDir": "sprites/01_Dragon_Ball_Super/01_Resurreccion_de_Freezer_y_Whis/Freezer/030_Golden Freeza",
+   "fotos": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png",
+    "5.png",
+    "6.png",
+    "7.png",
+    "8.png",
+    "9.png",
+    "11.png",
+    "12.png",
+    "13.png",
+    "14.png",
+    "15.png",
+    "16.png",
+    "17.png",
+    "18.png",
+    "19.png",
+    "20.png",
+    "21.png",
+    "22.png",
+    "23.png",
+    "24.png",
+    "25.png",
+    "26.png",
+    "27.png",
+    "28.png",
+    "29.png",
+    "30.png",
+    "31.png",
+    "32.png",
+    "33.png",
+    "34.png",
+    "35.png",
+    "36.png",
+    "37.png",
+    "38.png",
+    "39.png",
+    "40.png",
+    "41.png",
+    "42.png",
+    "43.png",
+    "44.png",
+    "45.png",
+    "46.png",
+    "47.png",
+    "48.png",
+    "49.png",
+    "50.png",
+    "51.png",
+    "52.png",
+    "53.png",
+    "54.png",
+    "55.png",
+    "56.png",
+    "57.png",
+    "58.png",
+    "59.png",
+    "60.png",
+    "61.png",
+    "62.png",
+    "63.png",
+    "64.png",
+    "65.png",
+    "66.png",
+    "67.png",
+    "68.png",
+    "69.png",
+    "70.png",
+    "71.png",
+    "72.png"
+   ],
+   "usos": {
+    "25": [
+     "Combo 2"
+    ],
+    "27": [
+     "Combo 2",
+     "Patada 2"
+    ],
+    "28": [
+     "Combo 3",
+     "Patada 2"
+    ],
+    "29": [
+     "Combo 3"
+    ],
+    "43": [
+     "Rayo",
+     "Ki"
+    ],
+    "38": [
+     "Rayo",
+     "Ki"
+    ],
+    "15": [
+     "Embestida",
+     "Moverse"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "21": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Puñetazos"
+    ],
+    "23": [
+     "Puñetazos"
+    ],
+    "24": [
+     "Patadas"
+    ],
+    "26": [
+     "Patadas"
+    ],
+    "36": [
+     "Poder/aura"
+    ],
+    "37": [
+     "Poder/aura"
+    ],
+    "16": [
+     "Daño"
+    ],
+    "17": [
+     "Daño"
+    ],
+    "18": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 5,
@@ -220,7 +908,207 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/07_Granola/Freezer/004_BLACK FREEZER, ANDRÉS GAMEN ANIMATIONS"
+   "pack": "01_Dragon_Ball_Super/07_Granola/Freezer/004_BLACK FREEZER, ANDRÉS GAMEN ANIMATIONS",
+   "packDir": "sprites/01_Dragon_Ball_Super/07_Granola/Freezer/004_BLACK FREEZER, ANDRÉS GAMEN ANIMATIONS",
+   "fotos": [
+    "1483229146623.png",
+    "1483231397573.png",
+    "1483231456359.png",
+    "1483231492015.png",
+    "1483231554756.png",
+    "1483231591027.png",
+    "1483231639270.png",
+    "1483231674465.png",
+    "1483231726442.png",
+    "1483231793809.png",
+    "1483231821910.png",
+    "1483231877542.png",
+    "1483231940738.png",
+    "1483231995245.png",
+    "1483232029261.png",
+    "1483232090092.png",
+    "1483232137263.png",
+    "1483232448688.png",
+    "1483232628287.png",
+    "1483232677428.png",
+    "1483232719256.png",
+    "1483232761617.png",
+    "1483232786137.png",
+    "1483232863752.png",
+    "1483232897122.png",
+    "1483232928223.png",
+    "1483232975312.png",
+    "1483233118363.png",
+    "1483233167171.png",
+    "1483233218537.png",
+    "1483233258147.png",
+    "1483233320126.png",
+    "1483233387793.png",
+    "1483233449885.png",
+    "1483233474635.png",
+    "1483233494408.png",
+    "1483236659430.png",
+    "1483236696465.png",
+    "1483236725688.png",
+    "1483236761246.png",
+    "1483236783642.png",
+    "1483236848331.png",
+    "1483236933763.png",
+    "1483236989397.png",
+    "1483237013109.png",
+    "1483237038484.png",
+    "1483237057854.png",
+    "1483237082428.png",
+    "1483237109567.png",
+    "1483237154947.png",
+    "1483237189019.png",
+    "1483237232131.png",
+    "1483237260154.png",
+    "1483237281914.png",
+    "1483665454191.png",
+    "1483665687270.png",
+    "1483665919453.png",
+    "1483666035472.png",
+    "1483666145303.png",
+    "1483666223388.png",
+    "1483666324799.png",
+    "1483666404209.png",
+    "1483666483892.png",
+    "1483666525431.png",
+    "1483666550611.png",
+    "1483822531455.png",
+    "1483822626496.png",
+    "1483822747052.png",
+    "1483822837738.png",
+    "1483822893884.png",
+    "1483823298821.png",
+    "1483823381971.png",
+    "1483823417317.png",
+    "1483823516508.png",
+    "1483823558555.png",
+    "1483823585892.png",
+    "1483823639349.png",
+    "1483823680583.png",
+    "1483823755206.png",
+    "1483823798019.png",
+    "1483823850291.png",
+    "1483823924118.png",
+    "1483823965201.png",
+    "1483824032507.png",
+    "1483824116846.png",
+    "1483824212909.png",
+    "1483824302949.png",
+    "1483824336480.png",
+    "1483824375207.png",
+    "1483824444560.png",
+    "1483824484214.png",
+    "1483824518532.png",
+    "1483824573586.png",
+    "1483824613823.png",
+    "1483824639322.png",
+    "1483824678956.png",
+    "1483824712681.png",
+    "1483824754083.png",
+    "1483824800930.png",
+    "1483824836301.png",
+    "1483824861839.png",
+    "1483825115733.png",
+    "1483825255871.png",
+    "1483825337341.png",
+    "1483825401636.png",
+    "1483825461000.png",
+    "1483825503863.png",
+    "1483825531342.png",
+    "1483825575444.png",
+    "1483825603352.png",
+    "1483825637376.png",
+    "1483825663909.png",
+    "1483825806904.png",
+    "1483825857696.png",
+    "1483826014321.png",
+    "1483826122649.png",
+    "1483826145472.png",
+    "1483826178852.png",
+    "1483826204684.png",
+    "1483826241625.png",
+    "1483826267100.png",
+    "1483826280740.png"
+   ],
+   "usos": {
+    "102": [
+     "Combo 2",
+     "Rayo",
+     "Ki"
+    ],
+    "103": [
+     "Combo 2"
+    ],
+    "104": [
+     "Combo 3"
+    ],
+    "105": [
+     "Combo 3"
+    ],
+    "86": [
+     "Patada 2"
+    ],
+    "87": [
+     "Patada 2"
+    ],
+    "66": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "8": [
+     "Embestida",
+     "Moverse"
+    ],
+    "48": [
+     "Guardia"
+    ],
+    "36": [
+     "Guardia"
+    ],
+    "97": [
+     "Puñetazos"
+    ],
+    "98": [
+     "Puñetazos"
+    ],
+    "99": [
+     "Puñetazos"
+    ],
+    "84": [
+     "Patadas"
+    ],
+    "85": [
+     "Patadas"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "72": [
+     "Poder/aura"
+    ],
+    "100": [
+     "Daño"
+    ],
+    "101": [
+     "Daño"
+    ],
+    "54": [
+     "Muerte"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "67": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 33

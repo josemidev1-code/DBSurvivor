@@ -50,7 +50,190 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/081_Mirai Trunks"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/081_Mirai Trunks",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/081_Mirai Trunks",
+   "fotos": [
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_03.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_04.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_05.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_06.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_07.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_08.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_09.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_10.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_11.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_12.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_13.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_14.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_17.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_18.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_20.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_21.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_22.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_23.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_24.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_25.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_26.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_27.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_28.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_29.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_30.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_31.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_32.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_33.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_34.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_35.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_36.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_37.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_38.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_39.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_40.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_41.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_42.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_43.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_44.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_45.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_46.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_48.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_49.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_50.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_51.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_52.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_53.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_54.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_55.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_56.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_59.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_60.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_62.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_64.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_65.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_66.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_67.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_68.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_69.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_70.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_71.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_72.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_73.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_74.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_75.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_76.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_77.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_79.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_80.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_82.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_83.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_85.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_86.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_87.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_88.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_89.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_90.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_94.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_95.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_96.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_97.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_98.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_102.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_104.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_105.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_106.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_107.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_108.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_109.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_111.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_112.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_113.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_114.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_115.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_116.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_120.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_121.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_124.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_126.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_127.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_128.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_130.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_131.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_132.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_133.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_134.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_135.png",
+    "Custom-Edited---Dragon-Ball-Customs---Future-Trunks_137.png"
+   ],
+   "usos": {
+    "29": [
+     "Combo 2"
+    ],
+    "30": [
+     "Combo 2"
+    ],
+    "31": [
+     "Combo 2"
+    ],
+    "23": [
+     "Patada 2"
+    ],
+    "24": [
+     "Patada 2",
+     "Poder/aura"
+    ],
+    "0": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "87": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)"
+    ],
+    "25": [
+     "Brazos arriba"
+    ],
+    "21": [
+     "Embestida",
+     "Moverse"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "57": [
+     "Puñetazos"
+    ],
+    "58": [
+     "Puñetazos"
+    ],
+    "60": [
+     "Puñetazos"
+    ],
+    "66": [
+     "Puñetazos"
+    ],
+    "22": [
+     "Patadas"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "46": [
+     "Daño"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "49": [
+     "Muerte"
+    ],
+    "86": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "84": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +267,198 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/082_Super Mirai Trunks"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/082_Super Mirai Trunks",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Trunks/082_Super Mirai Trunks",
+   "fotos": [
+    "Super-Mirai-Trunks_03.png",
+    "Super-Mirai-Trunks_04.png",
+    "Super-Mirai-Trunks_05.png",
+    "Super-Mirai-Trunks_08.png",
+    "Super-Mirai-Trunks_13.png",
+    "Super-Mirai-Trunks_14.png",
+    "Super-Mirai-Trunks_17.png",
+    "Super-Mirai-Trunks_18.png",
+    "Super-Mirai-Trunks_19.png",
+    "Super-Mirai-Trunks_20.png",
+    "Super-Mirai-Trunks_22.png",
+    "Super-Mirai-Trunks_23.png",
+    "Super-Mirai-Trunks_24.png",
+    "Super-Mirai-Trunks_25.png",
+    "Super-Mirai-Trunks_26.png",
+    "Super-Mirai-Trunks_27.png",
+    "Super-Mirai-Trunks_28.png",
+    "Super-Mirai-Trunks_32.png",
+    "Super-Mirai-Trunks_33.png",
+    "Super-Mirai-Trunks_34.png",
+    "Super-Mirai-Trunks_35.png",
+    "Super-Mirai-Trunks_37.png",
+    "Super-Mirai-Trunks_38.png",
+    "Super-Mirai-Trunks_39.png",
+    "Super-Mirai-Trunks_40.png",
+    "Super-Mirai-Trunks_41.png",
+    "Super-Mirai-Trunks_42.png",
+    "Super-Mirai-Trunks_50.png",
+    "Super-Mirai-Trunks_51.png",
+    "Super-Mirai-Trunks_52.png",
+    "Super-Mirai-Trunks_53.png",
+    "Super-Mirai-Trunks_55.png",
+    "Super-Mirai-Trunks_56.png",
+    "Super-Mirai-Trunks_57.png",
+    "Super-Mirai-Trunks_58.png",
+    "Super-Mirai-Trunks_59.png",
+    "Super-Mirai-Trunks_60.png",
+    "Super-Mirai-Trunks_61.png",
+    "Super-Mirai-Trunks_62.png",
+    "Super-Mirai-Trunks_63.png",
+    "Super-Mirai-Trunks_65.png",
+    "Super-Mirai-Trunks_66.png",
+    "Super-Mirai-Trunks_67.png",
+    "Super-Mirai-Trunks_69.png",
+    "Super-Mirai-Trunks_70.png",
+    "Super-Mirai-Trunks_71.png",
+    "Super-Mirai-Trunks_72.png",
+    "Super-Mirai-Trunks_73.png",
+    "Super-Mirai-Trunks_74.png",
+    "Super-Mirai-Trunks_75.png",
+    "Super-Mirai-Trunks_76.png",
+    "Super-Mirai-Trunks_77.png",
+    "Super-Mirai-Trunks_79.png",
+    "Super-Mirai-Trunks_81.png",
+    "Super-Mirai-Trunks_82.png",
+    "Super-Mirai-Trunks_85.png",
+    "Super-Mirai-Trunks_86.png",
+    "Super-Mirai-Trunks_87.png",
+    "Super-Mirai-Trunks_88.png",
+    "Super-Mirai-Trunks_89.png",
+    "Super-Mirai-Trunks_90.png",
+    "Super-Mirai-Trunks_91.png",
+    "Super-Mirai-Trunks_92.png",
+    "Super-Mirai-Trunks_93.png",
+    "Super-Mirai-Trunks_94.png",
+    "Super-Mirai-Trunks_95.png",
+    "Super-Mirai-Trunks_96.png",
+    "Super-Mirai-Trunks_98.png",
+    "Super-Mirai-Trunks_99.png",
+    "Super-Mirai-Trunks_102.png",
+    "Super-Mirai-Trunks_103.png",
+    "Super-Mirai-Trunks_104.png",
+    "Super-Mirai-Trunks_105.png",
+    "Super-Mirai-Trunks_106.png",
+    "Super-Mirai-Trunks_107.png",
+    "Super-Mirai-Trunks_108.png",
+    "Super-Mirai-Trunks_110.png",
+    "Super-Mirai-Trunks_111.png",
+    "Super-Mirai-Trunks_112.png",
+    "Super-Mirai-Trunks_115.png",
+    "Super-Mirai-Trunks_116.png",
+    "Super-Mirai-Trunks_118.png",
+    "Super-Mirai-Trunks_120.png",
+    "Super-Mirai-Trunks_121.png",
+    "Super-Mirai-Trunks_122.png",
+    "Super-Mirai-Trunks_123.png",
+    "Super-Mirai-Trunks_126.png",
+    "Super-Mirai-Trunks_129.png",
+    "Super-Mirai-Trunks_130.png",
+    "Super-Mirai-Trunks_131.png",
+    "Super-Mirai-Trunks_132.png",
+    "Super-Mirai-Trunks_133.png",
+    "Super-Mirai-Trunks_134.png",
+    "Super-Mirai-Trunks_135.png",
+    "Super-Mirai-Trunks_136.png",
+    "Super-Mirai-Trunks_139.png",
+    "Super-Mirai-Trunks_140.png",
+    "Super-Mirai-Trunks_143.png",
+    "Super-Mirai-Trunks_144.png",
+    "Super-Mirai-Trunks_145.png",
+    "Super-Mirai-Trunks_147.png",
+    "Super-Mirai-Trunks_148.png",
+    "Super-Mirai-Trunks_151.png",
+    "Super-Mirai-Trunks_156.png",
+    "Super-Mirai-Trunks_157.png",
+    "Super-Mirai-Trunks_159.png",
+    "Super-Mirai-Trunks_161.png",
+    "Super-Mirai-Trunks_162.png"
+   ],
+   "usos": {
+    "6": [
+     "Combo 2",
+     "Brazos arriba"
+    ],
+    "7": [
+     "Combo 2"
+    ],
+    "8": [
+     "Combo 2"
+    ],
+    "25": [
+     "Combo 3"
+    ],
+    "26": [
+     "Combo 3"
+    ],
+    "27": [
+     "Combo 3"
+    ],
+    "29": [
+     "Patada 2"
+    ],
+    "30": [
+     "Patada 2"
+    ],
+    "82": [
+     "Rayo",
+     "Ki"
+    ],
+    "85": [
+     "Rayo"
+    ],
+    "24": [
+     "Embestida",
+     "Moverse"
+    ],
+    "10": [
+     "Guardia"
+    ],
+    "11": [
+     "Guardia"
+    ],
+    "57": [
+     "Puñetazos"
+    ],
+    "58": [
+     "Puñetazos"
+    ],
+    "60": [
+     "Puñetazos"
+    ],
+    "66": [
+     "Puñetazos"
+    ],
+    "37": [
+     "Patadas"
+    ],
+    "38": [
+     "Patadas"
+    ],
+    "83": [
+     "Ki"
+    ],
+    "79": [
+     "Poder/aura"
+    ],
+    "80": [
+     "Poder/aura"
+    ],
+    "47": [
+     "Daño"
+    ],
+    "48": [
+     "Daño"
+    ],
+    "53": [
+     "Muerte"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +492,182 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Trunks/235_TRUNKS DEL FUTURO,SSJ2 MANGA, ANDRÉS GAMEN ANIMATIONS"
+   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Trunks/235_TRUNKS DEL FUTURO,SSJ2 MANGA, ANDRÉS GAMEN ANIMATIONS",
+   "packDir": "sprites/01_Dragon_Ball_Super/09_Generales_y_manga/Trunks/235_TRUNKS DEL FUTURO,SSJ2 MANGA, ANDRÉS GAMEN ANIMATIONS",
+   "fotos": [
+    "1483251282256.png",
+    "1483251335728.png",
+    "1483251392215.png",
+    "1483251422509.png",
+    "1483251474719.png",
+    "1483251521593.png",
+    "1483251551812.png",
+    "1483251579093.png",
+    "1483251605945.png",
+    "1483251634522.png",
+    "1483251665005.png",
+    "1483251693166.png",
+    "1483251724801.png",
+    "1483251761840.png",
+    "1483251795351.png",
+    "1483251819743.png",
+    "1483251845496.png",
+    "1483251881192.png",
+    "1483251923576.png",
+    "1483251955809.png",
+    "1483251994882.png",
+    "1483252044280.png",
+    "1483252064680.png",
+    "1483252075675.png",
+    "1483252113037.png",
+    "1483252149026.png",
+    "1483252178042.png",
+    "1483252203985.png",
+    "1483252222815.png",
+    "1483252266838.png",
+    "1483252339384.png",
+    "1483252377257.png",
+    "1483252399496.png",
+    "1483252444303.png",
+    "1483252496582.png",
+    "1483252526874.png",
+    "1483252571632.png",
+    "1483252603357.png",
+    "1483252678902.png",
+    "1483252710632.png",
+    "1483252855256.png",
+    "1483252911179.png",
+    "1483252941175.png",
+    "1483255956175.png",
+    "1483256007226.png",
+    "1483256037698.png",
+    "1483256187859.png",
+    "1483256223392.png",
+    "1483256253506.png",
+    "1483256288705.png",
+    "1483256331381.png",
+    "1483256371618.png",
+    "1483256398766.png",
+    "1483256445230.png",
+    "1483256473280.png",
+    "1483263170020.png",
+    "1483263234753.png",
+    "1483263266099.png",
+    "1483263297994.png",
+    "1483263327393.png",
+    "1483263350046.png",
+    "1483263371814.png",
+    "1483263405219.png",
+    "1483263435801.png",
+    "1483263462063.png",
+    "1483263496502.png",
+    "1483263524709.png",
+    "1483263561126.png",
+    "1483263589075.png",
+    "1483263611902.png",
+    "1483263646264.png",
+    "1483263676080.png",
+    "1483263707985.png",
+    "1483263734394.png",
+    "1483263766144.png",
+    "1483263842036.png",
+    "1483263871890.png",
+    "1483263944949.png",
+    "1483263991994.png",
+    "1483264037236.png",
+    "1483264065024.png",
+    "1483264182455.png",
+    "1483264239555.png",
+    "1483264297119.png",
+    "1483264326136.png",
+    "1483264363662.png",
+    "1483264403820.png",
+    "1483264706024.png",
+    "1483264761128.png",
+    "1483264799105.png",
+    "1483327353024.png",
+    "1483327568719.png",
+    "1483327645162.png",
+    "1483327710690.png",
+    "1483327743043.png",
+    "1483327774404.png"
+   ],
+   "usos": {
+    "48": [
+     "Combo 2"
+    ],
+    "51": [
+     "Combo 2"
+    ],
+    "55": [
+     "Combo 3"
+    ],
+    "56": [
+     "Combo 3"
+    ],
+    "16": [
+     "Patada 2"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "74": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "35": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)"
+    ],
+    "80": [
+     "Embestida",
+     "Moverse"
+    ],
+    "75": [
+     "Guardia"
+    ],
+    "46": [
+     "Puñetazos"
+    ],
+    "47": [
+     "Puñetazos"
+    ],
+    "50": [
+     "Puñetazos"
+    ],
+    "61": [
+     "Patadas"
+    ],
+    "62": [
+     "Patadas"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "77": [
+     "Daño"
+    ],
+    "78": [
+     "Daño"
+    ],
+    "71": [
+     "Muerte"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "33": [
+     "Ki (antes)"
+    ],
+    "36": [
+     "Rayo (antes)"
+    ],
+    "38": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 8

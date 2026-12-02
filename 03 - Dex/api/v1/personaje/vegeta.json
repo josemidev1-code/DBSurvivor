@@ -50,7 +50,151 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/00_Saiyans/Vegeta/097_Vegeta Sayajin Saga"
+   "pack": "00_Dragon_Ball_Z/00_Saiyans/Vegeta/097_Vegeta Sayajin Saga",
+   "packDir": "sprites/00_Dragon_Ball_Z/00_Saiyans/Vegeta/097_Vegeta Sayajin Saga",
+   "fotos": [
+    "Vegeta Sayajin Saga 1.png",
+    "Vegeta Sayajin Saga 2.png",
+    "Vegeta Sayajin Saga 3.png",
+    "Vegeta Sayajin Saga 4.png",
+    "Vegeta Sayajin Saga 5.png",
+    "Vegeta Sayajin Saga 6.png",
+    "Vegeta Sayajin Saga 7.png",
+    "Vegeta Sayajin Saga 8.png",
+    "Vegeta Sayajin Saga 9.png",
+    "Vegeta Sayajin Saga 10.png",
+    "Vegeta Sayajin Saga 11.png",
+    "Vegeta Sayajin Saga 12.png",
+    "Vegeta Sayajin Saga 13.png",
+    "Vegeta Sayajin Saga 14.png",
+    "Vegeta Sayajin Saga 15.png",
+    "Vegeta Sayajin Saga 16.png",
+    "Vegeta Sayajin Saga 17.png",
+    "Vegeta Sayajin Saga 18.png",
+    "Vegeta Sayajin Saga 19.png",
+    "Vegeta Sayajin Saga 20.png",
+    "Vegeta Sayajin Saga 21.png",
+    "Vegeta Sayajin Saga 22.png",
+    "Vegeta Sayajin Saga 23.png",
+    "Vegeta Sayajin Saga 24.png",
+    "Vegeta Sayajin Saga 25.png",
+    "Vegeta Sayajin Saga 26.png",
+    "Vegeta Sayajin Saga 27.png",
+    "Vegeta Sayajin Saga 28.png",
+    "Vegeta Sayajin Saga 29.png",
+    "Vegeta Sayajin Saga 30.png",
+    "Vegeta Sayajin Saga 31.png",
+    "Vegeta Sayajin Saga 32.png",
+    "Vegeta Sayajin Saga 33.png",
+    "Vegeta Sayajin Saga 34.png",
+    "Vegeta Sayajin Saga 35.png",
+    "Vegeta Sayajin Saga 36.png",
+    "Vegeta Sayajin Saga 37.png",
+    "Vegeta Sayajin Saga 38.png",
+    "Vegeta Sayajin Saga 39.png",
+    "Vegeta Sayajin Saga 40.png",
+    "Vegeta Sayajin Saga 41.png",
+    "Vegeta Sayajin Saga 42.png",
+    "Vegeta Sayajin Saga 43.png",
+    "Vegeta Sayajin Saga 44.png",
+    "Vegeta Sayajin Saga 45.png",
+    "Vegeta Sayajin Saga 46.png",
+    "Vegeta Sayajin Saga 47.png"
+   ],
+   "usos": {
+    "25": [
+     "Combo 2"
+    ],
+    "26": [
+     "Combo 2"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "24": [
+     "Combo 3"
+    ],
+    "33": [
+     "Rayo",
+     "Técnica Galick Gun"
+    ],
+    "34": [
+     "Rayo",
+     "Ki",
+     "Técnica Final Flash"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "32": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "39": [
+     "Ki"
+    ],
+    "6": [
+     "Poder/aura"
+    ],
+    "7": [
+     "Poder/aura"
+    ],
+    "8": [
+     "Poder/aura"
+    ],
+    "27": [
+     "Daño"
+    ],
+    "28": [
+     "Daño"
+    ],
+    "14": [
+     "Patada 2"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "20": [
+     "Brazos arriba"
+    ],
+    "35": [
+     "Técnica Galick Gun",
+     "Técnica Final Flash"
+    ],
+    "43": [
+     "Técnica Big Bang Attack"
+    ],
+    "44": [
+     "Técnica Big Bang Attack"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +228,223 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Vegeta/237_VEGETA ( SAGA FREEZER ) SSJ 1, ANDRÉS GAMEN ANIMATIONS ( SPRITE HD )"
+   "pack": "05_Fanmade_y_alternativos/Vegeta/237_VEGETA ( SAGA FREEZER ) SSJ 1, ANDRÉS GAMEN ANIMATIONS ( SPRITE HD )",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Vegeta/237_VEGETA ( SAGA FREEZER ) SSJ 1, ANDRÉS GAMEN ANIMATIONS ( SPRITE HD )",
+   "fotos": [
+    "1635879528954.png",
+    "1635879574914.png",
+    "1635879608971.png",
+    "1635879664741.png",
+    "1635879691757.png",
+    "1635879717785.png",
+    "1635879740574.png",
+    "1635879798912.png",
+    "1635879925019.png",
+    "1635880020303.png",
+    "1635880070767.png",
+    "1635880213348.png",
+    "1635880374435.png",
+    "1635880589978.png",
+    "1635880644507.png",
+    "1635881465087.png",
+    "1635881483281.png",
+    "1635881509375.png",
+    "1635881528835.png",
+    "1635881549418.png",
+    "1635881618256.png",
+    "1635881639326.png",
+    "1635881659734.png",
+    "1635881682063.png",
+    "1635881976145.png",
+    "1635882072403.png",
+    "1635882103978.png",
+    "1635882142714.png",
+    "1635882162052.png",
+    "1635882183182.png",
+    "1635882261361.png",
+    "1635882334068.png",
+    "1635882357785.png",
+    "1635882382693.png",
+    "1635882407826.png",
+    "1635882431500.png",
+    "1635882456120.png",
+    "1635882840465.png",
+    "1635882872473.png",
+    "1635882909481.png",
+    "1635882930651.png",
+    "1635882980883.png",
+    "1635882999861.png",
+    "1635883026475.png",
+    "1635883057245.png",
+    "1635883079508.png",
+    "1635883143480.png",
+    "1635883164847.png",
+    "1635883182342.png",
+    "1635883202808.png",
+    "1635883218389.png",
+    "1635883249254.png",
+    "1635883283716.png",
+    "1635883311454.png",
+    "1635883331448.png",
+    "1635883356122.png",
+    "1635883405340.png",
+    "1635883443639.png",
+    "1635883475139.png",
+    "1635883537583.png",
+    "1635883574884.png",
+    "1635883609956.png",
+    "1635883656542.png",
+    "1635883726673.png",
+    "1635883756305.png",
+    "1635884106561.png",
+    "1635884137660.png",
+    "1635884160784.png",
+    "1635884205375.png",
+    "1635884244051.png",
+    "1635884292826.png",
+    "1635884320992.png",
+    "1635884353050.png",
+    "1635884417361.png",
+    "1635884447039.png",
+    "1635884472368.png",
+    "1635884507703.png",
+    "1635884561841.png",
+    "1635884606712.png",
+    "1635884647982.png",
+    "1635884761720.png",
+    "1635884782964.png",
+    "1635884804557.png",
+    "1635884829034.png",
+    "1635884853380.png",
+    "1635884882085.png",
+    "1635884907306.png",
+    "1635884930639.png",
+    "1635884952232.png",
+    "1635885001945.png",
+    "1635885030787.png",
+    "1635885070014.png",
+    "1635885093434.png",
+    "1635885129985.png",
+    "1635886089462.png",
+    "1635886137815.png",
+    "1635886177112.png",
+    "1635886344722.png",
+    "1635886383494.png",
+    "1635886410420.png",
+    "1635886437265.png",
+    "1635886468249.png",
+    "1635886505149.png",
+    "1635886563814.png",
+    "1635886601712.png",
+    "1635886634010.png",
+    "1635886689862.png",
+    "1635886751108.png",
+    "1635886790635.png",
+    "1635886821917.png",
+    "1635886847164.png",
+    "1635886885546.png",
+    "1635886921722.png",
+    "1635886947131.png",
+    "1635886975377.png",
+    "1635887008899.png",
+    "1635887032338.png",
+    "1635887102087.png",
+    "1635887149928.png",
+    "1635887554642.png",
+    "1635887584062.png",
+    "1635887613857.png",
+    "1635887648759.png",
+    "1635887670722.png",
+    "1635887725928.png",
+    "1635887775894.png"
+   ],
+   "usos": {
+    "76": [
+     "Combo 2"
+    ],
+    "77": [
+     "Combo 2"
+    ],
+    "70": [
+     "Combo 3"
+    ],
+    "71": [
+     "Combo 3"
+    ],
+    "109": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "72": [
+     "Rayo",
+     "Puñetazos",
+     "Ki"
+    ],
+    "103": [
+     "Embestida",
+     "Moverse"
+    ],
+    "95": [
+     "Brazos arriba"
+    ],
+    "32": [
+     "Muerte"
+    ],
+    "110": [
+     "Guardia"
+    ],
+    "73": [
+     "Puñetazos"
+    ],
+    "74": [
+     "Puñetazos"
+    ],
+    "75": [
+     "Puñetazos"
+    ],
+    "58": [
+     "Patadas"
+    ],
+    "60": [
+     "Patadas"
+    ],
+    "62": [
+     "Patadas"
+    ],
+    "63": [
+     "Patadas"
+    ],
+    "113": [
+     "Poder/aura"
+    ],
+    "114": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Daño"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "65": [
+     "Patada 2"
+    ],
+    "66": [
+     "Patada 2"
+    ],
+    "17": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "21": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +478,168 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Vegeta/099_Vegeta Ssj Grade"
+   "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Vegeta/099_Vegeta Ssj Grade",
+   "packDir": "sprites/00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Vegeta/099_Vegeta Ssj Grade",
+   "fotos": [
+    "Vegeta-SSJ_03.png",
+    "Vegeta-SSJ_04.png",
+    "Vegeta-SSJ_05.png",
+    "Vegeta-SSJ_08.png",
+    "Vegeta-SSJ_09.png",
+    "Vegeta-SSJ_10.png",
+    "Vegeta-SSJ_11.png",
+    "Vegeta-SSJ_12.png",
+    "Vegeta-SSJ_13.png",
+    "Vegeta-SSJ_14.png",
+    "Vegeta-SSJ_15.png",
+    "Vegeta-SSJ_16.png",
+    "Vegeta-SSJ_17.png",
+    "Vegeta-SSJ_18.png",
+    "Vegeta-SSJ_19.png",
+    "Vegeta-SSJ_20.png",
+    "Vegeta-SSJ_21.png",
+    "Vegeta-SSJ_22.png",
+    "Vegeta-SSJ_23.png",
+    "Vegeta-SSJ_24.png",
+    "Vegeta-SSJ_25.png",
+    "Vegeta-SSJ_26.png",
+    "Vegeta-SSJ_28.png",
+    "Vegeta-SSJ_29.png",
+    "Vegeta-SSJ_31.png",
+    "Vegeta-SSJ_35.png",
+    "Vegeta-SSJ_37.png",
+    "Vegeta-SSJ_38.png",
+    "Vegeta-SSJ_39.png",
+    "Vegeta-SSJ_40.png",
+    "Vegeta-SSJ_41.png",
+    "Vegeta-SSJ_42.png",
+    "Vegeta-SSJ_43.png",
+    "Vegeta-SSJ_44.png",
+    "Vegeta-SSJ_45.png",
+    "Vegeta-SSJ_46.png",
+    "Vegeta-SSJ_47.png",
+    "Vegeta-SSJ_48.png",
+    "Vegeta-SSJ_52.png",
+    "Vegeta-SSJ_54.png",
+    "Vegeta-SSJ_55.png",
+    "Vegeta-SSJ_57.png",
+    "Vegeta-SSJ_58.png",
+    "Vegeta-SSJ_59.png",
+    "Vegeta-SSJ_60.png",
+    "Vegeta-SSJ_61.png",
+    "Vegeta-SSJ_62.png",
+    "Vegeta-SSJ_63.png",
+    "Vegeta-SSJ_64.png",
+    "Vegeta-SSJ_68.png",
+    "Vegeta-SSJ_69.png",
+    "Vegeta-SSJ_72.png",
+    "Vegeta-SSJ_73.png",
+    "Vegeta-SSJ_74.png",
+    "Vegeta-SSJ_75.png",
+    "Vegeta-SSJ_76.png",
+    "Vegeta-SSJ_77.png",
+    "Vegeta-SSJ_78.png",
+    "Vegeta-SSJ_81.png",
+    "Vegeta-SSJ_82.png",
+    "Vegeta-SSJ_83.png",
+    "Vegeta-SSJ_84.png",
+    "Vegeta-SSJ_85.png",
+    "Vegeta-SSJ_86.png",
+    "Vegeta-SSJ_87.png",
+    "Vegeta-SSJ_88.png",
+    "Vegeta-SSJ_89.png",
+    "Vegeta-SSJ_92.png"
+   ],
+   "usos": {
+    "15": [
+     "Combo 2"
+    ],
+    "16": [
+     "Combo 2"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 3"
+    ],
+    "22": [
+     "Combo 3"
+    ],
+    "23": [
+     "Combo 3"
+    ],
+    "43": [
+     "Rayo",
+     "Ki"
+    ],
+    "53": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)"
+    ],
+    "10": [
+     "Embestida",
+     "Moverse"
+    ],
+    "24": [
+     "Patada 2"
+    ],
+    "25": [
+     "Patada 2"
+    ],
+    "48": [
+     "Muerte"
+    ],
+    "3": [
+     "Guardia"
+    ],
+    "4": [
+     "Guardia"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "20": [
+     "Patadas"
+    ],
+    "62": [
+     "Poder/aura"
+    ],
+    "63": [
+     "Poder/aura"
+    ],
+    "54": [
+     "Daño"
+    ],
+    "55": [
+     "Daño"
+    ],
+    "52": [
+     "Ki (antes)"
+    ],
+    "49": [
+     "Rayo (antes)"
+    ],
+    "50": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +673,146 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegeta/090_Majin Vegeta"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegeta/090_Majin Vegeta",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Vegeta/090_Majin Vegeta",
+   "fotos": [
+    "MajinVegeta1.png",
+    "MajinVegeta2.png",
+    "MajinVegeta3.png",
+    "MajinVegeta4.png",
+    "MajinVegeta5.png",
+    "MajinVegeta6.png",
+    "MajinVegeta7.png",
+    "MajinVegeta8.png",
+    "MajinVegeta9.png",
+    "MajinVegeta10.png",
+    "MajinVegeta11.png",
+    "MajinVegeta12.png",
+    "MajinVegeta13.png",
+    "MajinVegeta14.png",
+    "MajinVegeta15.png",
+    "MajinVegeta16.png",
+    "MajinVegeta17.png",
+    "MajinVegeta18.png",
+    "MajinVegeta19.png",
+    "MajinVegeta20.png",
+    "MajinVegeta21.png",
+    "MajinVegeta22.png",
+    "MajinVegeta23.png",
+    "MajinVegeta24.png",
+    "MajinVegeta25.png",
+    "MajinVegeta26.png",
+    "MajinVegeta27.png",
+    "MajinVegeta28.png",
+    "MajinVegeta29.png",
+    "MajinVegeta30.png",
+    "MajinVegeta31.png",
+    "MajinVegeta32.png",
+    "MajinVegeta33.png",
+    "MajinVegeta35.png",
+    "MajinVegeta36.png",
+    "MajinVegeta37.png",
+    "MajinVegeta38.png",
+    "MajinVegeta39.png",
+    "MajinVegeta40.png",
+    "MajinVegeta41.png",
+    "MajinVegeta42.png",
+    "MajinVegeta43.png",
+    "MajinVegeta44.png",
+    "MajinVegeta45.png",
+    "MajinVegeta46.png",
+    "MajinVegeta47.png",
+    "MajinVegeta48.png",
+    "MajinVegeta49.png",
+    "MajinVegeta50.png",
+    "MajinVegeta51.png",
+    "MajinVegeta52.png",
+    "MajinVegeta53.png",
+    "MajinVegeta54.png",
+    "MajinVegeta55.png",
+    "MajinVegeta56.png",
+    "MajinVegeta57.png",
+    "MajinVegeta58.png",
+    "MajinVegeta59.png",
+    "MajinVegeta60.png"
+   ],
+   "usos": {
+    "14": [
+     "Combo 2"
+    ],
+    "15": [
+     "Combo 2"
+    ],
+    "34": [
+     "Rayo",
+     "Ki",
+     "Técnica Galick Gun"
+    ],
+    "36": [
+     "Rayo",
+     "Ki",
+     "Técnica Galick Gun",
+     "Técnica Final Flash"
+    ],
+    "5": [
+     "Embestida",
+     "Moverse"
+    ],
+    "2": [
+     "Brazos arriba"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Puñetazos"
+    ],
+    "16": [
+     "Patadas"
+    ],
+    "17": [
+     "Patadas"
+    ],
+    "6": [
+     "Poder/aura"
+    ],
+    "7": [
+     "Poder/aura"
+    ],
+    "8": [
+     "Poder/aura"
+    ],
+    "23": [
+     "Daño"
+    ],
+    "24": [
+     "Daño"
+    ],
+    "28": [
+     "Muerte"
+    ],
+    "29": [
+     "Técnica Final Flash"
+    ]
+   }
   },
   {
    "n": 4,
@@ -186,7 +846,220 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Vegeta/242_VEGETA SSJ BLUE PERFECTO ( MANGA ) ANDRÉS GAMEN ANIMATIONS ( SPRITE HD ) ✓"
+   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Vegeta/242_VEGETA SSJ BLUE PERFECTO ( MANGA ) ANDRÉS GAMEN ANIMATIONS ( SPRITE HD ) ✓",
+   "packDir": "sprites/01_Dragon_Ball_Super/09_Generales_y_manga/Vegeta/242_VEGETA SSJ BLUE PERFECTO ( MANGA ) ANDRÉS GAMEN ANIMATIONS ( SPRITE HD ) ✓",
+   "fotos": [
+    "1633058777463.png",
+    "1633058791761.png",
+    "1633058804444.png",
+    "1633058821472.png",
+    "1633058850521.png",
+    "1633058878628.png",
+    "1633058899237.png",
+    "1633058929547.png",
+    "1633058941968.png",
+    "1633058954808.png",
+    "1633058972287.png",
+    "1633059009178.png",
+    "1633059029377.png",
+    "1633059052276.png",
+    "1633059079983.png",
+    "1633059172452~2.png",
+    "1633059202246.png",
+    "1633059227440.png",
+    "1633059369090.png",
+    "1633059424815.png",
+    "1633059457266.png",
+    "1633059619957.png",
+    "1633059651192.png",
+    "1633059754321.png",
+    "1633059779640.png",
+    "1633059803026.png",
+    "1633059867038.png",
+    "1633059888902.png",
+    "1633059919498.png",
+    "1633059956148.png",
+    "1633059976724.png",
+    "1633059992308.png",
+    "1633060021421.png",
+    "1633060056145.png",
+    "1633060097675.png",
+    "1633060139220.png",
+    "1633060184830.png",
+    "1633060227234.png",
+    "1633060270526.png",
+    "1633060306474.png",
+    "1633060382691.png",
+    "1633060438384.png",
+    "1633060489042.png",
+    "1633060643267.png",
+    "1633060673261.png",
+    "1633060692173.png",
+    "1633060722614.png",
+    "1633060749533.png",
+    "1633060782046.png",
+    "1633060817489.png",
+    "1633060848797.png",
+    "1633060887634.png",
+    "1633060916151.png",
+    "1633060943782.png",
+    "1633060980386.png",
+    "1633061023682.png",
+    "1633061073938.png",
+    "1633061118577.png",
+    "1633061163243.png",
+    "1633061207857.png",
+    "1633061246143.png",
+    "1633061283105.png",
+    "1633061325232.png",
+    "1633061357758.png",
+    "1633061401056.png",
+    "1633061437445.png",
+    "1633061467436.png",
+    "1633061494921.png",
+    "1633061612980.png",
+    "1633061643626.png",
+    "1633061695070.png",
+    "1633061728983.png",
+    "1633061780294.png",
+    "1633061819872.png",
+    "1633061851951.png",
+    "1633062027632.png",
+    "1633062072689.png",
+    "1633062102914.png",
+    "1633062129756.png",
+    "1633062164790.png",
+    "1633062187433.png",
+    "1633062213426.png",
+    "1633062242459.png",
+    "1633062266922.png",
+    "1633062295022.png",
+    "1633062380376.png",
+    "1633062403693.png",
+    "1633062544875.png",
+    "1633062591062.png",
+    "1633062615545.png",
+    "1633062646978.png",
+    "1633062684518.png",
+    "1633062711657.png",
+    "1633062731023.png",
+    "1633062773722.png",
+    "1633062814726.png",
+    "1633062856917.png",
+    "1633062941400.png",
+    "1633062971872.png",
+    "1633062995298.png",
+    "1633063094824.png",
+    "1633063111155.png",
+    "1633063148307.png",
+    "1633063174726.png",
+    "1633063199225.png",
+    "1633063431852.png",
+    "1633063468511.png",
+    "1633063502495.png",
+    "1633063525454.png",
+    "1633063548588.png",
+    "1633063626140.png",
+    "1633063661400.png",
+    "1633063679853.png",
+    "1633065980319.png",
+    "1633065997141.png",
+    "1633066221300.png",
+    "1633066239933.png",
+    "1633067481975.png",
+    "1633067864633.png",
+    "1633069471006.png",
+    "1633077693606.png"
+   ],
+   "usos": {
+    "70": [
+     "Combo 2"
+    ],
+    "71": [
+     "Combo 2"
+    ],
+    "72": [
+     "Combo 2"
+    ],
+    "80": [
+     "Combo 3"
+    ],
+    "81": [
+     "Combo 3"
+    ],
+    "22": [
+     "Rayo",
+     "Ki"
+    ],
+    "24": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "97": [
+     "Embestida",
+     "Moverse"
+    ],
+    "20": [
+     "Patada 2"
+    ],
+    "21": [
+     "Patada 2"
+    ],
+    "44": [
+     "Muerte"
+    ],
+    "102": [
+     "Guardia"
+    ],
+    "103": [
+     "Guardia"
+    ],
+    "75": [
+     "Puñetazos"
+    ],
+    "76": [
+     "Puñetazos"
+    ],
+    "78": [
+     "Puñetazos"
+    ],
+    "79": [
+     "Puñetazos"
+    ],
+    "59": [
+     "Patadas"
+    ],
+    "61": [
+     "Patadas"
+    ],
+    "62": [
+     "Patadas"
+    ],
+    "63": [
+     "Patadas"
+    ],
+    "105": [
+     "Poder/aura"
+    ],
+    "106": [
+     "Poder/aura"
+    ],
+    "48": [
+     "Daño"
+    ],
+    "49": [
+     "Daño"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "32": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 2

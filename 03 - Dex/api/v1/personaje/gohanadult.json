@@ -50,7 +50,184 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Gohan/035_Gohan Mistico",
+   "fotos": [
+    "Gohan Mistic 1.png",
+    "Gohan Mistic 2.png",
+    "Gohan Mistic 3.png",
+    "Gohan Mistic 4.png",
+    "Gohan Mistic 5.png",
+    "Gohan Mistic 6.png",
+    "Gohan Mistic 7.png",
+    "Gohan Mistic 8.png",
+    "Gohan Mistic 9.png",
+    "Gohan Mistic 10.png",
+    "Gohan Mistic 11.png",
+    "Gohan Mistic 12.png",
+    "Gohan Mistic 13.png",
+    "Gohan Mistic 14.png",
+    "Gohan Mistic 15.png",
+    "Gohan Mistic 16.png",
+    "Gohan Mistic 17.png",
+    "Gohan Mistic 18.png",
+    "Gohan Mistic 19.png",
+    "Gohan Mistic 20.png",
+    "Gohan Mistic 21.png",
+    "Gohan Mistic 22.png",
+    "Gohan Mistic 23.png",
+    "Gohan Mistic 24.png",
+    "Gohan Mistic 25.png",
+    "Gohan Mistic 26.png",
+    "Gohan Mistic 27.png",
+    "Gohan Mistic 28.png",
+    "Gohan Mistic 29.png",
+    "Gohan Mistic 30.png",
+    "Gohan Mistic 31.png",
+    "Gohan Mistic 32.png",
+    "Gohan Mistic 33.png",
+    "Gohan Mistic 34.png",
+    "Gohan Mistic 35.png",
+    "Gohan Mistic 36.png",
+    "Gohan Mistic 37.png",
+    "Gohan Mistic 38.png",
+    "Gohan Mistic 39.png",
+    "Gohan Mistic 40.png",
+    "Gohan Mistic 41.png",
+    "Gohan Mistic 42.png",
+    "Gohan Mistic 43.png",
+    "Gohan Mistic 44.png",
+    "Gohan Mistic 45.png",
+    "Gohan Mistic 46.png",
+    "Gohan Mistic 47.png",
+    "Gohan Mistic 48.png",
+    "Gohan Mistic 49.png",
+    "Gohan Mistic 50.png",
+    "Gohan Mistic 51.png",
+    "Gohan Mistic 52.png",
+    "Gohan Mistic 53.png",
+    "Gohan Mistic 54.png",
+    "Gohan Mistic 55.png",
+    "Gohan Mistic 56.png",
+    "Gohan Mistic 57.png",
+    "Gohan Mistic 58.png",
+    "Gohan Mistic 59.png",
+    "Gohan Mistic 60.png",
+    "Gohan Mistic 61.png",
+    "Gohan Mistic 62.png",
+    "Gohan Mistic 63.png",
+    "Gohan Mistic 64.png",
+    "Gohan Mistic 65.png",
+    "Gohan Mistic 66.png",
+    "Gohan Mistic 67.png",
+    "Gohan Mistic 68.png",
+    "Gohan Mistic 69.png",
+    "Gohan Mistic 70.png",
+    "Gohan Mistic 71.png",
+    "Gohan Mistic 72.png",
+    "Gohan Mistic 73.png",
+    "Gohan Mistic 74.png",
+    "Gohan Mistic 75.png",
+    "Gohan Mistic 76.png",
+    "Gohan Mistic 77.png",
+    "Gohan Mistic 78.png",
+    "Gohan Mistic 79.png",
+    "Gohan Mistic 80.png",
+    "Gohan Mistic 81.png",
+    "Gohan Mistic 82.png",
+    "Gohan Mistic 83.png",
+    "Gohan Mistic 84.png",
+    "Gohan Mistic 85.png",
+    "Gohan Mistic 86.png",
+    "Gohan Mistic 87.png",
+    "Gohan Mistic 88.png",
+    "Gohan Mistic 89.png",
+    "Gohan Mistic 90.png",
+    "Gohan Mistic 91.png",
+    "Gohan Mistic 92.png",
+    "Gohan Mistic 93.png",
+    "Gohan Mistic 94.png",
+    "Gohan Mistic 95.png"
+   ],
+   "usos": {
+    "69": [
+     "Muerte"
+    ],
+    "12": [
+     "Guardia"
+    ],
+    "13": [
+     "Guardia"
+    ],
+    "24": [
+     "Moverse"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "41": [
+     "Puñetazos"
+    ],
+    "42": [
+     "Puñetazos"
+    ],
+    "43": [
+     "Puñetazos"
+    ],
+    "49": [
+     "Patadas"
+    ],
+    "50": [
+     "Patadas"
+    ],
+    "51": [
+     "Patadas"
+    ],
+    "74": [
+     "Ki",
+     "Rayo"
+    ],
+    "76": [
+     "Ki",
+     "Rayo"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "72": [
+     "Poder/aura"
+    ],
+    "73": [
+     "Poder/aura"
+    ],
+    "62": [
+     "Daño"
+    ],
+    "63": [
+     "Daño"
+    ],
+    "48": [
+     "Patada 2"
+    ],
+    "54": [
+     "Patada 2"
+    ],
+    "32": [
+     "Brazos arriba"
+    ],
+    "75": [
+     "Ki (antes)"
+    ],
+    "77": [
+     "Ki (antes)"
+    ],
+    "83": [
+     "Rayo (antes)"
+    ],
+    "86": [
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -84,7 +261,237 @@
     "beam": "falta",
     "up": "animada"
    },
-   "pack": "01_Dragon_Ball_Super/08_Super_Hero/Gohan/119_GOHAN BESTIA VERSIÓN 2 (ANDRÉS GAMEN ANIMATIONS)"
+   "pack": "01_Dragon_Ball_Super/08_Super_Hero/Gohan/119_GOHAN BESTIA VERSIÓN 2 (ANDRÉS GAMEN ANIMATIONS)",
+   "packDir": "sprites/01_Dragon_Ball_Super/08_Super_Hero/Gohan/119_GOHAN BESTIA VERSIÓN 2 (ANDRÉS GAMEN ANIMATIONS)",
+   "fotos": [
+    "1483230997166.png",
+    "1483231032359.png",
+    "1483231052341.png",
+    "1483231078910.png",
+    "1483231094205.png",
+    "1483231147991.png",
+    "1483231172174.png",
+    "1483231234804.png",
+    "1483231252115.png",
+    "1483231469778.png",
+    "1483246230022.png",
+    "1483246252456.png",
+    "1483246273903.png",
+    "1483246289693.png",
+    "1483246306826.png",
+    "1483246324929.png",
+    "1483246384887.png",
+    "1483246405698.png",
+    "1483246425296.png",
+    "1483246468691.png",
+    "1483246507542.png",
+    "1483246541600.png",
+    "1483246591705.png",
+    "1483246618903.png",
+    "1483246638854.png",
+    "1483246662636.png",
+    "1483246753784.png",
+    "1483246826224.png",
+    "1483246846578.png",
+    "1483246864556.png",
+    "1483246890758.png",
+    "1483246916003.png",
+    "1483246939464.png",
+    "1483246976279.png",
+    "1483246996867.png",
+    "1483247016642.png",
+    "1483247043480.png",
+    "1483247063113.png",
+    "1483247146783.png",
+    "1483247237121.png",
+    "1483247339803.png",
+    "1483247359999.png",
+    "1483247390233.png",
+    "1483247427862.png",
+    "1483247469726.png",
+    "1483247488871.png",
+    "1483247507617.png",
+    "1483254445128.png",
+    "1483254471738.png",
+    "1483254492135.png",
+    "1483254513472.png",
+    "1483254535976.png",
+    "1483254557064.png",
+    "1483254577693.png",
+    "1483254614072.png",
+    "1483254633832.png",
+    "1483254671319.png",
+    "1483254700722.png",
+    "1483254724313.png",
+    "1483254754384.png",
+    "1483254812424.png",
+    "1483254846820.png",
+    "1483254872636.png",
+    "1483254897691.png",
+    "1483254917471.png",
+    "1483254938998.png",
+    "1483254972206.png",
+    "1483255008415.png",
+    "1483255025728.png",
+    "1483255054108.png",
+    "1483255074799.png",
+    "1483255099594.png",
+    "1483255119911.png",
+    "1483255142478.png",
+    "1483255173965.png",
+    "1483255198999.png",
+    "1483255229873.png",
+    "1483255269397.png",
+    "1483255288825.png",
+    "1483255310837.png",
+    "1483255332158.png",
+    "1483255353622.png",
+    "1483255371924.png",
+    "1483255396012.png",
+    "1483255417679.png",
+    "1483255468488.png",
+    "1483255488848.png",
+    "1483255504478.png",
+    "1483323221126.png",
+    "1483323363536.png",
+    "1483323510856.png",
+    "1483323547086.png",
+    "1483323602896.png",
+    "1483323628556.png",
+    "1483323708279.png",
+    "1483323747262.png",
+    "1483323802078.png",
+    "1483323824194.png",
+    "1483323852195.png",
+    "1483323890650.png",
+    "1483323923297.png",
+    "1483323957994.png",
+    "1483323995738.png",
+    "1483324026976.png",
+    "1483324063846.png",
+    "1483324090717.png",
+    "1483324241951.png",
+    "1483324283024.png",
+    "1483324310535.png",
+    "1483324333578.png",
+    "1483324452015.png",
+    "1483324521782.png",
+    "1483324556064.png",
+    "1483324588017.png",
+    "1483324619109.png",
+    "1483324676488.png",
+    "1483326081542.png",
+    "1483326179127.png",
+    "1483326208252.png",
+    "1483326235577.png",
+    "1483326261555.png",
+    "1483326288902.png",
+    "1483326325670.png",
+    "1483326359604.png",
+    "1483326385312.png",
+    "1483334690081.png",
+    "1483334739617.png",
+    "1483334764830.png",
+    "1483334789845.png",
+    "1483334816635.png",
+    "1483334838612.png",
+    "1483334866803.png",
+    "1483334887147.png",
+    "1483334912259.png",
+    "1483334936237.png",
+    "1483334964183.png",
+    "1483334983243.png",
+    "1483335005559.png",
+    "1483404755685.png",
+    "1483404803410.png",
+    "1483404873036.png",
+    "1483404926755.png",
+    "1483404969130.png",
+    "1483404994961.png",
+    "1483405037666.png",
+    "1483424407438.png",
+    "1483424815495.png",
+    "1483426882305.png",
+    "1483427009249.png",
+    "1483427086266.png",
+    "1483427161696.png",
+    "1483427244100.png",
+    "1483427311587.png",
+    "1483427375906.png",
+    "1483427423645.png",
+    "1483427493584.png",
+    "1483427538077.png",
+    "1483427584697.png",
+    "1483427625586.png",
+    "1483427667031.png",
+    "1483427698825.png"
+   ],
+   "usos": {
+    "130": [
+     "Guardia"
+    ],
+    "131": [
+     "Guardia"
+    ],
+    "138": [
+     "Moverse"
+    ],
+    "126": [
+     "Puñetazos"
+    ],
+    "127": [
+     "Puñetazos",
+     "Ki"
+    ],
+    "128": [
+     "Puñetazos"
+    ],
+    "115": [
+     "Patadas"
+    ],
+    "116": [
+     "Patadas"
+    ],
+    "24": [
+     "Ki"
+    ],
+    "66": [
+     "Poder/aura"
+    ],
+    "67": [
+     "Poder/aura"
+    ],
+    "68": [
+     "Poder/aura"
+    ],
+    "73": [
+     "Daño"
+    ],
+    "71": [
+     "Muerte"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "122": [
+     "Combo 2"
+    ],
+    "125": [
+     "Combo 2"
+    ],
+    "78": [
+     "Brazos arriba"
+    ],
+    "79": [
+     "Brazos arriba"
+    ],
+    "17": [
+     "Ki (antes)"
+    ],
+    "18": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 22

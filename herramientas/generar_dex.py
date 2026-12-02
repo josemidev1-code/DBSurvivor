@@ -199,12 +199,48 @@ def nombres_tecnicas():
     return out
 
 
+CONF = None
+TEC_NOM = {}
+NO_FOTO = {'pack', 'pack2', 'altura', 'escalaFrames', 'retrato', 'escalaFija', 'escala', 'espejo', 'conservarSueltos'}
+
+
+def fotos_pack(h, f, pack):
+    """Fotogramas del pack original (carpeta y archivos) y qué animación usa cada uno, para la ficha de la Dex."""
+    global CONF
+    if CONF is None:
+        CONF = INV.M.leer_config()
+    s = CONF.get(h, {}).get(f, {})
+    try:
+        rutas = INV.M.frames_del_pack(pack)
+    except SystemExit:
+        return {'packDir': None, 'fotos': [], 'usos': {}}
+    usos = {}
+    nombres = dict(INV.ANIM, dash='Embestida')
+    for k, v in s.items():
+        if k.endswith(('Du', 'Origen')) or k in NO_FOTO or k.startswith('_'):
+            continue
+        base = k[:-5] if k.endswith('Antes') else k
+        n = ('Técnica ' + TEC_NOM.get(base[8:], base[8:])) if base.startswith('tecnica_') else nombres.get(base, base)
+        if k.endswith('Antes'):
+            n += ' (antes)'
+        idx = [v] if isinstance(v, int) else [i for i in (v if isinstance(v, list) else []) if isinstance(i, int)]
+        for i in idx:
+            if i < 1000:
+                usos.setdefault(str(i), [])
+                if n not in usos[str(i)]:
+                    usos[str(i)].append(n)
+    d = os.path.dirname(rutas[0]) if rutas else None
+    return {'packDir': os.path.relpath(d, RAIZ).replace(os.sep, '/') if d else None,
+            'fotos': [os.path.basename(x) for x in rutas], 'usos': usos}
+
+
 def main():
     if '--volcar' in sys.argv or not os.path.exists(os.path.join(HERR, 'hdef.json')):
         volcar_hdef()
     HD = json.load(open(os.path.join(HERR, 'hdef.json'), encoding='utf-8'))
     API = {c['name'].strip(): c for c in json.load(open(os.path.join(HERR, 'dbapi', 'personajes.json'), encoding='utf-8'))}
     TEC = nombres_tecnicas()
+    TEC_NOM.update(TEC)
 
     def api_de(h):
         k = max((p for p in API_DE if h.startswith(p)), key=len, default=None)
@@ -285,6 +321,7 @@ def main():
                 'estado': INV.nivel(r),
                 'animaciones': {k: r['e'][k] for k, _ in INV.ANIM},
                 'pack': r['pack'],
+                **fotos_pack(h, f, r['pack']),
             })
         if not formas:
             continue

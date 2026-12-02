@@ -50,7 +50,180 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/100_Vegito"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/100_Vegito",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/100_Vegito",
+   "fotos": [
+    "Vegito-Normal_03.png",
+    "Vegito-Normal_04.png",
+    "Vegito-Normal_05.png",
+    "Vegito-Normal_06.png",
+    "Vegito-Normal_07.png",
+    "Vegito-Normal_08.png",
+    "Vegito-Normal_09.png",
+    "Vegito-Normal_10.png",
+    "Vegito-Normal_11.png",
+    "Vegito-Normal_12.png",
+    "Vegito-Normal_13.png",
+    "Vegito-Normal_14.png",
+    "Vegito-Normal_16.png",
+    "Vegito-Normal_17.png",
+    "Vegito-Normal_20.png",
+    "Vegito-Normal_21.png",
+    "Vegito-Normal_24.png",
+    "Vegito-Normal_25.png",
+    "Vegito-Normal_26.png",
+    "Vegito-Normal_27.png",
+    "Vegito-Normal_28.png",
+    "Vegito-Normal_29.png",
+    "Vegito-Normal_30.png",
+    "Vegito-Normal_31.png",
+    "Vegito-Normal_32.png",
+    "Vegito-Normal_33.png",
+    "Vegito-Normal_34.png",
+    "Vegito-Normal_35.png",
+    "Vegito-Normal_39.png",
+    "Vegito-Normal_40.png",
+    "Vegito-Normal_41.png",
+    "Vegito-Normal_43.png",
+    "Vegito-Normal_44.png",
+    "Vegito-Normal_45.png",
+    "Vegito-Normal_46.png",
+    "Vegito-Normal_48.png",
+    "Vegito-Normal_49.png",
+    "Vegito-Normal_50.png",
+    "Vegito-Normal_52.png",
+    "Vegito-Normal_53.png",
+    "Vegito-Normal_54.png",
+    "Vegito-Normal_61.png",
+    "Vegito-Normal_62.png",
+    "Vegito-Normal_63.png",
+    "Vegito-Normal_64.png",
+    "Vegito-Normal_66.png",
+    "Vegito-Normal_67.png",
+    "Vegito-Normal_68.png",
+    "Vegito-Normal_69.png",
+    "Vegito-Normal_71.png",
+    "Vegito-Normal_73.png",
+    "Vegito-Normal_74.png",
+    "Vegito-Normal_75.png",
+    "Vegito-Normal_76.png",
+    "Vegito-Normal_77.png",
+    "Vegito-Normal_78.png",
+    "Vegito-Normal_80.png",
+    "Vegito-Normal_82.png",
+    "Vegito-Normal_83.png",
+    "Vegito-Normal_84.png",
+    "Vegito-Normal_85.png",
+    "Vegito-Normal_88.png",
+    "Vegito-Normal_89.png",
+    "Vegito-Normal_92.png",
+    "Vegito-Normal_93.png",
+    "Vegito-Normal_96.png",
+    "Vegito-Normal_97.png",
+    "Vegito-Normal_98.png",
+    "Vegito-Normal_99.png",
+    "Vegito-Normal_100.png",
+    "Vegito-Normal_105.png",
+    "Vegito-Normal_106.png",
+    "Vegito-Normal_107.png",
+    "Vegito-Normal_109.png",
+    "Vegito-Normal_110.png",
+    "Vegito-Normal_111.png",
+    "Vegito-Normal_112.png",
+    "Vegito-Normal_115.png",
+    "Vegito-Normal_116.png",
+    "Vegito-Normal_117.png",
+    "Vegito-Normal_118.png",
+    "Vegito-Normal_122.png",
+    "Vegito-Normal_125.png",
+    "Vegito-Normal_126.png",
+    "Vegito-Normal_127.png",
+    "Vegito-Normal_131.png",
+    "Vegito-Normal_133.png",
+    "Vegito-Normal_134.png",
+    "Vegito-Normal_135.png",
+    "Vegito-Normal_136.png",
+    "Vegito-Normal_137.png",
+    "Vegito-Normal_138.png",
+    "Vegito-Normal_139.png"
+   ],
+   "usos": {
+    "67": [
+     "Combo 2"
+    ],
+    "68": [
+     "Combo 2"
+    ],
+    "55": [
+     "Patada 2"
+    ],
+    "56": [
+     "Patada 2"
+    ],
+    "90": [
+     "Rayo",
+     "Ki"
+    ],
+    "92": [
+     "Rayo",
+     "Ki"
+    ],
+    "36": [
+     "Brazos arriba"
+    ],
+    "60": [
+     "Embestida",
+     "Moverse"
+    ],
+    "69": [
+     "Muerte"
+    ],
+    "20": [
+     "Guardia"
+    ],
+    "21": [
+     "Guardia"
+    ],
+    "22": [
+     "Guardia"
+    ],
+    "64": [
+     "Puñetazos"
+    ],
+    "65": [
+     "Puñetazos"
+    ],
+    "66": [
+     "Puñetazos"
+    ],
+    "50": [
+     "Patadas"
+    ],
+    "51": [
+     "Patadas"
+    ],
+    "53": [
+     "Patadas"
+    ],
+    "54": [
+     "Patadas"
+    ],
+    "70": [
+     "Poder/aura"
+    ],
+    "71": [
+     "Poder/aura"
+    ],
+    "72": [
+     "Poder/aura"
+    ],
+    "73": [
+     "Daño"
+    ],
+    "74": [
+     "Daño"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +257,204 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/102_Vegito Ssj1"
+   "pack": "00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/102_Vegito Ssj1",
+   "packDir": "sprites/00_Dragon_Ball_Z/03_Majin_Buu/Vegetto/102_Vegito Ssj1",
+   "fotos": [
+    "Super Vegetto SSJ 1.png",
+    "Super Vegetto SSJ 2.png",
+    "Super Vegetto SSJ 3.png",
+    "Super Vegetto SSJ 4.png",
+    "Super Vegetto SSJ 5.png",
+    "Super Vegetto SSJ 6.png",
+    "Super Vegetto SSJ 7.png",
+    "Super Vegetto SSJ 8.png",
+    "Super Vegetto SSJ 9.png",
+    "Super Vegetto SSJ 10.png",
+    "Super Vegetto SSJ 11.png",
+    "Super Vegetto SSJ 12.png",
+    "Super Vegetto SSJ 13.png",
+    "Super Vegetto SSJ 14.png",
+    "Super Vegetto SSJ 15.png",
+    "Super Vegetto SSJ 16.png",
+    "Super Vegetto SSJ 17.png",
+    "Super Vegetto SSJ 18.png",
+    "Super Vegetto SSJ 19.png",
+    "Super Vegetto SSJ 20.png",
+    "Super Vegetto SSJ 21.png",
+    "Super Vegetto SSJ 22.png",
+    "Super Vegetto SSJ 23.png",
+    "Super Vegetto SSJ 24.png",
+    "Super Vegetto SSJ 25.png",
+    "Super Vegetto SSJ 26.png",
+    "Super Vegetto SSJ 27.png",
+    "Super Vegetto SSJ 28.png",
+    "Super Vegetto SSJ 29.png",
+    "Super Vegetto SSJ 30.png",
+    "Super Vegetto SSJ 31.png",
+    "Super Vegetto SSJ 32.png",
+    "Super Vegetto SSJ 33.png",
+    "Super Vegetto SSJ 34.png",
+    "Super Vegetto SSJ 35.png",
+    "Super Vegetto SSJ 36.png",
+    "Super Vegetto SSJ 37.png",
+    "Super Vegetto SSJ 38.png",
+    "Super Vegetto SSJ 39.png",
+    "Super Vegetto SSJ 40.png",
+    "Super Vegetto SSJ 41.png",
+    "Super Vegetto SSJ 42.png",
+    "Super Vegetto SSJ 43.png",
+    "Super Vegetto SSJ 44.png",
+    "Super Vegetto SSJ 45.png",
+    "Super Vegetto SSJ 46.png",
+    "Super Vegetto SSJ 47.png",
+    "Super Vegetto SSJ 48.png",
+    "Super Vegetto SSJ 49.png",
+    "Super Vegetto SSJ 50.png",
+    "Super Vegetto SSJ 51.png",
+    "Super Vegetto SSJ 52.png",
+    "Super Vegetto SSJ 53.png",
+    "Super Vegetto SSJ 54.png",
+    "Super Vegetto SSJ 55.png",
+    "Super Vegetto SSJ 56.png",
+    "Super Vegetto SSJ 57.png",
+    "Super Vegetto SSJ 58.png",
+    "Super Vegetto SSJ 59.png",
+    "Super Vegetto SSJ 60.png",
+    "Super Vegetto SSJ 61.png",
+    "Super Vegetto SSJ 62.png",
+    "Super Vegetto SSJ 63.png",
+    "Super Vegetto SSJ 64.png",
+    "Super Vegetto SSJ 65.png",
+    "Super Vegetto SSJ 66.png",
+    "Super Vegetto SSJ 67.png",
+    "Super Vegetto SSJ 68.png",
+    "Super Vegetto SSJ 69.png",
+    "Super Vegetto SSJ 70.png",
+    "Super Vegetto SSJ 71.png",
+    "Super Vegetto SSJ 72.png",
+    "Super Vegetto SSJ 73.png",
+    "Super Vegetto SSJ 74.png",
+    "Super Vegetto SSJ 75.png",
+    "Super Vegetto SSJ 76.png",
+    "Super Vegetto SSJ 77.png",
+    "Super Vegetto SSJ 78.png",
+    "Super Vegetto SSJ 79.png",
+    "Super Vegetto SSJ 80.png",
+    "Super Vegetto SSJ 81.png",
+    "Super Vegetto SSJ 82.png",
+    "Super Vegetto SSJ 83.png",
+    "Super Vegetto SSJ 84.png",
+    "Super Vegetto SSJ 85.png",
+    "Super Vegetto SSJ 86.png",
+    "Super Vegetto SSJ 87.png",
+    "Super Vegetto SSJ 88.png",
+    "Super Vegetto SSJ 89.png",
+    "Super Vegetto SSJ 90.png",
+    "Super Vegetto SSJ 91.png",
+    "Super Vegetto SSJ 92.png",
+    "Super Vegetto SSJ 93.png",
+    "Super Vegetto SSJ 94.png",
+    "Super Vegetto SSJ 95.png",
+    "Super Vegetto SSJ 96.png",
+    "Super Vegetto SSJ 97.png",
+    "Super Vegetto SSJ 98.png",
+    "Super Vegetto SSJ 99.png",
+    "Super Vegetto SSJ 100.png",
+    "Super Vegetto SSJ 101.png",
+    "Super Vegetto SSJ 102.png",
+    "Super Vegetto SSJ 103.png",
+    "Super Vegetto SSJ 104.png",
+    "Super Vegetto SSJ 105.png",
+    "Super Vegetto SSJ 106.png",
+    "Super Vegetto SSJ 107.png",
+    "Super Vegetto SSJ 108.png",
+    "Super Vegetto SSJ 109.png"
+   ],
+   "usos": {
+    "32": [
+     "Combo 2"
+    ],
+    "33": [
+     "Combo 2"
+    ],
+    "34": [
+     "Combo 3"
+    ],
+    "37": [
+     "Combo 3"
+    ],
+    "40": [
+     "Patada 2"
+    ],
+    "41": [
+     "Patada 2"
+    ],
+    "75": [
+     "Rayo",
+     "Ki"
+    ],
+    "77": [
+     "Rayo",
+     "Ki"
+    ],
+    "15": [
+     "Embestida",
+     "Moverse"
+    ],
+    "46": [
+     "Muerte"
+    ],
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "28": [
+     "Puñetazos"
+    ],
+    "29": [
+     "Puñetazos"
+    ],
+    "30": [
+     "Puñetazos"
+    ],
+    "31": [
+     "Puñetazos"
+    ],
+    "35": [
+     "Patadas"
+    ],
+    "36": [
+     "Patadas"
+    ],
+    "39": [
+     "Patadas"
+    ],
+    "48": [
+     "Poder/aura"
+    ],
+    "49": [
+     "Poder/aura"
+    ],
+    "50": [
+     "Poder/aura"
+    ],
+    "44": [
+     "Daño"
+    ],
+    "45": [
+     "Daño"
+    ],
+    "78": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "80": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 2,
@@ -118,7 +488,223 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "05_Fanmade_y_alternativos/Vegetto/103_Vegito Ssj2"
+   "pack": "05_Fanmade_y_alternativos/Vegetto/103_Vegito Ssj2",
+   "packDir": "sprites/05_Fanmade_y_alternativos/Vegetto/103_Vegito Ssj2",
+   "fotos": [
+    "Vegetto Ssj2 1.png",
+    "Vegetto Ssj2 2.png",
+    "Vegetto Ssj2 3.png",
+    "Vegetto Ssj2 4.png",
+    "Vegetto Ssj2 5.png",
+    "Vegetto Ssj2 6.png",
+    "Vegetto Ssj2 7.png",
+    "Vegetto Ssj2 8.png",
+    "Vegetto Ssj2 9.png",
+    "Vegetto Ssj2 10.png",
+    "Vegetto Ssj2 11.png",
+    "Vegetto Ssj2 12.png",
+    "Vegetto Ssj2 13.png",
+    "Vegetto Ssj2 14.png",
+    "Vegetto Ssj2 15.png",
+    "Vegetto Ssj2 16.png",
+    "Vegetto Ssj2 17.png",
+    "Vegetto Ssj2 18.png",
+    "Vegetto Ssj2 19.png",
+    "Vegetto Ssj2 20.png",
+    "Vegetto Ssj2 21.png",
+    "Vegetto Ssj2 22.png",
+    "Vegetto Ssj2 23.png",
+    "Vegetto Ssj2 24.png",
+    "Vegetto Ssj2 25.png",
+    "Vegetto Ssj2 26.png",
+    "Vegetto Ssj2 27.png",
+    "Vegetto Ssj2 28.png",
+    "Vegetto Ssj2 29.png",
+    "Vegetto Ssj2 30.png",
+    "Vegetto Ssj2 31.png",
+    "Vegetto Ssj2 32.png",
+    "Vegetto Ssj2 33.png",
+    "Vegetto Ssj2 34.png",
+    "Vegetto Ssj2 35.png",
+    "Vegetto Ssj2 36.png",
+    "Vegetto Ssj2 37.png",
+    "Vegetto Ssj2 38.png",
+    "Vegetto Ssj2 39.png",
+    "Vegetto Ssj2 40.png",
+    "Vegetto Ssj2 41.png",
+    "Vegetto Ssj2 42.png",
+    "Vegetto Ssj2 43.png",
+    "Vegetto Ssj2 44.png",
+    "Vegetto Ssj2 45.png",
+    "Vegetto Ssj2 46.png",
+    "Vegetto Ssj2 47.png",
+    "Vegetto Ssj2 48.png",
+    "Vegetto Ssj2 49.png",
+    "Vegetto Ssj2 50.png",
+    "Vegetto Ssj2 51.png",
+    "Vegetto Ssj2 52.png",
+    "Vegetto Ssj2 53.png",
+    "Vegetto Ssj2 54.png",
+    "Vegetto Ssj2 55.png",
+    "Vegetto Ssj2 56.png",
+    "Vegetto Ssj2 57.png",
+    "Vegetto Ssj2 58.png",
+    "Vegetto Ssj2 59.png",
+    "Vegetto Ssj2 60.png",
+    "Vegetto Ssj2 61.png",
+    "Vegetto Ssj2 62.png",
+    "Vegetto Ssj2 63.png",
+    "Vegetto Ssj2 64.png",
+    "Vegetto Ssj2 65.png",
+    "Vegetto Ssj2 66.png",
+    "Vegetto Ssj2 67.png",
+    "Vegetto Ssj2 68.png",
+    "Vegetto Ssj2 69.png",
+    "Vegetto Ssj2 70.png",
+    "Vegetto Ssj2 71.png",
+    "Vegetto Ssj2 72.png",
+    "Vegetto Ssj2 73.png",
+    "Vegetto Ssj2 74.png",
+    "Vegetto Ssj2 75.png",
+    "Vegetto Ssj2 76.png",
+    "Vegetto Ssj2 77.png",
+    "Vegetto Ssj2 78.png",
+    "Vegetto Ssj2 79.png",
+    "Vegetto Ssj2 80.png",
+    "Vegetto Ssj2 81.png",
+    "Vegetto Ssj2 82.png",
+    "Vegetto Ssj2 83.png",
+    "Vegetto Ssj2 84.png",
+    "Vegetto Ssj2 85.png",
+    "Vegetto Ssj2 86.png",
+    "Vegetto Ssj2 87.png",
+    "Vegetto Ssj2 88.png",
+    "Vegetto Ssj2 89.png",
+    "Vegetto Ssj2 90.png",
+    "Vegetto Ssj2 91.png",
+    "Vegetto Ssj2 92.png",
+    "Vegetto Ssj2 93.png",
+    "Vegetto Ssj2 94.png",
+    "Vegetto Ssj2 95.png",
+    "Vegetto Ssj2 96.png",
+    "Vegetto Ssj2 97.png",
+    "Vegetto Ssj2 98.png",
+    "Vegetto Ssj2 99.png",
+    "Vegetto Ssj2 100.png",
+    "Vegetto Ssj2 101.png",
+    "Vegetto Ssj2 102.png",
+    "Vegetto Ssj2 103.png",
+    "Vegetto Ssj2 104.png",
+    "Vegetto Ssj2 105.png",
+    "Vegetto Ssj2 106.png",
+    "Vegetto Ssj2 107.png",
+    "Vegetto Ssj2 108.png",
+    "Vegetto Ssj2 109.png",
+    "Vegetto Ssj2 110.png",
+    "Vegetto Ssj2 111.png",
+    "Vegetto Ssj2 112.png",
+    "Vegetto Ssj2 113.png",
+    "Vegetto Ssj2 114.png",
+    "Vegetto Ssj2 115.png",
+    "Vegetto Ssj2 116.png",
+    "Vegetto Ssj2 117.png",
+    "Vegetto Ssj2 118.png",
+    "Vegetto Ssj2 119.png",
+    "Vegetto Ssj2 120.png",
+    "Vegetto Ssj2 121.png",
+    "Vegetto Ssj2 122.png",
+    "Vegetto Ssj2 123.png",
+    "Vegetto Ssj2 124.png",
+    "Vegetto Ssj2 125.png",
+    "Vegetto Ssj2 126.png",
+    "Vegetto Ssj2 127.png",
+    "Vegetto Ssj2 128.png",
+    "Vegetto Ssj2 129.png",
+    "Vegetto Ssj2 130.png"
+   ],
+   "usos": {
+    "41": [
+     "Combo 2"
+    ],
+    "42": [
+     "Combo 2"
+    ],
+    "43": [
+     "Combo 3"
+    ],
+    "44": [
+     "Combo 3"
+    ],
+    "79": [
+     "Patada 2"
+    ],
+    "80": [
+     "Patada 2"
+    ],
+    "113": [
+     "Rayo",
+     "Ki"
+    ],
+    "112": [
+     "Rayo",
+     "Ki"
+    ],
+    "35": [
+     "Brazos arriba"
+    ],
+    "25": [
+     "Embestida",
+     "Moverse"
+    ],
+    "84": [
+     "Muerte"
+    ],
+    "9": [
+     "Guardia"
+    ],
+    "10": [
+     "Guardia"
+    ],
+    "37": [
+     "Puñetazos"
+    ],
+    "38": [
+     "Puñetazos"
+    ],
+    "39": [
+     "Puñetazos"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "75": [
+     "Patadas"
+    ],
+    "76": [
+     "Patadas"
+    ],
+    "77": [
+     "Patadas"
+    ],
+    "78": [
+     "Patadas"
+    ],
+    "87": [
+     "Poder/aura"
+    ],
+    "88": [
+     "Poder/aura"
+    ],
+    "89": [
+     "Poder/aura"
+    ],
+    "81": [
+     "Daño"
+    ],
+    "82": [
+     "Daño"
+    ]
+   }
   },
   {
    "n": 3,
@@ -152,7 +738,198 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Vegetto/101_Vegito SSJ Blue"
+   "pack": "01_Dragon_Ball_Super/09_Generales_y_manga/Vegetto/101_Vegito SSJ Blue",
+   "packDir": "sprites/01_Dragon_Ball_Super/09_Generales_y_manga/Vegetto/101_Vegito SSJ Blue",
+   "fotos": [
+    "Vegito-SSJ-Blue_03.png",
+    "Vegito-SSJ-Blue_05.png",
+    "Vegito-SSJ-Blue_11.png",
+    "Vegito-SSJ-Blue_13.png",
+    "Vegito-SSJ-Blue_19.png",
+    "Vegito-SSJ-Blue_22.png",
+    "Vegito-SSJ-Blue_23.png",
+    "Vegito-SSJ-Blue_24.png",
+    "Vegito-SSJ-Blue_25.png",
+    "Vegito-SSJ-Blue_28.png",
+    "Vegito-SSJ-Blue_29.png",
+    "Vegito-SSJ-Blue_30.png",
+    "Vegito-SSJ-Blue_31.png",
+    "Vegito-SSJ-Blue_32.png",
+    "Vegito-SSJ-Blue_33.png",
+    "Vegito-SSJ-Blue_34.png",
+    "Vegito-SSJ-Blue_35.png",
+    "Vegito-SSJ-Blue_36.png",
+    "Vegito-SSJ-Blue_37.png",
+    "Vegito-SSJ-Blue_38.png",
+    "Vegito-SSJ-Blue_39.png",
+    "Vegito-SSJ-Blue_42.png",
+    "Vegito-SSJ-Blue_43.png",
+    "Vegito-SSJ-Blue_44.png",
+    "Vegito-SSJ-Blue_45.png",
+    "Vegito-SSJ-Blue_46.png",
+    "Vegito-SSJ-Blue_47.png",
+    "Vegito-SSJ-Blue_48.png",
+    "Vegito-SSJ-Blue_49.png",
+    "Vegito-SSJ-Blue_50.png",
+    "Vegito-SSJ-Blue_51.png",
+    "Vegito-SSJ-Blue_52.png",
+    "Vegito-SSJ-Blue_53.png",
+    "Vegito-SSJ-Blue_54.png",
+    "Vegito-SSJ-Blue_55.png",
+    "Vegito-SSJ-Blue_56.png",
+    "Vegito-SSJ-Blue_59.png",
+    "Vegito-SSJ-Blue_66.png",
+    "Vegito-SSJ-Blue_67.png",
+    "Vegito-SSJ-Blue_68.png",
+    "Vegito-SSJ-Blue_69.png",
+    "Vegito-SSJ-Blue_70.png",
+    "Vegito-SSJ-Blue_71.png",
+    "Vegito-SSJ-Blue_72.png",
+    "Vegito-SSJ-Blue_73.png",
+    "Vegito-SSJ-Blue_74.png",
+    "Vegito-SSJ-Blue_75.png",
+    "Vegito-SSJ-Blue_76.png",
+    "Vegito-SSJ-Blue_77.png",
+    "Vegito-SSJ-Blue_78.png",
+    "Vegito-SSJ-Blue_79.png",
+    "Vegito-SSJ-Blue_80.png",
+    "Vegito-SSJ-Blue_81.png",
+    "Vegito-SSJ-Blue_85.png",
+    "Vegito-SSJ-Blue_86.png",
+    "Vegito-SSJ-Blue_87.png",
+    "Vegito-SSJ-Blue_88.png",
+    "Vegito-SSJ-Blue_89.png",
+    "Vegito-SSJ-Blue_90.png",
+    "Vegito-SSJ-Blue_91.png",
+    "Vegito-SSJ-Blue_92.png",
+    "Vegito-SSJ-Blue_93.png",
+    "Vegito-SSJ-Blue_95.png",
+    "Vegito-SSJ-Blue_96.png",
+    "Vegito-SSJ-Blue_97.png",
+    "Vegito-SSJ-Blue_98.png",
+    "Vegito-SSJ-Blue_99.png",
+    "Vegito-SSJ-Blue_100.png",
+    "Vegito-SSJ-Blue_101.png",
+    "Vegito-SSJ-Blue_102.png",
+    "Vegito-SSJ-Blue_103.png",
+    "Vegito-SSJ-Blue_104.png",
+    "Vegito-SSJ-Blue_105.png",
+    "Vegito-SSJ-Blue_106.png",
+    "Vegito-SSJ-Blue_107.png",
+    "Vegito-SSJ-Blue_108.png",
+    "Vegito-SSJ-Blue_109.png",
+    "Vegito-SSJ-Blue_113.png",
+    "Vegito-SSJ-Blue_117.png",
+    "Vegito-SSJ-Blue_118.png",
+    "Vegito-SSJ-Blue_119.png",
+    "Vegito-SSJ-Blue_122.png",
+    "Vegito-SSJ-Blue_125.png",
+    "Vegito-SSJ-Blue_126.png",
+    "Vegito-SSJ-Blue_127.png",
+    "Vegito-SSJ-Blue_128.png",
+    "Vegito-SSJ-Blue_129.png",
+    "Vegito-SSJ-Blue_132.png",
+    "Vegito-SSJ-Blue_134.png",
+    "Vegito-SSJ-Blue_135.png",
+    "Vegito-SSJ-Blue_137.png",
+    "Vegito-SSJ-Blue_138.png",
+    "Vegito-SSJ-Blue_139.png",
+    "Vegito-SSJ-Blue_140.png",
+    "Vegito-SSJ-Blue_141.png",
+    "Vegito-SSJ-Blue_142.png",
+    "Vegito-SSJ-Blue_145.png",
+    "Vegito-SSJ-Blue_146.png",
+    "Vegito-SSJ-Blue_149.png",
+    "Vegito-SSJ-Blue_158.png",
+    "Vegito-SSJ-Blue_159.png",
+    "Vegito-SSJ-Blue_160.png",
+    "Vegito-SSJ-Blue_161.png",
+    "Vegito-SSJ-Blue_164.png",
+    "Vegito-SSJ-Blue_165.png",
+    "Vegito-SSJ-Blue_166.png",
+    "Vegito-SSJ-Blue_170.png",
+    "Vegito-SSJ-Blue_173.png",
+    "Vegito-SSJ-Blue_174.png",
+    "Vegito-SSJ-Blue_175.png",
+    "Vegito-SSJ-Blue_176.png",
+    "Vegito-SSJ-Blue_177.png",
+    "Vegito-SSJ-Blue_178.png",
+    "Vegito-SSJ-Blue_179.png"
+   ],
+   "usos": {
+    "41": [
+     "Combo 2"
+    ],
+    "42": [
+     "Combo 2"
+    ],
+    "43": [
+     "Combo 3"
+    ],
+    "44": [
+     "Combo 3"
+    ],
+    "62": [
+     "Patada 2"
+    ],
+    "63": [
+     "Patada 2"
+    ],
+    "111": [
+     "Rayo",
+     "Ki"
+    ],
+    "113": [
+     "Rayo",
+     "Ki"
+    ],
+    "33": [
+     "Brazos arriba"
+    ],
+    "24": [
+     "Embestida",
+     "Moverse"
+    ],
+    "10": [
+     "Guardia"
+    ],
+    "11": [
+     "Guardia"
+    ],
+    "38": [
+     "Puñetazos"
+    ],
+    "39": [
+     "Puñetazos"
+    ],
+    "40": [
+     "Puñetazos"
+    ],
+    "60": [
+     "Patadas"
+    ],
+    "61": [
+     "Patadas"
+    ],
+    "87": [
+     "Poder/aura"
+    ],
+    "88": [
+     "Poder/aura"
+    ],
+    "89": [
+     "Poder/aura"
+    ],
+    "85": [
+     "Daño"
+    ],
+    "78": [
+     "Daño"
+    ],
+    "80": [
+     "Muerte"
+    ]
+   }
   }
  ],
  "num": 12

@@ -44,7 +44,124 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/DeviantArt/465_MERUS (ErickJCrack507)"
+   "pack": "01_Dragon_Ball_Super/DeviantArt/465_MERUS (ErickJCrack507)",
+   "packDir": "sprites/01_Dragon_Ball_Super/DeviantArt/465_MERUS (ErickJCrack507)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png",
+    "038.png",
+    "039.png",
+    "040.png",
+    "041.png",
+    "042.png",
+    "043.png",
+    "044.png",
+    "045.png",
+    "046.png",
+    "047.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia",
+     "Ki"
+    ],
+    "31": [
+     "Guardia"
+    ],
+    "3": [
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "6": [
+     "Patadas"
+    ],
+    "7": [
+     "Patadas"
+    ],
+    "40": [
+     "Ki"
+    ],
+    "27": [
+     "Poder/aura"
+    ],
+    "28": [
+     "Poder/aura"
+    ],
+    "24": [
+     "Daño"
+    ],
+    "25": [
+     "Daño"
+    ],
+    "26": [
+     "Muerte"
+    ],
+    "20": [
+     "Combo 2"
+    ],
+    "21": [
+     "Combo 2"
+    ],
+    "22": [
+     "Combo 2"
+    ],
+    "44": [
+     "Rayo"
+    ],
+    "45": [
+     "Rayo"
+    ],
+    "38": [
+     "Ki (antes)"
+    ],
+    "39": [
+     "Ki (antes)"
+    ]
+   }
   }
  ],
  "num": 81

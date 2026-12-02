@@ -50,7 +50,246 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/05_Broly/Bardock/003_BARDOCK,DBS BROLY, ANDRÉS GAMEN ANIMATIONS"
+   "pack": "01_Dragon_Ball_Super/05_Broly/Bardock/003_BARDOCK,DBS BROLY, ANDRÉS GAMEN ANIMATIONS",
+   "packDir": "sprites/01_Dragon_Ball_Super/05_Broly/Bardock/003_BARDOCK,DBS BROLY, ANDRÉS GAMEN ANIMATIONS",
+   "fotos": [
+    "1619470628746.png",
+    "1619470670587.png",
+    "1619470700132.png",
+    "1619470737760.png",
+    "1619470757088.png",
+    "1619470804900.png",
+    "1619470828484.png",
+    "1619470847959.png",
+    "1619471008795.png",
+    "1619471092941.png",
+    "1619471138874.png",
+    "1619471185770.png",
+    "1619471226536.png",
+    "1619471263338.png",
+    "1619471295639.png",
+    "1619471331610.png",
+    "1619471400228.png",
+    "1619471426779.png",
+    "1619471446027.png",
+    "1619471471115.png",
+    "1619471542630.png",
+    "1619471571595.png",
+    "1619471606699.png",
+    "1619471635930.png",
+    "1619471684044.png",
+    "1619471735066.png",
+    "1619471775615.png",
+    "1619486439405.png",
+    "1619487784108.png",
+    "1619487865380.png",
+    "1619487930972.png",
+    "1619487947086.png",
+    "1619487982005.png",
+    "1619488009118.png",
+    "1619488035852.png",
+    "1619488093162.png",
+    "1619488127284.png",
+    "1619488159020.png",
+    "1619488187260.png",
+    "1619488215205.png",
+    "1619488231648.png",
+    "1619488256307.png",
+    "1619488284059.png",
+    "1619488314447.png",
+    "1619488358205.png",
+    "1619488387258.png",
+    "1619488422324.png",
+    "1619488485097.png",
+    "1619488534100.png",
+    "1619488578288.png",
+    "1619489192532.png",
+    "1619489216948.png",
+    "1619489246071.png",
+    "1619489275695.png",
+    "1619489300207.png",
+    "1619489341447.png",
+    "1619489406396.png",
+    "1619489475720.png",
+    "1619489518120.png",
+    "1619489666358.png",
+    "1619489696796.png",
+    "1619489715626.png",
+    "1619489737541.png",
+    "1619489787732.png",
+    "1619489812584.png",
+    "1619489864112.png",
+    "1619489891762.png",
+    "1619489918625.png",
+    "1619489938811.png",
+    "1619489966268.png",
+    "1619489987466.png",
+    "1619490011375.png",
+    "1619490034468.png",
+    "1619490072617.png",
+    "1619490122287.png",
+    "1619490176142.png",
+    "1619490205591.png",
+    "1619490228042.png",
+    "1619490250287.png",
+    "1619490288694.png",
+    "1619490320145.png",
+    "1619490358454.png",
+    "1619490518990.png",
+    "1619490548560.png",
+    "1619490608780.png",
+    "1619500633682.png",
+    "1619500673788.png",
+    "1619500765109.png",
+    "1619500803968.png",
+    "1619500888714.png",
+    "1619500928112.png",
+    "1619500967582.png",
+    "1619501003208.png",
+    "1619501051010.png",
+    "1619501106011.png",
+    "1619501171179.png",
+    "1619501199953.png",
+    "1619501224314.png",
+    "1619501253185.png",
+    "1619501302690.png",
+    "1619501359493.png",
+    "1619501387814.png",
+    "1619501475200.png",
+    "1619501552398.png",
+    "1619501584034.png",
+    "1619501623093.png",
+    "1619501661982.png",
+    "1619501703436.png",
+    "1619501803201.png",
+    "1619501883111.png",
+    "1619501940314.png",
+    "1619502006197.png",
+    "1619502048570.png",
+    "1619502098894.png",
+    "1619502135448.png",
+    "1619502227224.png",
+    "1619502279693.png",
+    "1619502304683.png",
+    "1619502337518.png",
+    "1619502371525.png",
+    "1619502406176.png",
+    "1619502459158.png",
+    "1619502501918.png",
+    "1619502529721.png",
+    "1619502573385.png",
+    "1619502603869.png",
+    "1619502630093.png",
+    "1619502736272.png",
+    "1619502774387.png",
+    "1619502836330.png",
+    "1619502859512.png",
+    "1619502892586.png",
+    "1619502917907.png",
+    "1619502957624.png",
+    "1619502994511.png",
+    "1619503048946.png",
+    "1619503078846.png",
+    "1619503126318.png",
+    "1619503156568.png",
+    "1619503178564.png",
+    "1619503247344.png",
+    "1619503268797.png",
+    "1619503365628.png",
+    "1619503387525.png",
+    "1619503418942.png",
+    "1619503441850.png",
+    "1619503495276.png",
+    "1619503538583.png",
+    "1619503568675.png",
+    "1619503597409.png"
+   ],
+   "usos": {
+    "100": [
+     "Combo 2"
+    ],
+    "101": [
+     "Combo 2"
+    ],
+    "102": [
+     "Combo 3"
+    ],
+    "103": [
+     "Combo 3"
+    ],
+    "113": [
+     "Patada 2"
+    ],
+    "114": [
+     "Patada 2"
+    ],
+    "53": [
+     "Rayo",
+     "Guardia",
+     "Ki"
+    ],
+    "60": [
+     "Rayo",
+     "Ki"
+    ],
+    "123": [
+     "Brazos arriba"
+    ],
+    "132": [
+     "Embestida",
+     "Moverse"
+    ],
+    "76": [
+     "Muerte"
+    ],
+    "54": [
+     "Guardia"
+    ],
+    "90": [
+     "Puñetazos"
+    ],
+    "91": [
+     "Puñetazos"
+    ],
+    "99": [
+     "Puñetazos"
+    ],
+    "109": [
+     "Patadas"
+    ],
+    "110": [
+     "Patadas"
+    ],
+    "111": [
+     "Patadas"
+    ],
+    "112": [
+     "Patadas"
+    ],
+    "74": [
+     "Poder/aura"
+    ],
+    "75": [
+     "Poder/aura"
+    ],
+    "84": [
+     "Daño"
+    ],
+    "85": [
+     "Daño"
+    ],
+    "0": [
+     "Retrato"
+    ],
+    "59": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "65": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -84,7 +323,154 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Bardock/015_Bardock Ssj"
+   "pack": "00_Dragon_Ball_Z/04_Peliculas_y_especiales/Bardock/015_Bardock Ssj",
+   "packDir": "sprites/00_Dragon_Ball_Z/04_Peliculas_y_especiales/Bardock/015_Bardock Ssj",
+   "fotos": [
+    "Bardock-ssj_03.png",
+    "Bardock-ssj_06.png",
+    "Bardock-ssj_08.png",
+    "Bardock-ssj_09.png",
+    "Bardock-ssj_10.png",
+    "Bardock-ssj_11.png",
+    "Bardock-ssj_13.png",
+    "Bardock-ssj_14.png",
+    "Bardock-ssj_15.png",
+    "Bardock-ssj_16.png",
+    "Bardock-ssj_17.png",
+    "Bardock-ssj_18.png",
+    "Bardock-ssj_20.png",
+    "Bardock-ssj_21.png",
+    "Bardock-ssj_22.png",
+    "Bardock-ssj_24.png",
+    "Bardock-ssj_25.png",
+    "Bardock-ssj_26.png",
+    "Bardock-ssj_34.png",
+    "Bardock-ssj_35.png",
+    "Bardock-ssj_37.png",
+    "Bardock-ssj_38.png",
+    "Bardock-ssj_39.png",
+    "Bardock-ssj_40.png",
+    "Bardock-ssj_41.png",
+    "Bardock-ssj_43.png",
+    "Bardock-ssj_44.png",
+    "Bardock-ssj_45.png",
+    "Bardock-ssj_46.png",
+    "Bardock-ssj_47.png",
+    "Bardock-ssj_48.png",
+    "Bardock-ssj_49.png",
+    "Bardock-ssj_50.png",
+    "Bardock-ssj_52.png",
+    "Bardock-ssj_55.png",
+    "Bardock-ssj_56.png",
+    "Bardock-ssj_57.png",
+    "Bardock-ssj_58.png",
+    "Bardock-ssj_59.png",
+    "Bardock-ssj_60.png",
+    "Bardock-ssj_61.png",
+    "Bardock-ssj_62.png",
+    "Bardock-ssj_63.png",
+    "Bardock-ssj_64.png",
+    "Bardock-ssj_65.png",
+    "Bardock-ssj_67.png",
+    "Bardock-ssj_72.png",
+    "Bardock-ssj_73.png",
+    "Bardock-ssj_74.png",
+    "Bardock-ssj_75.png",
+    "Bardock-ssj_76.png",
+    "Bardock-ssj_79.png",
+    "Bardock-ssj_82.png",
+    "Bardock-ssj_83.png",
+    "Bardock-ssj_84.png",
+    "Bardock-ssj_85.png",
+    "Bardock-ssj_90.png",
+    "Bardock-ssj_93.png",
+    "Bardock-ssj_94.png",
+    "Bardock-ssj_95.png",
+    "Bardock-ssj_96.png",
+    "Bardock-ssj_97.png",
+    "Bardock-ssj_98.png"
+   ],
+   "usos": {
+    "29": [
+     "Combo 2"
+    ],
+    "30": [
+     "Combo 2",
+     "Rayo",
+     "Ki"
+    ],
+    "31": [
+     "Combo 3"
+    ],
+    "32": [
+     "Combo 3"
+    ],
+    "22": [
+     "Patada 2"
+    ],
+    "23": [
+     "Patada 2"
+    ],
+    "62": [
+     "Rayo",
+     "Ki",
+     "Ki (antes)",
+     "Rayo (antes)"
+    ],
+    "11": [
+     "Embestida",
+     "Moverse"
+    ],
+    "45": [
+     "Muerte"
+    ],
+    "6": [
+     "Guardia"
+    ],
+    "7": [
+     "Guardia"
+    ],
+    "25": [
+     "Puñetazos"
+    ],
+    "26": [
+     "Puñetazos"
+    ],
+    "27": [
+     "Puñetazos"
+    ],
+    "28": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Patadas"
+    ],
+    "19": [
+     "Patadas"
+    ],
+    "20": [
+     "Patadas"
+    ],
+    "21": [
+     "Patadas"
+    ],
+    "0": [
+     "Poder/aura"
+    ],
+    "1": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Daño"
+    ],
+    "41": [
+     "Daño"
+    ],
+    "60": [
+     "Ki (antes)",
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 10

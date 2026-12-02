@@ -44,7 +44,127 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/070_Kale"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/070_Kale",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/070_Kale",
+   "fotos": [
+    "Kale1.png",
+    "Kale2.png",
+    "Kale3.png",
+    "Kale4.png",
+    "Kale5.png",
+    "Kale6.png",
+    "Kale7.png",
+    "Kale8.png",
+    "Kale9.png",
+    "Kale10.png",
+    "Kale11.png",
+    "Kale12.png",
+    "Kale13.png",
+    "Kale14.png",
+    "Kale15.png",
+    "Kale16.png",
+    "Kale17.png",
+    "Kale18.png",
+    "Kale19.png",
+    "Kale21.png",
+    "Kale22.png",
+    "Kale23.png",
+    "Kale24.png",
+    "Kale25.png",
+    "Kale26.png",
+    "Kale27.png",
+    "Kale28.png",
+    "Kale29.png",
+    "Kale30.png",
+    "Kale31.png",
+    "Kale32.png",
+    "Kale33.png",
+    "Kale34.png",
+    "Kale35.png",
+    "Kale36.png",
+    "Kale37.png",
+    "Kale38.png",
+    "Kale39.png",
+    "Kale40.png",
+    "Kale41.png",
+    "Kale42.png",
+    "Kale43.png",
+    "Kale44.png",
+    "Kale45.png",
+    "Kale46.png",
+    "Kale47.png"
+   ],
+   "usos": {
+    "20": [
+     "Guardia"
+    ],
+    "21": [
+     "Guardia"
+    ],
+    "5": [
+     "Moverse"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Puñetazos"
+    ],
+    "12": [
+     "Puñetazos"
+    ],
+    "13": [
+     "Patadas"
+    ],
+    "14": [
+     "Patadas"
+    ],
+    "28": [
+     "Ki"
+    ],
+    "30": [
+     "Ki"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "25": [
+     "Daño"
+    ],
+    "26": [
+     "Daño"
+    ],
+    "27": [
+     "Muerte"
+    ],
+    "19": [
+     "Combo 2"
+    ],
+    "24": [
+     "Combo 2"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "17": [
+     "Patada 2"
+    ],
+    "36": [
+     "Rayo"
+    ],
+    "37": [
+     "Rayo"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "1": [
+     "Guardia (antes)"
+    ]
+   }
   },
   {
    "n": 1,
@@ -78,7 +198,151 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/071_Kale Ssj"
+   "pack": "01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/071_Kale Ssj",
+   "packDir": "sprites/01_Dragon_Ball_Super/04_Torneo_del_Poder/Kale/071_Kale Ssj",
+   "fotos": [
+    "Kale Ssj 1.png",
+    "Kale Ssj 2.png",
+    "Kale Ssj 3.png",
+    "Kale Ssj 4.png",
+    "Kale Ssj 5.png",
+    "Kale Ssj 6.png",
+    "Kale Ssj 7.png",
+    "Kale Ssj 8.png",
+    "Kale Ssj 9.png",
+    "Kale Ssj 10.png",
+    "Kale Ssj 11.png",
+    "Kale Ssj 12.png",
+    "Kale Ssj 13.png",
+    "Kale Ssj 14.png",
+    "Kale Ssj 15.png",
+    "Kale Ssj 16.png",
+    "Kale Ssj 17.png",
+    "Kale Ssj 18.png",
+    "Kale Ssj 19.png",
+    "Kale Ssj 20.png",
+    "Kale Ssj 21.png",
+    "Kale Ssj 22.png",
+    "Kale Ssj 23.png",
+    "Kale Ssj 24.png",
+    "Kale Ssj 25.png",
+    "Kale Ssj 26.png",
+    "Kale Ssj 27.png",
+    "Kale Ssj 28.png",
+    "Kale Ssj 29.png",
+    "Kale Ssj 30.png",
+    "Kale Ssj 31.png",
+    "Kale Ssj 32.png",
+    "Kale Ssj 33.png",
+    "Kale Ssj 34.png",
+    "Kale Ssj 35.png",
+    "Kale Ssj 36.png",
+    "Kale Ssj 37.png",
+    "Kale Ssj 38.png",
+    "Kale Ssj 39.png",
+    "Kale Ssj 40.png",
+    "Kale Ssj 41.png",
+    "Kale Ssj 42.png",
+    "Kale Ssj 43.png",
+    "Kale Ssj 44.png",
+    "Kale Ssj 45.png",
+    "Kale Ssj 46.png",
+    "Kale Ssj 47.png",
+    "Kale Ssj 48.png",
+    "Kale Ssj 49.png",
+    "Kale Ssj 50.png",
+    "Kale Ssj 51.png",
+    "Kale Ssj 52.png",
+    "Kale Ssj 53.png",
+    "Kale Ssj 54.png"
+   ],
+   "usos": {
+    "18": [
+     "Guardia"
+    ],
+    "19": [
+     "Guardia"
+    ],
+    "3": [
+     "Moverse"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Puñetazos"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "12": [
+     "Patadas",
+     "Brazos arriba"
+    ],
+    "46": [
+     "Ki",
+     "Rayo"
+    ],
+    "28": [
+     "Ki",
+     "Rayo",
+     "Ki (antes)"
+    ],
+    "32": [
+     "Poder/aura"
+    ],
+    "33": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Poder/aura"
+    ],
+    "21": [
+     "Daño"
+    ],
+    "22": [
+     "Daño"
+    ],
+    "24": [
+     "Muerte"
+    ],
+    "16": [
+     "Combo 2"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "37": [
+     "Combo 3"
+    ],
+    "38": [
+     "Combo 3"
+    ],
+    "13": [
+     "Patada 2"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "0": [
+     "Guardia (antes)"
+    ],
+    "23": [
+     "Guardia (antes)"
+    ],
+    "27": [
+     "Ki (antes)"
+    ],
+    "48": [
+     "Rayo (antes)"
+    ],
+    "49": [
+     "Rayo (antes)"
+    ]
+   }
   }
  ],
  "num": 20

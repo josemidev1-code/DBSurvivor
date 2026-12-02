@@ -44,7 +44,188 @@
     "beam": "animada",
     "up": "falta"
    },
-   "pack": "01_Dragon_Ball_Super/02_Universo_6/Hit/066_Hitto"
+   "pack": "01_Dragon_Ball_Super/02_Universo_6/Hit/066_Hitto",
+   "packDir": "sprites/01_Dragon_Ball_Super/02_Universo_6/Hit/066_Hitto",
+   "fotos": [
+    "Hitto_03.png",
+    "Hitto_04.png",
+    "Hitto_05.png",
+    "Hitto_06.png",
+    "Hitto_07.png",
+    "Hitto_08.png",
+    "Hitto_09.png",
+    "Hitto_10.png",
+    "Hitto_12.png",
+    "Hitto_13.png",
+    "Hitto_14.png",
+    "Hitto_15.png",
+    "Hitto_16.png",
+    "Hitto_18.png",
+    "Hitto_21.png",
+    "Hitto_22.png",
+    "Hitto_23.png",
+    "Hitto_24.png",
+    "Hitto_25.png",
+    "Hitto_27.png",
+    "Hitto_29.png",
+    "Hitto_30.png",
+    "Hitto_33.png",
+    "Hitto_34.png",
+    "Hitto_35.png",
+    "Hitto_38.png",
+    "Hitto_39.png",
+    "Hitto_45.png",
+    "Hitto_46.png",
+    "Hitto_47.png",
+    "Hitto_48.png",
+    "Hitto_50.png",
+    "Hitto_52.png",
+    "Hitto_53.png",
+    "Hitto_54.png",
+    "Hitto_59.png",
+    "Hitto_60.png",
+    "Hitto_61.png",
+    "Hitto_63.png",
+    "Hitto_64.png",
+    "Hitto_65.png",
+    "Hitto_70.png",
+    "Hitto_71.png",
+    "Hitto_72.png",
+    "Hitto_75.png",
+    "Hitto_77.png",
+    "Hitto_78.png",
+    "Hitto_80.png",
+    "Hitto_81.png",
+    "Hitto_82.png",
+    "Hitto_88.png",
+    "Hitto_89.png",
+    "Hitto_90.png",
+    "Hitto_93.png",
+    "Hitto_96.png",
+    "Hitto_103.png",
+    "Hitto_104.png",
+    "Hitto_105.png",
+    "Hitto_107.png",
+    "Hitto_108.png",
+    "Hitto_112.png",
+    "Hitto_114.png",
+    "Hitto_115.png",
+    "Hitto_116.png",
+    "Hitto_117.png",
+    "Hitto_122.png",
+    "Hitto_123.png",
+    "Hitto_124.png",
+    "Hitto_125.png",
+    "Hitto_126.png",
+    "Hitto_127.png",
+    "Hitto_128.png",
+    "Hitto_131.png",
+    "Hitto_132.png",
+    "Hitto_135.png",
+    "Hitto_137.png",
+    "Hitto_138.png",
+    "Hitto_144.png",
+    "Hitto_147.png",
+    "Hitto_149.png",
+    "Hitto_152.png",
+    "Hitto_153.png",
+    "Hitto_154.png",
+    "Hitto_155.png",
+    "Hitto_156.png",
+    "Hitto_158.png",
+    "Hitto_159.png",
+    "Hitto_160.png",
+    "Hitto_163.png",
+    "Hitto_165.png",
+    "Hitto_175.png",
+    "Hitto_178.png",
+    "Hitto_181.png",
+    "Hitto_183.png",
+    "Hitto_184.png",
+    "Hitto_187.png",
+    "Hitto_188.png",
+    "Hitto_191.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "13": [
+     "Moverse"
+    ],
+    "14": [
+     "Puñetazos"
+    ],
+    "17": [
+     "Puñetazos"
+    ],
+    "18": [
+     "Puñetazos"
+    ],
+    "27": [
+     "Patadas"
+    ],
+    "28": [
+     "Patadas"
+    ],
+    "50": [
+     "Ki"
+    ],
+    "51": [
+     "Ki"
+    ],
+    "41": [
+     "Poder/aura"
+    ],
+    "42": [
+     "Poder/aura"
+    ],
+    "43": [
+     "Poder/aura"
+    ],
+    "36": [
+     "Daño"
+    ],
+    "37": [
+     "Daño"
+    ],
+    "40": [
+     "Muerte"
+    ],
+    "80": [
+     "Combo 2"
+    ],
+    "81": [
+     "Combo 2"
+    ],
+    "82": [
+     "Combo 2"
+    ],
+    "84": [
+     "Combo 2"
+    ],
+    "93": [
+     "Combo 3"
+    ],
+    "94": [
+     "Combo 3"
+    ],
+    "33": [
+     "Patada 2"
+    ],
+    "34": [
+     "Patada 2"
+    ],
+    "63": [
+     "Rayo"
+    ],
+    "66": [
+     "Rayo"
+    ]
+   }
   }
  ],
  "num": 41

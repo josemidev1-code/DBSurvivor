@@ -4642,3 +4642,11 @@ ode --check.
 
 ### Lo que hice
 - Revisé el estado (9 de 10 comprobaciones en verde; `comprobar_formas` falla a propósito) y se lo resumí.
+- Petición: «gif en la dex», para los personajes principales y poco a poco; en cada ficha, el sprite de donde salió, los movimientos que le faltan y cómo tira ki y se transforma en el juego. «Quiero ver ya la dex, así que acaba y ábremela».
+- Ficha de la Dex ampliada (`03 - Dex/index.html`): sección «Le falta», GIF de las técnicas y de las transformaciones grabados con el juego real y todos los fotogramas del pack original, con los que usa el juego en verde y para qué animación.
+- `herramientas/grabar_gifs_dex.cjs` (Playwright, muñeco quieto en Kame House) y `herramientas/generar_gifs_dex.py` → `03 - Dex/gifs/` y `03 - Dex/gifs.js`. Hechos: Goku, Vegeta, Gohan, Piccolo y Krilin (52 GIF). En `script.js` solo se añadió `AS.sigInfo` para el grabador.
+- `generar_dex.py` añade `packDir`, `fotos` y `usos` a cada forma; Dex regenerada (estados de animación iguales que antes).
+- Copia publicada como página privada para Josemi: https://claude.ai/artifact/USnYUW5MA85vz1BWsv9q5h (fotogramas originales solo de esos 5).
+
+### Siguiente paso
+- Que Josemi valore las animaciones y GIF de los 5 principales. Después, más personajes en tandas y Kame House (escenario, enemigos y jefes coherentes).

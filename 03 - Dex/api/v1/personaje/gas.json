@@ -44,7 +44,128 @@
     "beam": "animada",
     "up": "quieta"
    },
-   "pack": "01_Dragon_Ball_Super/DeviantArt/453_GAS (VairenMorningstar)"
+   "pack": "01_Dragon_Ball_Super/DeviantArt/453_GAS (VairenMorningstar)",
+   "packDir": "sprites/01_Dragon_Ball_Super/DeviantArt/453_GAS (VairenMorningstar)",
+   "fotos": [
+    "000.png",
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png",
+    "038.png",
+    "039.png",
+    "040.png",
+    "041.png",
+    "042.png",
+    "043.png"
+   ],
+   "usos": {
+    "0": [
+     "Guardia"
+    ],
+    "1": [
+     "Guardia"
+    ],
+    "3": [
+     "Moverse"
+    ],
+    "7": [
+     "Puñetazos"
+    ],
+    "8": [
+     "Puñetazos"
+    ],
+    "9": [
+     "Puñetazos"
+    ],
+    "10": [
+     "Patadas"
+    ],
+    "11": [
+     "Patadas"
+    ],
+    "19": [
+     "Ki"
+    ],
+    "20": [
+     "Ki"
+    ],
+    "39": [
+     "Poder/aura"
+    ],
+    "40": [
+     "Poder/aura"
+    ],
+    "34": [
+     "Daño"
+    ],
+    "35": [
+     "Daño"
+    ],
+    "38": [
+     "Muerte"
+    ],
+    "16": [
+     "Combo 2"
+    ],
+    "17": [
+     "Combo 2"
+    ],
+    "28": [
+     "Combo 3"
+    ],
+    "18": [
+     "Combo 3"
+    ],
+    "14": [
+     "Patada 2"
+    ],
+    "15": [
+     "Patada 2"
+    ],
+    "33": [
+     "Rayo"
+    ],
+    "37": [
+     "Rayo"
+    ],
+    "27": [
+     "Brazos arriba"
+    ]
+   }
   }
  ],
  "num": 92
