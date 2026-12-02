@@ -4659,3 +4659,4 @@ ode --check.
 - No se borra ninguna hoja marcada para eliminar sin confirmación de Josemi.
 - Petición: «lo que más me interesa es ver la hoja original de sprites de cada personaje, porque de ahí sacas las animaciones; como hay muchas hojas de muchos personajes, me gustaría que las nombrases para así decidir con cuál quedarme y comenzar a animar todas las acciones de todos los personajes bien hechas».
 - Hojas con nombre legible y número por personaje (`GOKU #27`, `titulo`, `autor`, `sagaNombre`, `num` en `hojas.js`). Dex web republicada (versión 3).
+- Petición: «en cada hoja pon el numerito de cada frame (a1, a2, a3…) en todas las hojas para que yo pueda apuntar; lo que te apunto te llega a ti, ¿no?». Hecho: código fila-columna bajo cada fotograma, siempre visible (fila a, b, c…; columna 1, 2, 3…; en la base de datos se guarda el índice). Solo se redibuja la hoja que cambia. La pose del bastón de Goku es GOKU #27 e11. Dex web versión 4.

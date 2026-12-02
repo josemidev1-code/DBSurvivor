@@ -108,7 +108,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-cont
 .filH{display:flex;flex-wrap:wrap;gap:6px}
 .filH button{font-family:var(--pix);font-size:7px;padding:6px 8px;background:var(--panel2);color:var(--ink);border:2px solid #000;box-shadow:0 0 0 2px var(--edge);cursor:pointer}
 .filH button[aria-pressed=true]{background:var(--ki);color:#1a0a00}
-.hojaC{background:var(--panel);border:3px solid #000;box-shadow:0 0 0 2px var(--edge);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;margin-top:12px}
+.hojaC{content-visibility:auto;contain-intrinsic-size:auto 700px;background:var(--panel);border:3px solid #000;box-shadow:0 0 0 2px var(--edge);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;margin-top:12px}
 .hojaC.gusta{box-shadow:0 0 0 3px var(--ok)}.hojaC.nogusta{box-shadow:0 0 0 3px var(--mid)}.hojaC.eliminar{box-shadow:0 0 0 3px var(--bad);opacity:.7}
 .hojaC h3{font-family:var(--pix);font-size:9px;color:var(--ki);margin:0;line-height:1.6;overflow-wrap:anywhere}
 .hojaC .ruta{font-size:15px;color:var(--dim);overflow-wrap:anywhere}
@@ -123,11 +123,14 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-cont
 .rej{background:#e9e2d6;border:2px solid #000;overflow:auto;max-height:460px}
 .rej img{display:block;max-width:none}
 .celdas{display:grid;gap:2px;padding:2px;width:max-content}
-.celda{position:relative;border:0;padding:0;cursor:pointer;background-repeat:no-repeat;background-color:transparent;image-rendering:pixelated}
+.celda{position:relative;border:0;padding:0;cursor:pointer;background:none;display:flex;flex-direction:column}
+.celda span.spr{display:block;background-repeat:no-repeat;image-rendering:pixelated}
 .celda:hover{outline:2px solid #000}
-.celda.usado{box-shadow:inset 0 0 0 2px var(--ok)}
-.celda i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-family:var(--pix);font-size:6px;line-height:1.3;color:#000;background:var(--c);opacity:.92;text-align:center;overflow:hidden;white-space:nowrap}
-.celda b{position:absolute;left:1px;top:0;font-family:var(--pix);font-size:5px;color:#5a3a20;font-weight:normal}
+.celda.usado span.spr{box-shadow:inset 0 0 0 2px var(--ok)}
+.celda.marca span.spr{box-shadow:inset 0 0 0 3px var(--c)}
+.celda u{display:block;text-decoration:none;font-family:var(--vt);font-size:14px;line-height:12px;height:12px;color:#3a2410;text-align:center;white-space:nowrap;overflow:hidden}
+.celda.marca u{background:var(--c);color:#000}
+.celda i{position:absolute;right:1px;top:1px;font-style:normal;font-family:var(--pix);font-size:6px;padding:1px 2px;background:var(--c);color:#000;border:1px solid #000}
 .eligeH{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
 @media (max-width:640px){.eligeH{grid-template-columns:1fr}}
 .eligeH select,.eligeH textarea,.pet textarea{font-family:var(--vt);font-size:19px;background:#140802;color:var(--ink);border:2px solid var(--edge);padding:4px 8px;width:100%;min-width:0}
@@ -310,7 +313,7 @@ function hojasHTML(p){
   const L=etiquetas(p);if(!L.includes(pinta))pinta=L[0];
   return `<section class="extra" id="hojas">
     <h2>TODAS LAS HOJAS DE SPRITES DE ${esc(p.nombre.toUpperCase())} · ${H.length}</h2>
-    <p class="desc">Abre una hoja, elige arriba qué quieres marcar (Guardia, Puñetazos, una técnica…) y pulsa los fotogramas en el orden en que deben salir. Pulsar otra vez quita la marca. Marca también si la hoja te gusta, no te gusta o hay que eliminarla, y para qué forma la usarías. Todo se guarda solo y me llega.</p>
+    <p class="desc">Cada fotograma tiene su código (fila a, b, c… y columna 1, 2, 3…). Elige arriba qué quieres marcar (Guardia, Puñetazos, una técnica…) y pulsa los fotogramas en el orden en que deben salir. Pulsar otra vez quita la marca. Marca también si la hoja te gusta, no te gusta o hay que eliminarla, y para qué forma la usarías. Todo se guarda solo y me llega.</p>
     <div class="pet"><label class="desc" for="pet">Peticiones para ${esc(p.nombre)} (poses, ataques, lo que quieras):</label><textarea id="pet" ${DBH?'':'disabled'}></textarea><span class="okH" id="petOk"></span></div>
     <div class="hojasTop">
       <span class="conex" id="conex">${DBH_OK?'CONECTADO: LO QUE ELIJAS SE GUARDA SOLO':'CONECTANDO…'}</span>
@@ -329,19 +332,21 @@ function hojaCard(p,h){
     <span class="ruta">${esc(h.ruta)}</span>
     <div class="chipsH">${h.uso.length?h.uso.map(u=>`<span>EN EL JUEGO: ${esc(u.txt.toUpperCase())}</span>`).join(''):'<span class="no">NO SE USA EN EL JUEGO</span>'}</div>
     <div class="voto">${[['gusta','ME GUSTA'],['nogusta','NO ME GUSTA'],['eliminar','ELIMINAR HOJA']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${e.voto===v}" ${dis}>${t}</button>`).join('')}
-      <button data-abrir aria-expanded="false">ABRIR PARA ELEGIR FOTOGRAMAS</button></div>
-    <div class="rej"><img src="${esc(h.img)}" alt="Hoja ${esc(h.nombre)}" loading="lazy"></div>
+</div>
+    <div class="rej" aria-label="Fotogramas de ${esc(h.codigo||h.nombre)}"></div>
     <div class="prev">${Object.entries(sel).filter(([l,v])=>v.length).map(([l])=>`<figure><canvas data-prev="${esc(l)}" width="96" height="96"></canvas><figcaption>${esc(l)}</figcaption></figure>`).join('')}</div>
     <div class="eligeH"><select data-forma ${dis}>${formas.map(([v,t])=>`<option value="${v}" ${e.forma===v?'selected':''}>${esc(t)}</option>`).join('')}</select>
       <textarea data-nota placeholder="Nota: qué te gusta de esta hoja, qué no…" ${dis}>${esc(e.nota||'')}</textarea></div>
     <span class="okH" data-ok></span>
   </article>`}
+function fila(r){let t='';r++;while(r>0){r--;t=String.fromCharCode(97+r%26)+t;r=Math.floor(r/26)}return t}
+function codigoF(h,i){return fila(Math.floor(i/h.cols))+(i%h.cols+1)}
 function celdas(p,h,box){
   const e=ELEC[h.id]||{},sel=e.sel||{},us=usosDe(p,h),lab={};
   for(const[l,v]of Object.entries(sel))v.forEach((i,k)=>{lab[i]=[l,k+1]});
   const c=h.cell,st=c+2;
-  box.innerHTML=`<div class="celdas" style="grid-template-columns:repeat(${h.cols},${c}px)">${Array.from({length:h.n},(_,i)=>{const L=lab[i],u=us[i];
-    return `<button class="celda ${u?'usado':''}" data-i="${i}" title="${esc(h.codigo||'')} · fotograma ${i}${u?' · en el juego: '+esc(u.join(', ')):''}${L?' · '+esc(L[0])+' #'+L[1]:''}" style="width:${c}px;height:${c}px;background-image:url('${esc(h.img)}');background-position:-${2+(i%h.cols)*st}px -${2+Math.floor(i/h.cols)*st}px;${L?'--c:'+color(L[0]):''}"><b>${i}</b>${L?`<i>${esc(corto(L[0]))} ${L[1]}</i>`:''}</button>`}).join('')}</div>`;
+  box.innerHTML=`<div class="celdas" style="grid-template-columns:repeat(${h.cols},${c}px)">${Array.from({length:h.n},(_,i)=>{const L=lab[i],u=us[i],cod=codigoF(h,i);
+    return `<button class="celda ${u?'usado':''} ${L?'marca':''}" data-i="${i}" title="${esc(h.codigo||'')} · ${cod}${u?' · en el juego: '+esc(u.join(', ')):''}${L?' · '+esc(L[0])+' nº '+L[1]:''}" style="${L?'--c:'+color(L[0]):''}"><span class="spr" style="width:${c}px;height:${c}px;background-image:url('${esc(h.img)}');background-position:-${2+(i%h.cols)*st}px -${2+Math.floor(i/h.cols)*st}px"></span><u>${cod}${L?' '+esc(corto(L[0]).slice(0,4)):''}</u>${L?`<i>${L[1]}</i>`:''}</button>`}).join('')}</div>`;
 }
 let prevs=[];
 function previews(p){prevs=[];const H=(window.DEX_HOJAS||{})[p.id]||[];
@@ -355,12 +360,9 @@ function pintarHojas(p){
   const ok=h=>{const e=ELEC[h.id]||{};if(filtroH==='usadas')return h.uso.length>0;if(filtroH==='marcadas')return !!(e.voto||e.forma||Object.values(e.sel||{}).some(v=>v.length));
     if(filtroH==='gusta')return e.voto==='gusta';if(filtroH==='eliminar')return e.voto==='eliminar';return true};
   const rk=h=>{const k=p.formas.findIndex(f=>f.packDir===h.ruta);return k>=0?k:h.uso.some(u=>u.h===p.id)?50:h.uso.length?60:70};const orden=[...H].sort((a,b)=>rk(a)-rk(b));
-  const abiertas=new Set([...box.querySelectorAll('.hojaC.abierta')].map(x=>x.dataset.h));
   box.innerHTML=orden.filter(ok).map(h=>hojaCard(p,h)).join('')||'<p class="desc">Ninguna hoja con este filtro.</p>';
   box.querySelectorAll('.hojaC').forEach(card=>{const h=H.find(x=>x.id===card.dataset.h),rej=card.querySelector('.rej');
-    const bA=card.querySelector('[data-abrir]');const abrir=()=>{card.classList.add('abierta');bA.setAttribute('aria-expanded','true');bA.textContent='CERRAR';celdas(p,h,rej)};
-    if(abiertas.has(h.id))abrir();
-    card.querySelector('[data-abrir]').onclick=e=>{if(card.classList.contains('abierta')){card.classList.remove('abierta');bA.setAttribute('aria-expanded','false');bA.textContent='ABRIR PARA ELEGIR FOTOGRAMAS';rej.innerHTML=`<img src="${esc(h.img)}" alt="">`}else abrir()};
+    celdas(p,h,rej);
     rej.onclick=ev=>{const b=ev.target.closest('.celda');if(!b||!DBH)return;const i=+b.dataset.i,e=ELEC[h.id]||{},sel=JSON.parse(JSON.stringify(e.sel||{}));
       let quitado=false;for(const l in sel){const k=sel[l].indexOf(i);if(k>=0){sel[l].splice(k,1);quitado=(l===pinta)}}
       if(!quitado)(sel[pinta]=sel[pinta]||[]).push(i);for(const l in sel)if(!sel[l].length)delete sel[l];
@@ -371,9 +373,19 @@ function pintarHojas(p){
   });
   previews(p);
 }
+function refrescar(p,id){
+  const card=document.querySelector(`.hojaC[data-h="${id}"]`);if(!card)return;const h=((window.DEX_HOJAS||{})[p.id]||[]).find(x=>x.id===id);if(!h)return;
+  const e=ELEC[id]||{},sel=e.sel||{};card.className='hojaC '+(e.voto||'');
+  card.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',e.voto===b.dataset.v));
+  const f=card.querySelector('[data-forma]');if(f&&document.activeElement!==f)f.value=e.forma||'';
+  const n=card.querySelector('[data-nota]');if(n&&document.activeElement!==n)n.value=e.nota||'';
+  celdas(p,h,card.querySelector('.rej'));
+  card.querySelector('.prev').innerHTML=Object.entries(sel).filter(([l,v])=>v.length).map(([l])=>`<figure><canvas data-prev="${esc(l)}" width="96" height="96"></canvas><figcaption>${esc(l)}</figcaption></figure>`).join('');
+  previews(p);
+}
 async function guardarH(p,h,card,cambio,sinPintar){
   if(!DBH)return;const nuevo={...(ELEC[h.id]||{}),...cambio,pj:p.id,ruta:h.ruta,nombre:h.nombre,n:h.n};ELEC[h.id]=nuevo;
-  if(!sinPintar)pintarHojas(p);
+  if(!sinPintar)refrescar(p,h.id);
   const ok=document.querySelector(`.hojaC[data-h="${h.id}"] [data-ok]`);
   try{await DBH.doc('hojas/'+h.id).set(nuevo);if(ok)ok.textContent='GUARDADO'}catch(e){if(ok)ok.textContent='NO SE HA PODIDO GUARDAR'}
 }
@@ -390,9 +402,11 @@ async function conectarH(p){
   if(!DBH){const t=setTimeout(()=>{if(cx&&!DBH_OK)cx.textContent='NO SE PUDO CONECTAR: PUEDES MIRAR, PERO NO SE GUARDARÁ'},10000);
     try{DBH=await claude.use('db')}catch(e){DBH=null}
     if(!DBH){clearTimeout(t);if(cx)cx.textContent='SOLO LECTURA';return}
-    escucha=DBH.collection('hojas').onSnapshot(snap=>{clearTimeout(t);DBH_OK=true;for(const k in ELEC)delete ELEC[k];snap.docs.forEach(d=>{ELEC[d.id]=d.data()});
+    let primera=true;escucha=DBH.collection('hojas').onSnapshot(snap=>{clearTimeout(t);DBH_OK=true;const antes=JSON.stringify(ELEC),viejo={...ELEC};for(const k in ELEC)delete ELEC[k];snap.docs.forEach(d=>{ELEC[d.id]=d.data()});
       const c=document.getElementById('conex');if(c)c.textContent='CONECTADO: LO QUE ELIJAS SE GUARDA SOLO';
-      const a=document.activeElement;if(PJ&&!(a&&/TEXTAREA|SELECT/.test(a.tagName)))pintarHojas(PJ)},()=>{clearTimeout(t);if(cx)cx.textContent='ERROR AL LEER LO GUARDADO'});
+      if(!PJ)return;if(primera){primera=false;pintarHojas(PJ);return}
+      if(antes===JSON.stringify(ELEC))return;
+      for(const k of new Set([...Object.keys(viejo),...Object.keys(ELEC)]))if(JSON.stringify(viejo[k])!==JSON.stringify(ELEC[k]))refrescar(PJ,k)},()=>{clearTimeout(t);if(cx)cx.textContent='ERROR AL LEER LO GUARDADO'});
     if(PJ)pintarHojas(PJ);
   }
   const pet=document.getElementById('pet');if(!pet)return;pet.disabled=false;
