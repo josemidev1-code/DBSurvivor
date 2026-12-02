@@ -98,6 +98,45 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-cont
 .opc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;color:var(--dim)}
 .opc button{font-family:var(--pix);font-size:8px;padding:6px 8px;background:var(--panel2);color:var(--ink);border:2px solid #000;box-shadow:0 0 0 2px var(--edge);cursor:pointer}
 .opc button[aria-pressed=true]{background:var(--ki);color:#1a0a00}
+/* hojas del personaje: elegir sprites */
+.hojasTop{display:flex;flex-direction:column;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--edge)}
+.paleta{display:flex;flex-wrap:wrap;gap:5px}
+.paleta button{font-family:var(--pix);font-size:7px;padding:6px 7px;border:2px solid #000;cursor:pointer;color:#1a0a00;background:var(--c)}
+.paleta button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.paleta button.quitar{background:var(--panel2);color:var(--ink)}
+.conex{font-family:var(--pix);font-size:7px;color:var(--dim)}
+.filH{display:flex;flex-wrap:wrap;gap:6px}
+.filH button{font-family:var(--pix);font-size:7px;padding:6px 8px;background:var(--panel2);color:var(--ink);border:2px solid #000;box-shadow:0 0 0 2px var(--edge);cursor:pointer}
+.filH button[aria-pressed=true]{background:var(--ki);color:#1a0a00}
+.hojaC{background:var(--panel);border:3px solid #000;box-shadow:0 0 0 2px var(--edge);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;margin-top:12px}
+.hojaC.gusta{box-shadow:0 0 0 3px var(--ok)}.hojaC.nogusta{box-shadow:0 0 0 3px var(--mid)}.hojaC.eliminar{box-shadow:0 0 0 3px var(--bad);opacity:.7}
+.hojaC h3{font-family:var(--pix);font-size:9px;color:var(--ki);margin:0;line-height:1.6;overflow-wrap:anywhere}
+.hojaC .ruta{font-size:15px;color:var(--dim);overflow-wrap:anywhere}
+.chipsH{display:flex;flex-wrap:wrap;gap:4px}
+.chipsH span{font-family:var(--pix);font-size:7px;padding:4px 6px;border:2px solid #000;background:#0f3b2a;color:#c9fbe4}
+.chipsH span.no{background:var(--panel2);color:var(--dim)}
+.voto{display:flex;flex-wrap:wrap;gap:6px}
+.voto button{font-family:var(--pix);font-size:7px;padding:7px 8px;border:2px solid #000;cursor:pointer;background:var(--panel2);color:var(--ink);box-shadow:0 0 0 2px var(--edge)}
+.voto button[aria-pressed=true][data-v=gusta]{background:var(--ok);color:#03140c}
+.voto button[aria-pressed=true][data-v=nogusta]{background:var(--mid);color:#1a1400}
+.voto button[aria-pressed=true][data-v=eliminar]{background:var(--bad);color:#fff}
+.rej{background:#e9e2d6;border:2px solid #000;overflow:auto;max-height:460px}
+.rej img{display:block;max-width:none}
+.celdas{display:grid;gap:2px;padding:2px;width:max-content}
+.celda{position:relative;border:0;padding:0;cursor:pointer;background-repeat:no-repeat;background-color:transparent;image-rendering:pixelated}
+.celda:hover{outline:2px solid #000}
+.celda.usado{box-shadow:inset 0 0 0 2px var(--ok)}
+.celda i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-family:var(--pix);font-size:6px;line-height:1.3;color:#000;background:var(--c);opacity:.92;text-align:center;overflow:hidden;white-space:nowrap}
+.celda b{position:absolute;left:1px;top:0;font-family:var(--pix);font-size:5px;color:#5a3a20;font-weight:normal}
+.eligeH{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
+@media (max-width:640px){.eligeH{grid-template-columns:1fr}}
+.eligeH select,.eligeH textarea,.pet textarea{font-family:var(--vt);font-size:19px;background:#140802;color:var(--ink);border:2px solid var(--edge);padding:4px 8px;width:100%;min-width:0}
+.eligeH textarea,.pet textarea{min-height:56px;resize:vertical}
+.prev{display:flex;flex-wrap:wrap;gap:8px}
+.prev figure{margin:0;background:#140802;border:2px solid #000;padding:4px;text-align:center}
+.prev canvas{width:96px;height:96px;display:block}
+.prev figcaption{font-family:var(--pix);font-size:6px;color:var(--dim);margin-top:4px;max-width:96px;overflow-wrap:anywhere}
+.okH{font-family:var(--pix);font-size:7px;color:var(--ok);min-height:1em}
 .cargando{font-family:var(--pix);font-size:10px;text-align:center;padding:60px;color:var(--ki)}
 footer{color:var(--dim);font-size:16px;margin:30px 0 10px;text-align:center}
 </style>
@@ -113,6 +152,7 @@ footer{color:var(--dim);font-size:16px;margin:30px 0 10px;text-align:center}
 </div>
 <script src="datos.js"></script>
 <script src="gifs.js"></script>
+<script src="hojas.js"></script>
 <script src="../02 - Código del juego/ui_imagenes.js"></script>
 <script src="../02 - Código del juego/animaciones_juego.js"></script>
 <script>
@@ -226,6 +266,7 @@ function ficha(id,fn){
   </div>`;
   app.insertAdjacentHTML('beforeend',extra(p,f));
   cargarPack(f);
+  hojasMontar(p);
   app.querySelectorAll('[data-solo]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
     app.querySelectorAll('.foto.usado').forEach(x=>x.hidden=on)});
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{location.hash=p.id+'/'+b.dataset.f});
@@ -256,8 +297,106 @@ function extra(p,f){
     <h2>LE FALTA (${esc(f.nombre)})</h2>${faltan}
     <h2>EN EL JUEGO · TÉCNICAS</h2>${tec}
     ${g?`<h2>EN EL JUEGO · TRANSFORMACIONES</h2>${tra}`:''}
-    <h2>SPRITES ORIGINALES DE ESTA FORMA</h2>${pack}
+    ${(window.DEX_HOJAS||{})[p.id]?'':`<h2>SPRITES ORIGINALES DE ESTA FORMA</h2>${pack}`}
+  </section>${hojasHTML(p)}`}
+// ---------- todas las hojas del personaje: Josemi elige cómo se mueve, qué ataques tiene y qué hojas sobran ----------
+const ELEC={};let DBH=null,DBH_OK=false,pinta='Guardia',filtroH='todas',PJ=null;
+function etiquetas(p){const t=((window.DEX_GIFS||{})[p.id]||{tecnicas:[]}).tecnicas.map(x=>'Técnica: '+x.name);
+  return [...ANIM.filter(a=>a[0]!=='portrait').map(a=>a[1]),'Embestida','Retrato','Pose inicial',...t]}
+function color(l){let h=0;for(const c of l)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 80% 62%)`}
+function corto(l){return l.replace('Técnica: ','').slice(0,9)}
+function hojasHTML(p){
+  const H=(window.DEX_HOJAS||{})[p.id];if(!H)return '';
+  const L=etiquetas(p);if(!L.includes(pinta))pinta=L[0];
+  return `<section class="extra" id="hojas">
+    <h2>TODAS LAS HOJAS DE SPRITES DE ${esc(p.nombre.toUpperCase())} · ${H.length}</h2>
+    <p class="desc">Abre una hoja, elige arriba qué quieres marcar (Guardia, Puñetazos, una técnica…) y pulsa los fotogramas en el orden en que deben salir. Pulsar otra vez quita la marca. Marca también si la hoja te gusta, no te gusta o hay que eliminarla, y para qué forma la usarías. Todo se guarda solo y me llega.</p>
+    <div class="pet"><label class="desc" for="pet">Peticiones para ${esc(p.nombre)} (poses, ataques, lo que quieras):</label><textarea id="pet" ${DBH?'':'disabled'}></textarea><span class="okH" id="petOk"></span></div>
+    <div class="hojasTop">
+      <span class="conex" id="conex">${DBH_OK?'CONECTADO: LO QUE ELIJAS SE GUARDA SOLO':'CONECTANDO…'}</span>
+      <div class="paleta" id="paleta">${L.map(l=>`<button data-l="${esc(l)}" style="--c:${color(l)}" aria-pressed="${l===pinta}">${esc(l)}</button>`).join('')}</div>
+      <div class="filH" id="filH">${[['todas','TODAS'],['usadas','LAS QUE USA EL JUEGO'],['marcadas','MIS MARCADAS'],['gusta','ME GUSTAN'],['eliminar','PARA ELIMINAR']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${filtroH===k}">${t}</button>`).join('')}</div>
+    </div>
+    <div id="hojasLista"></div>
   </section>`}
+function usosDe(p,h){const f=p.formas.find(x=>x.packDir===h.ruta);return f?f.usos||{}:{}}
+function hojaCard(p,h){
+  const e=ELEC[h.id]||{},sel=e.sel||{},dis=DBH?'':'disabled';
+  const formas=[['','Usar para… (sin elegir)'],...p.formas.map(f=>['f'+f.n,'Forma '+f.nombre]),['nueva','Forma nueva (dímela en la nota)'],['movs','Solo para sacar movimientos o ataques']];
+  return `<article class="hojaC ${e.voto||''}" data-h="${h.id}">
+    <h3>${esc(h.nombre)}</h3><span class="ruta">${esc(h.ruta)} · ${h.n} fotogramas</span>
+    <div class="chipsH">${h.uso.length?h.uso.map(u=>`<span>EN EL JUEGO: ${esc(u.txt.toUpperCase())}</span>`).join(''):'<span class="no">NO SE USA EN EL JUEGO</span>'}</div>
+    <div class="voto">${[['gusta','ME GUSTA'],['nogusta','NO ME GUSTA'],['eliminar','ELIMINAR HOJA']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${e.voto===v}" ${dis}>${t}</button>`).join('')}
+      <button data-abrir aria-expanded="false">ABRIR PARA ELEGIR FOTOGRAMAS</button></div>
+    <div class="rej"><img src="${esc(h.img)}" alt="Hoja ${esc(h.nombre)}" loading="lazy"></div>
+    <div class="prev">${Object.entries(sel).filter(([l,v])=>v.length).map(([l])=>`<figure><canvas data-prev="${esc(l)}" width="96" height="96"></canvas><figcaption>${esc(l)}</figcaption></figure>`).join('')}</div>
+    <div class="eligeH"><select data-forma ${dis}>${formas.map(([v,t])=>`<option value="${v}" ${e.forma===v?'selected':''}>${esc(t)}</option>`).join('')}</select>
+      <textarea data-nota placeholder="Nota: qué te gusta de esta hoja, qué no…" ${dis}>${esc(e.nota||'')}</textarea></div>
+    <span class="okH" data-ok></span>
+  </article>`}
+function celdas(p,h,box){
+  const e=ELEC[h.id]||{},sel=e.sel||{},us=usosDe(p,h),lab={};
+  for(const[l,v]of Object.entries(sel))v.forEach((i,k)=>{lab[i]=[l,k+1]});
+  const c=h.cell,st=c+2;
+  box.innerHTML=`<div class="celdas" style="grid-template-columns:repeat(${h.cols},${c}px)">${Array.from({length:h.n},(_,i)=>{const L=lab[i],u=us[i];
+    return `<button class="celda ${u?'usado':''}" data-i="${i}" title="Fotograma ${i}${u?' · en el juego: '+esc(u.join(', ')):''}${L?' · '+esc(L[0])+' #'+L[1]:''}" style="width:${c}px;height:${c}px;background-image:url('${esc(h.img)}');background-position:-${2+(i%h.cols)*st}px -${2+Math.floor(i/h.cols)*st}px;${L?'--c:'+color(L[0]):''}"><b>${i}</b>${L?`<i>${esc(corto(L[0]))} ${L[1]}</i>`:''}</button>`}).join('')}</div>`;
+}
+let prevs=[];
+function previews(p){prevs=[];const H=(window.DEX_HOJAS||{})[p.id]||[];
+  document.querySelectorAll('.hojaC').forEach(card=>{const h=H.find(x=>x.id===card.dataset.h),sel=(ELEC[h.id]||{}).sel||{};
+    card.querySelectorAll('canvas[data-prev]').forEach(cv=>{const fr=sel[cv.dataset.prev]||[];if(fr.length)prevs.push({cv,h,fr,im:img(h.img)})})})}
+setInterval(()=>{const t=Math.floor(performance.now()/125);for(const v of prevs){if(!v.cv.isConnected||!v.im.complete)continue;
+  const g=v.cv.getContext('2d'),i=v.fr[t%v.fr.length],st=v.h.cell+2,c=v.h.cell;g.imageSmoothingEnabled=false;g.clearRect(0,0,96,96);
+  const k=Math.max(1,Math.floor(96/c));g.drawImage(v.im,2+(i%v.h.cols)*st,2+Math.floor(i/v.h.cols)*st,c,c,(96-c*k)/2,96-c*k,c*k,c*k)}},125);
+function pintarHojas(p){
+  const box=document.getElementById('hojasLista');if(!box)return;const H=(window.DEX_HOJAS||{})[p.id]||[];
+  const ok=h=>{const e=ELEC[h.id]||{};if(filtroH==='usadas')return h.uso.length>0;if(filtroH==='marcadas')return !!(e.voto||e.forma||Object.values(e.sel||{}).some(v=>v.length));
+    if(filtroH==='gusta')return e.voto==='gusta';if(filtroH==='eliminar')return e.voto==='eliminar';return true};
+  const orden=[...H].sort((a,b)=>(b.uso.some(u=>u.h===p.id)-a.uso.some(u=>u.h===p.id))||(b.uso.length>0)-(a.uso.length>0));
+  const abiertas=new Set([...box.querySelectorAll('.hojaC.abierta')].map(x=>x.dataset.h));
+  box.innerHTML=orden.filter(ok).map(h=>hojaCard(p,h)).join('')||'<p class="desc">Ninguna hoja con este filtro.</p>';
+  box.querySelectorAll('.hojaC').forEach(card=>{const h=H.find(x=>x.id===card.dataset.h),rej=card.querySelector('.rej');
+    const abrir=()=>{card.classList.add('abierta');card.querySelector('[data-abrir]').setAttribute('aria-expanded','true');celdas(p,h,rej)};
+    if(abiertas.has(h.id))abrir();
+    card.querySelector('[data-abrir]').onclick=e=>{if(card.classList.contains('abierta')){card.classList.remove('abierta');e.target.setAttribute('aria-expanded','false');rej.innerHTML=`<img src="${esc(h.img)}" alt="">`}else abrir()};
+    rej.onclick=ev=>{const b=ev.target.closest('.celda');if(!b||!DBH)return;const i=+b.dataset.i,e=ELEC[h.id]||{},sel=JSON.parse(JSON.stringify(e.sel||{}));
+      let quitado=false;for(const l in sel){const k=sel[l].indexOf(i);if(k>=0){sel[l].splice(k,1);quitado=(l===pinta)}}
+      if(!quitado)(sel[pinta]=sel[pinta]||[]).push(i);for(const l in sel)if(!sel[l].length)delete sel[l];
+      guardarH(p,h,card,{sel})};
+    card.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>guardarH(p,h,card,{voto:(ELEC[h.id]||{}).voto===b.dataset.v?'':b.dataset.v}));
+    card.querySelector('[data-forma]').onchange=ev=>guardarH(p,h,card,{forma:ev.target.value});
+    let t;card.querySelector('[data-nota]').oninput=ev=>{clearTimeout(t);t=setTimeout(()=>guardarH(p,h,card,{nota:ev.target.value},true),700)};
+  });
+  previews(p);
+}
+async function guardarH(p,h,card,cambio,sinPintar){
+  if(!DBH)return;const nuevo={...(ELEC[h.id]||{}),...cambio,pj:p.id,ruta:h.ruta,nombre:h.nombre,n:h.n};ELEC[h.id]=nuevo;
+  if(!sinPintar)pintarHojas(p);
+  const ok=document.querySelector(`.hojaC[data-h="${h.id}"] [data-ok]`);
+  try{await DBH.doc('hojas/'+h.id).set(nuevo);if(ok)ok.textContent='GUARDADO'}catch(e){if(ok)ok.textContent='NO SE HA PODIDO GUARDAR'}
+}
+function hojasMontar(p){
+  if(!document.getElementById('hojas'))return;PJ=p;
+  document.querySelectorAll('#paleta button').forEach(b=>b.onclick=()=>{pinta=b.dataset.l;document.querySelectorAll('#paleta button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  document.querySelectorAll('#filH button').forEach(b=>b.onclick=()=>{filtroH=b.dataset.k;document.querySelectorAll('#filH button').forEach(x=>x.setAttribute('aria-pressed',x===b));pintarHojas(p)});
+  pintarHojas(p);conectarH(p);
+}
+let escucha=null;
+async function conectarH(p){
+  const cx=document.getElementById('conex');
+  if(!window.claude||!claude.use){if(cx)cx.textContent='EN ESTE ORDENADOR SOLO SE PUEDE MIRAR: PARA ELEGIR, ABRE LA DEX WEB';return}
+  if(!DBH){const t=setTimeout(()=>{if(cx&&!DBH_OK)cx.textContent='NO SE PUDO CONECTAR: PUEDES MIRAR, PERO NO SE GUARDARÁ'},10000);
+    try{DBH=await claude.use('db')}catch(e){DBH=null}
+    if(!DBH){clearTimeout(t);if(cx)cx.textContent='SOLO LECTURA';return}
+    escucha=DBH.collection('hojas').onSnapshot(snap=>{clearTimeout(t);DBH_OK=true;for(const k in ELEC)delete ELEC[k];snap.docs.forEach(d=>{ELEC[d.id]=d.data()});
+      const c=document.getElementById('conex');if(c)c.textContent='CONECTADO: LO QUE ELIJAS SE GUARDA SOLO';
+      const a=document.activeElement;if(PJ&&!(a&&/TEXTAREA|SELECT/.test(a.tagName)))pintarHojas(PJ)},()=>{clearTimeout(t);if(cx)cx.textContent='ERROR AL LEER LO GUARDADO'});
+    if(PJ)pintarHojas(PJ);
+  }
+  const pet=document.getElementById('pet');if(!pet)return;pet.disabled=false;
+  try{const d=await DBH.doc('peticiones/'+p.id).get();if(d.exists&&PJ===p)pet.value=(d.data()||{}).texto||''}catch(e){}
+  let t2;pet.oninput=()=>{clearTimeout(t2);t2=setTimeout(async()=>{try{await DBH.doc('peticiones/'+p.id).set({texto:pet.value});document.getElementById('petOk').textContent='GUARDADO'}catch(e){document.getElementById('petOk').textContent='NO SE HA PODIDO GUARDAR'}},700)};
+}
 function ruta(){const h=decodeURIComponent(location.hash.slice(1));if(h){const[id,f]=h.split('/');ficha(id,f)}else lista()}
 addEventListener('hashchange',ruta);ruta();
 })();
