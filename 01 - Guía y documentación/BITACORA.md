@@ -4629,3 +4629,20 @@ ode --check.
 
 ### Lo que hice
 - Integré en `main` la rama de auditoría aprobada (avance directo a bdc6028), sin cambios del motor ni gasto de créditos.
+
+
+## 2026-12-02 — Codex (sesión: coordinación del desarrollo)
+
+### Lo que pidió el usuario
+- «Quiero que me ayudes a desarrollar el juego». Comparte el plan de conservar los personajes y revisar ataques, formas y animaciones uno por uno, trabajar los mapas empezando por Kame House, e incorporar personajes nuevos después; corregir experiencia, mejoras y dificultad. También plantea una herramienta privada para valorar animaciones.
+
+### Lo que hice
+- Consulté la rama main por GitHub: README, AGENTS, estado, prioridades, bitácora, revisión del 27 nov., pruebas y plan de producción de animaciones del 29 nov.
+- Detecté que ya existe el panel de producción de la Dex con valoraciones y exportación JSON; no sincroniza comentarios automáticamente ni es una web privada con almacenamiento compartido.
+- Propongo una primera prueba vertical con un personaje piloto y Kame House: revisión de animaciones propias/autorizadas, combate, enemigos y experiencia con objetivos medibles antes de extender las mejoras. Pendiente de confirmación creativa de Josemi.
+
+### A medias / problemas
+- No he modificado el motor, sprites ni otros recursos; no he gastado créditos. No he jugado ni verificado visualmente esta versión en esta sesión. El material localizado por otras IAs requiere comprobar su autorización antes de utilizarlo o adaptarlo.
+
+### Siguiente paso recomendado
+- Acordar si empezamos por la revisión de un personaje piloto y su combate o por el mapa. Usar el panel existente y las pruebas del repositorio, y trabajar en una rama de cambios concretos con validación antes de integrar.
