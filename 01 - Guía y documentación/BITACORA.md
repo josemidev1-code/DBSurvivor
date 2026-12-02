@@ -4650,3 +4650,6 @@ ode --check.
 
 ### Siguiente paso
 - Que Josemi valore las animaciones y GIF de los 5 principales. Después, más personajes en tandas y Kame House (escenario, enemigos y jefes coherentes).
+- Petición: «necesito saber las hojas de sprite de Goku que tenemos, quiero verlas». «Lo que quiero con esto es seleccionar de qué sprite cogeremos cada transformación de Goku y sus movimientos y ataques, para hacerlo bien in-game», «y así con todos los personajes».
+- Petición: «me molaría que Goku comenzara con esta pose en la Kame House»: son los fotogramas 65 (guardia, brazos cruzados) y 66 (con el bastón Nyoibo) del pack `215_GOKU BASE,DBS BROLY`. El juego no usa ninguno de los dos. Pendiente: confirmar cuál de los dos quiere e implementarlo.
+- Hojas de Goku: 91 packs en `sprites/` (68 usados por algún personaje del juego) y 4 hojas nuevas en `05 - Sprites nuevos encontrados/`. Página de selección con base de datos (`elecciones/<pack>`, `peticiones/goku`) para que Josemi elija qué pack va en cada forma.
