@@ -4629,3 +4629,16 @@ ode --check.
 
 ### Lo que hice
 - Integré en `main` la rama de auditoría aprobada (avance directo a bdc6028), sin cambios del motor ni gasto de créditos.
+
+## 2026-12-02 — Claude (sesión: plan de trabajo personaje a personaje y mapa a mapa)
+
+### Lo que pidió el usuario
+- Preguntó por el estado actual del juego.
+- «Me gustaría ver todas las animaciones de todos los personajes y poder decirte qué tal me parecen todas».
+- Con Antigravity buscó sprites nuevos «pero al final no sé dónde me los dejo» (están en `05 - Sprites nuevos encontrados/`, sin integrar).
+- Lo que ve «está bastante bien», pero: más variedad de enemigos («aunque haya bastantes me siguen pareciendo los mismos»), revisar animaciones, subir de nivel es muy fácil y las mejoras son muy genéricas y algunas casi no aportan nada.
+- Propone trabajar los personajes más a fondo: conservar todos, pero ir uno por uno viendo sus ataques y transformaciones. Lo mismo con los mapas, poco a poco, empezando por Kame House (escenario, enemigos y cosas), y luego ir haciendo personajes nuevos.
+- Llega un punto en que es imposible sobrevivir: se arreglará más adelante.
+
+### Lo que hice
+- Revisé el estado (9 de 10 comprobaciones en verde; `comprobar_formas` falla a propósito) y se lo resumí.
