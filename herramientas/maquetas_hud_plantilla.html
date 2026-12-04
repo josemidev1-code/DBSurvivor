@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquetas del HUD · DBSurvivor</title>
+<style>
+@font-face{font-family:"Press Start 2P";src:url("{{FUENTE}}") format("woff2");font-display:block}
+:root{
+  --fondo:#070a1c; --panel:#0c1130; --borde:#f97316; --borde2:#3b4a9c; --tinta:#e8ecff; --tenue:#9db4f5;
+  --oro:#ffd23f; --vida:#22c55e; --vidaOsc:#15803d; --vidaCl:#86efac; --rojo:#ef4444; --ki:#38bdf8;
+  --z:2;
+}
+*{box-sizing:border-box}
+html{background:var(--fondo);color:var(--tinta);color-scheme:dark}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 24px 64px}
+::selection{background:var(--borde);color:#140700}
+.px{font-family:"Press Start 2P",monospace;font-size:8px;line-height:8px;letter-spacing:0;-webkit-font-smoothing:none;font-smooth:never}
+main{max-width:1000px;margin:0 auto}
+h1{font-family:"Press Start 2P",monospace;font-size:20px;line-height:1.4;margin:0 0 12px;color:var(--oro)}
+h2{font-family:"Press Start 2P",monospace;font-size:14px;line-height:1.4;margin:0 0 8px;color:#fff}
+p{margin:0 0 12px;max-width:68ch;color:#c9d3f5}
+.intro{margin-bottom:24px}
+
+/* Controles */
+.mandos{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin-bottom:24px;background:var(--fondo);border-bottom:2px solid #1d2758}
+.mandos span{font-size:14px;color:var(--tenue);margin-right:4px}
+.mandos button{font:inherit;font-size:14px;color:var(--tinta);background:var(--panel);border:2px solid var(--borde2);padding:6px 12px;cursor:pointer;border-radius:0}
+.mandos button:hover{border-color:var(--tenue)}
+.mandos button[aria-pressed="true"]{border-color:var(--borde);color:#fff;background:#2a1406}
+.mandos button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.mandos .sep{width:2px;height:24px;background:#1d2758;margin:0 4px}
+
+.opcion{margin-bottom:48px}
+.opcion header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.letra{font-family:"Press Start 2P",monospace;font-size:14px;color:#140700;background:var(--borde);padding:6px 8px}
+.marco{width:calc(480px * var(--z));height:calc(270px * var(--z));max-width:100%;overflow:auto;border:2px solid #1d2758;margin:12px 0 12px}
+ul.notas{margin:0;padding-left:20px;max-width:68ch;color:#c9d3f5}
+ul.notas li{margin-bottom:4px}
+
+/* Escena del juego (480x270 lógicos) */
+.escena{position:relative;width:480px;height:270px;zoom:var(--z);image-rendering:pixelated;overflow:hidden;
+  background:url("{{SUELO}}") 0 0/80px 16px repeat}
+.escena img{position:absolute;image-rendering:pixelated}
+.escena .sombra{position:absolute;width:22px;height:5px;background:rgba(0,0,0,.35);border-radius:50%}
+.gema{position:absolute;width:5px;height:5px;background:#38bdf8;transform:rotate(45deg);box-shadow:inset -1px -1px 0 #0369a1,inset 1px 1px 0 #bae6fd}
+.t{color:#fff;text-shadow:1px 0 0 #04060f,-1px 0 0 #04060f,0 1px 0 #04060f,0 -1px 0 #04060f}
+.oro{color:var(--oro)} .tenue{color:var(--tenue)}
+
+/* Piezas comunes */
+.barra{position:absolute;background:#04060f;border:1px solid #04060f}
+.barra i{display:block;height:100%}
+.ranura{position:absolute;width:20px;height:20px;background:#0c1130;border:1px solid #3b4a9c;overflow:hidden}
+.ranura img{position:static;width:18px;height:18px;object-fit:cover}
+.escena .ranura img.rec{position:absolute;width:56px;height:56px;object-fit:none}
+.ranura .recarga{position:absolute;left:0;right:0;top:0;background:rgba(4,6,15,.72)}
+.ranura .tecla{position:absolute;right:1px;bottom:1px;font-size:8px;line-height:8px}
+.ranura.activa{border-color:var(--oro);box-shadow:0 0 0 1px #04060f}
+.cara{position:absolute;overflow:hidden;background:#1d2758;border:1px solid #04060f}
+.cara img{position:absolute}
+.oculto{display:none!important}
+
+/* --- Opción A: franja mínima --- */
+.A .xp{position:absolute;left:0;top:0;width:480px;height:2px;background:#04060f}
+.A .xp i{display:block;height:2px;background:var(--oro)}
+.A .placa{position:absolute;background:rgba(4,6,15,.62)}
+.A .pildora{position:absolute;left:50%;transform:translateX(-50%);top:24px;padding:3px 6px;background:rgba(4,6,15,.75);border:1px solid #f59e0b;white-space:nowrap}
+.A .jefe{position:absolute;left:140px;width:200px;top:24px}
+
+/* --- Opción B: scouter --- */
+.B .panel{position:absolute;background:var(--panel);border:1px solid var(--borde);box-shadow:0 0 0 1px #04060f}
+.B .panel.azul{border-color:var(--borde2)}
+.B .jefe{position:absolute;left:115px;width:250px;top:34px;padding:3px 5px 4px;background:#1f0a14;border:1px solid #dc2626;box-shadow:0 0 0 1px #04060f}
+.B .pildora{position:absolute;left:50%;transform:translateX(-50%);padding:3px 6px;background:var(--panel);border:1px solid #f59e0b;box-shadow:0 0 0 1px #04060f;white-space:nowrap}
+.B .ranura{width:26px;height:26px}
+.B .ranura img{width:24px;height:24px}
+.B .pasiva{position:absolute;width:14px;height:14px;background:var(--panel);border:1px solid #3b4a9c}
+.B .pasiva img{position:static;width:12px;height:12px;object-fit:contain}
+.B .pips{position:absolute;left:0;bottom:-3px;display:flex;gap:1px}
+.B .pips b{width:2px;height:2px;background:#3b4a9c}
+.B .pips b.on{background:var(--oro)}
+</style>
+</head>
+<body>
+<main>
+<h1>Maquetas del HUD</h1>
+<div class="intro">
+<p>Dos propuestas para el HUD de la partida. Las dos usan el tamaño real del juego (la vista mide 480×270 píxeles y se amplía sin suavizar), los sprites del juego y las 4 ranuras de ataque que elegiste. Usa los botones para verlas con jefe, con un evento, transformado o más grandes.</p>
+<p>Hoy el HUD ocupa entre un 19 % y un 38 % de la altura de la pantalla. La A se queda en un 15 %; la B, en un 26 % (y con jefe, un 30 %).</p>
+</div>
+
+<div class="mandos" role="group" aria-label="Opciones de vista">
+  <span>Ver:</span>
+  <button type="button" data-t="jefe" aria-pressed="false">Con jefe</button>
+  <button type="button" data-t="evento" aria-pressed="false">Con evento</button>
+  <button type="button" data-t="ssj" aria-pressed="false">Super Saiyan</button>
+  <i class="sep"></i>
+  <span>Tamaño:</span>
+  <button type="button" data-z="2" aria-pressed="true">×2</button>
+  <button type="button" data-z="3" aria-pressed="false">×3</button>
+</div>
+
+<!-- ================= OPCIÓN A ================= -->
+<section class="opcion">
+  <header><span class="letra">A</span><h2>Franja mínima</h2></header>
+  <div class="marco"><div class="escena A">
+    <!-- mundo -->
+    <div class="sombra" style="left:229px;top:156px"></div>
+    <img class="cuerpo-base" src="{{GOKU}}" style="left:212px;top:107px" alt="">
+    <img class="cuerpo-ssj oculto" src="{{GOKU_SSJ}}" style="left:212px;top:107px" alt="">
+    <img src="{{SAIBA}}" style="left:120px;top:150px" alt=""><img src="{{SAIBA}}" style="left:310px;top:70px;transform:scaleX(-1)" alt="">
+    <img src="{{SAIBA}}" style="left:340px;top:170px;transform:scaleX(-1)" alt=""><img src="{{SAIBA}}" style="left:90px;top:60px" alt="">
+    <img class="v-jefe oculto" src="{{CELL}}" style="left:372px;top:96px;width:84px;height:84px;transform:scaleX(-1)" alt="">
+    <i class="gema" style="left:180px;top:140px"></i><i class="gema" style="left:270px;top:180px"></i><i class="gema" style="left:300px;top:128px"></i>
+
+    <!-- HUD -->
+    <div class="xp"><i style="width:62%"></i></div>
+    <div class="placa" style="left:4px;top:5px;width:120px;height:20px"></div>
+    <div class="cara" style="left:5px;top:6px;width:18px;height:18px">
+      <img class="cuerpo-base" src="{{GOKU}}" style="left:-19px;top:-7px" alt="">
+      <img class="cuerpo-ssj oculto" src="{{GOKU_SSJ}}" style="left:-19px;top:-7px" alt="">
+    </div>
+    <div class="px t" style="position:absolute;left:27px;top:7px"><span class="n-base">GOKU</span><span class="n-ssj oculto">GOKU</span> <span class="oro">NV12</span></div>
+    <div class="barra" style="left:27px;top:17px;width:94px;height:6px"><i style="width:72%;background:var(--vida);box-shadow:inset 0 1px 0 var(--vidaCl),inset 0 -1px 0 var(--vidaOsc)"></i></div>
+
+    <div class="placa" style="right:4px;top:5px;width:148px;height:20px"></div>
+    <div class="px t" style="position:absolute;right:8px;top:7px;text-align:right"><span class="oro">4:27</span>  152KO  <span class="oro">1240Z</span></div>
+    <div style="position:absolute;right:8px;top:16px;display:flex;gap:1px">
+      <img src="{{ESFERA1}}" style="position:static;width:8px;height:8px" alt=""><img src="{{ESFERA2}}" style="position:static;width:8px;height:8px" alt=""><img src="{{ESFERA3}}" style="position:static;width:8px;height:8px" alt="">
+      <i style="width:8px;height:8px;background:#1a1f3e;border:2px solid #04060f"></i><i style="width:8px;height:8px;background:#1a1f3e;border:2px solid #04060f"></i><i style="width:8px;height:8px;background:#1a1f3e;border:2px solid #04060f"></i><i style="width:8px;height:8px;background:#1a1f3e;border:2px solid #04060f"></i>
+    </div>
+
+    <div class="jefe v-jefe oculto">
+      <div class="px t" style="text-align:center">CELL</div>
+      <div class="barra" style="left:0;top:10px;width:200px;height:4px"><i style="width:58%;background:var(--rojo)"></i></div>
+    </div>
+    <div class="pildora px v-evento oculto" style="color:var(--oro)">RETO DE KAIO 12/30 · 18s</div>
+
+    <!-- bandeja -->
+    <div class="placa" style="left:156px;bottom:3px;width:168px;height:24px"></div>
+    <div class="ranura activa" style="left:159px;bottom:5px"><img class="rec" src="{{KAME}}" style="left:-17px;top:-10px" alt=""><span class="tecla px t">1</span></div>
+    <div class="ranura" style="left:181px;bottom:5px"><img src="{{MELEE}}" alt=""><span class="recarga" style="height:40%"></span><span class="tecla px t">2</span></div>
+    <div class="ranura" style="left:203px;bottom:5px"><img src="{{AURA}}" alt=""><span class="recarga" style="height:85%"></span><span class="tecla px t">3</span></div>
+    <div class="ranura" style="left:225px;bottom:5px"><img class="rec" src="{{GENKI}}" style="left:-18px;top:-2px" alt=""><span class="recarga" style="height:100%"></span><span class="tecla px t">4</span></div>
+    <div style="position:absolute;left:251px;bottom:7px;display:flex;gap:2px">
+      <img src="{{PESAS}}" style="position:static;width:16px;height:16px" alt=""><img src="{{ARMADURA}}" style="position:static;width:16px;height:16px" alt=""><img src="{{KINTON}}" style="position:static;width:16px;height:16px" alt=""><img src="{{SCOUTER}}" style="position:static;width:16px;height:16px" alt="">
+    </div>
+  </div></div>
+  <ul class="notas">
+    <li>Al estilo de PokéSurvivor: la experiencia es una raya de 2 px en el borde de arriba y todo lo demás cabe en una franja de 20 px.</li>
+    <li>Arriba a la izquierda: cara, nombre, nivel y vida en verde. Arriba a la derecha: tiempo, K.O., zeni y esferas en una línea.</li>
+    <li>Abajo: las 4 técnicas (la activa con borde dorado; la parte oscura es lo que le falta para recargar) y las mejoras pasivas sin marco.</li>
+    <li>Jefe y eventos usan una sola línea fina en el centro de arriba. Deja casi toda la pantalla para jugar, pero se ve menos «Dragon Ball».</li>
+  </ul>
+</section>
+
+<!-- ================= OPCIÓN B ================= -->
+<section class="opcion">
+  <header><span class="letra">B</span><h2>Scouter</h2></header>
+  <div class="marco"><div class="escena B">
+    <div class="sombra" style="left:229px;top:156px"></div>
+    <img class="cuerpo-base" src="{{GOKU}}" style="left:212px;top:107px" alt="">
+    <img class="cuerpo-ssj oculto" src="{{GOKU_SSJ}}" style="left:212px;top:107px" alt="">
+    <img src="{{SAIBA}}" style="left:120px;top:150px" alt=""><img src="{{SAIBA}}" style="left:310px;top:70px;transform:scaleX(-1)" alt="">
+    <img src="{{SAIBA}}" style="left:340px;top:170px;transform:scaleX(-1)" alt=""><img src="{{SAIBA}}" style="left:90px;top:60px" alt="">
+    <img class="v-jefe oculto" src="{{CELL}}" style="left:372px;top:96px;width:84px;height:84px;transform:scaleX(-1)" alt="">
+    <i class="gema" style="left:180px;top:140px"></i><i class="gema" style="left:270px;top:180px"></i><i class="gema" style="left:300px;top:128px"></i>
+
+    <!-- Ficha: busto, nombre, nivel, vida, experiencia -->
+    <div class="panel" style="left:4px;top:4px;width:150px;height:38px"></div>
+    <div class="cara" style="left:7px;top:7px;width:32px;height:32px;border-color:#f97316">
+      <img class="cuerpo-base" src="{{GOKU}}" style="left:-12px;top:-2px" alt="">
+      <img class="cuerpo-ssj oculto" src="{{GOKU_SSJ}}" style="left:-12px;top:-2px" alt="">
+    </div>
+    <div class="px t" style="position:absolute;left:43px;top:8px"><span class="n-base">GOKU</span><span class="n-ssj oculto">GOKU SSJ</span></div>
+    <div class="px t oro" style="position:absolute;right:330px;top:8px">NV12</div>
+    <div class="barra" style="left:43px;top:18px;width:107px;height:10px"><i style="width:72%;background:var(--vida);box-shadow:inset 0 2px 0 var(--vidaCl),inset 0 -2px 0 var(--vidaOsc)"></i></div>
+    <div class="px t" style="position:absolute;left:43px;top:19px;width:107px;text-align:center">245/340</div>
+    <div class="barra" style="left:43px;top:32px;width:107px;height:5px"><i style="width:62%;background:var(--oro);box-shadow:inset 0 -1px 0 #d97706"></i></div>
+
+    <!-- Reloj y esferas -->
+    <div class="panel" style="left:196px;top:-1px;width:88px;height:31px;border-color:#f59e0b"></div>
+    <div class="px oro" style="position:absolute;left:196px;top:4px;width:88px;text-align:center;font-size:16px;line-height:16px">4:27</div>
+    <div style="position:absolute;left:201px;top:20px;display:flex;gap:2px">
+      <img src="{{ESFERA1}}" style="position:static;width:10px;height:10px" alt=""><img src="{{ESFERA2}}" style="position:static;width:10px;height:10px" alt=""><img src="{{ESFERA3}}" style="position:static;width:10px;height:10px" alt="">
+      <i style="width:10px;height:10px;background:#1a1f3e;border:3px solid #04060f"></i><i style="width:10px;height:10px;background:#1a1f3e;border:3px solid #04060f"></i><i style="width:10px;height:10px;background:#1a1f3e;border:3px solid #04060f"></i><i style="width:10px;height:10px;background:#1a1f3e;border:3px solid #04060f"></i>
+    </div>
+
+    <!-- K.O. y zeni -->
+    <div class="panel azul" style="right:4px;top:4px;width:96px;height:26px"></div>
+    <div class="px t" style="position:absolute;right:8px;top:8px;text-align:right">152 KO</div>
+    <div class="px oro t" style="position:absolute;right:8px;top:19px;text-align:right">1240 Z</div>
+
+    <div class="jefe v-jefe oculto">
+      <div class="px" style="text-align:center;color:#fecaca">CELL IMPERFECTO</div>
+      <div class="barra" style="position:relative;margin-top:3px;width:240px;height:6px"><i style="width:58%;background:var(--rojo);box-shadow:inset 0 1px 0 #fca5a5"></i></div>
+    </div>
+    <div class="pildora px v-evento oculto" style="top:48px;color:var(--oro)">RETO DE KAIO 12/30 · 18s</div>
+
+    <!-- Técnicas -->
+    <div class="px t oro" style="position:absolute;left:180px;width:120px;bottom:38px;text-align:center">KAMEHAMEHA</div>
+    <div class="panel" style="left:182px;bottom:3px;width:116px;height:32px"></div>
+    <div class="ranura activa" style="left:185px;bottom:6px"><img class="rec" src="{{KAME}}" style="left:-13px;top:-8px" alt=""><span class="tecla px t">1</span></div>
+    <div class="ranura" style="left:213px;bottom:6px"><img src="{{MELEE}}" alt=""><span class="recarga" style="height:40%"></span><span class="tecla px t">2</span></div>
+    <div class="ranura" style="left:241px;bottom:6px"><img src="{{AURA}}" alt=""><span class="recarga" style="height:85%"></span><span class="tecla px t">3</span></div>
+    <div class="ranura" style="left:269px;bottom:6px"><img class="rec" src="{{GENKI}}" style="left:-15px;top:0" alt=""><span class="recarga" style="height:100%"></span><span class="tecla px t">4</span></div>
+
+    <!-- Pasivas -->
+    <div class="pasiva" style="right:62px;bottom:8px"><img src="{{PESAS}}" alt=""><span class="pips"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span></div>
+    <div class="pasiva" style="right:44px;bottom:8px"><img src="{{ARMADURA}}" alt=""><span class="pips"><b class="on"></b><b class="on"></b><b></b><b></b></span></div>
+    <div class="pasiva" style="right:26px;bottom:8px"><img src="{{KINTON}}" alt=""><span class="pips"><b class="on"></b><b></b><b></b><b></b></span></div>
+    <div class="pasiva" style="right:8px;bottom:8px"><img src="{{SCOUTER}}" alt=""><span class="pips"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></div>
+  </div></div>
+  <ul class="notas">
+    <li>Sigue el estilo actual del juego (paneles azul marino con borde naranja), pero más pequeño y nítido.</li>
+    <li>Arriba a la izquierda: busto de 32 px que cambia al transformarte (pulsa «Super Saiyan»), vida en verde con número y experiencia en dorado.</li>
+    <li>Arriba en el centro: tiempo grande y las 7 esferas. Arriba a la derecha: K.O. y zeni.</li>
+    <li>Abajo: el nombre de la técnica activa y sus 4 ranuras con tecla; a la derecha, las mejoras pasivas con puntos de nivel.</li>
+    <li>Se lee de un vistazo y parece más Dragon Ball, a cambio de ocupar algo más de pantalla.</li>
+  </ul>
+</section>
+
+<p>Cuando elijas, la programo en el juego con las fuentes incrustadas (sin depender de internet), el retrato sin suavizado y medidas en píxeles enteros para que se vea nítida.</p>
+</main>
+<script>
+const estado={jefe:false,evento:false,ssj:false};
+function pintar(){
+  document.querySelectorAll('.v-jefe').forEach(e=>e.classList.toggle('oculto',!estado.jefe));
+  document.querySelectorAll('.v-evento').forEach(e=>e.classList.toggle('oculto',!estado.evento));
+  document.querySelectorAll('.cuerpo-base,.n-base').forEach(e=>e.classList.toggle('oculto',estado.ssj));
+  document.querySelectorAll('.cuerpo-ssj,.n-ssj').forEach(e=>e.classList.toggle('oculto',!estado.ssj));
+  // Con evento y jefe a la vez, el aviso baja bajo la barra del jefe
+  document.querySelectorAll('.A .pildora').forEach(e=>e.style.top=estado.jefe?'42px':'24px');
+  document.querySelectorAll('.B .pildora').forEach(e=>e.style.top=estado.jefe?'56px':'36px');
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.t;estado[k]=!estado[k];b.setAttribute('aria-pressed',estado[k]);pintar()}));
+document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.style.setProperty('--z',b.dataset.z);
+  document.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+pintar();
+</script>
+</body>
+</html>

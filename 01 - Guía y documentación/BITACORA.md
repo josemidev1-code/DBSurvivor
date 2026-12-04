@@ -4670,3 +4670,8 @@ ode --check.
   11. **Mejoras permanentes:** con techo (nivel máximo y coste creciente).
   12. **Jefes en los 12 huecos con élite:** que Claude proponga un jefe de su saga para cada hueco (solo con sprites) y Josemi lo revisa.
   13. **Música:** música libre con licencia y aire Dragon Ball; Claude busca opciones para que las escuche.
+- Maquetas del HUD en `01 - Guía y documentación/Maquetas HUD.html` (doble clic, sin conexión): **A · Franja mínima** (estilo PokéSurvivor, 15 % del alto) y **B · Scouter** (paneles actuales en pequeño, busto que cambia con la forma, 26 %). Las dos con 4 ranuras y botones para ver jefe, evento, Super Saiyan y tamaño ×2/×3. Se generan con `python3 herramientas/generar_maquetas_hud.py` desde `herramientas/maquetas_hud_plantilla.html`; fuente Press Start 2P (licencia OFL) en `herramientas/fuentes/`. No se ha tocado el juego.
+- En el Mac no hay `python` (solo `python3`) y no se pudo lanzar el servidor local; la maqueta se revisó abriéndola como archivo.
+
+### Siguiente paso recomendado
+- Que Josemi elija A o B; después, propuesta de jefes para los 12 huecos con élite y opciones de música. Empezar por Goku: solo él desbloqueado al principio y revisar sus animaciones.
