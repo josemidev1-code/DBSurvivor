@@ -3750,6 +3750,9 @@ const ET={
  brolyssj4B:{n:'BROLY SSJ4',boss:1,ai:'buu'},
 
  kalessjB:{n:'KALE BERSERKER',boss:1,ai:'buu'},
+  // 4 dic. 2026: élites ascendidos a jefe por decisión de Josemi (mismos sprites que su élite)
+  cellimpB:{n:'CELL IMPERFECTO',boss:1,ai:'cell'},cellsemiB:{n:'CELL SEMIPERFECTO',boss:1,ai:'cell'},a18B:{n:'ANDROIDE 18',boss:1,ai:'dash'},
+  blueB:{n:'GENERAL BLUE',boss:1,ai:'dash'},murasakiB:{n:'NINJA MURASAKI',boss:1,ai:'spiral'},dyspoB:{n:'DYSPO',boss:1,ai:'dash'},
 
  frzS2:{n:'Soldado raso',hp:14,spd:36,dmg:6,xp:1,r:6},
 
@@ -3893,21 +3896,21 @@ const NOSPR={}; // Los tipos sin secuencia propia se retiran tras cargar ANIM_SE
 
     R.forEach(p=>MAPS[k].pool.push(p.slice()))}
 
-  const B={namek:['dodoria','zarbon','ginyu','freeza1B','freeza2B','freeza3B','frieza100'],vegetasei:['raditz','saiyanLow','kingvegE','coolerB','ozaruB','freeza1B','frieza100'],yardrat:['recoomeE','ginyu','freeza1B','freeza2B','freeza3B','coolerB','frieza'],
+  const B={namek:['dodoria','zarbon','ginyu','freeza1B','freeza2B','freeza3B','frieza100'],vegetasei:['raditz','saiyanLow','nappa','coolerB','ozaruB','freeza1B','frieza100'],yardrat:['zarbon','ginyu','freeza1B','freeza2B','freeza3B','coolerB','frieza'],
 
-    tierra:['raditz','nappa','vegetaB','reycoldB','mecha','a21B','cell'],redribbon:['blueE','murasakiE','a16B','a19','mecha','a21B','cell'],futuro:['a17B','a18e','a16B','black','blackssjB','zamasuB','rose'],
+    tierra:['raditz','nappa','vegetaB','reycoldB','mecha','a21B','cell'],redribbon:['blueB','a17B','a16B','a19','mecha','a21B','cell'],futuro:['a17B','a18B','a16B','black','blackssjB','zamasuB','rose'],
 
-    kaioshin:['dabura','gomahB','majinv','buuthinB','buugohanB','fatbuu','buu'],infierno:['coolerE','metalcoolerB','garlicB','superbuuB','ozarugB','janemba','buu'],time:['myuuB','babyB','super17B','shadow','moroB','omegaB','billsB'],lookout:['garlicB','turles','piccoloB','cell','fatbuu','buu','billsB'],
+    kaioshin:['dabura','gomahB','majinv','buuthinB','buugohanB','fatbuu','buu'],infierno:['coolerB','metalcoolerB','garlicB','superbuuB','ozarugB','janemba','buu'],time:['myuuB','babyB','super17B','zamasufB','moroB','omegaB','billsB'],lookout:['garlicB','turles','piccoloB','cell','fatbuu','buu','billsB'],
 
-    bills:['vegetaSB','freezaF','golden','toppoB','whisB','gasB','billsB'],poder:['dyspoE','kalessjB','hitB','toppoB','brolyssj4B','golden','jiren'],desierto:['raditz','turles','a16B','broly2B','mecha','cell','janemba'],
+    bills:['vegetaSB','freezaF','golden','toppoB','whisB','gasB','billsB'],poder:['dyspoB','kalessjB','hitB','toppoB','brolyssj4B','golden','jiren'],desierto:['raditz','turles','a16B','broly2B','mecha','cell','janemba'],
 
     pradera:['raditz','turles','slugB','vegetaB','broly3B','frieza','cell'],bosque:['raditz','ozaruB','a16B','piccoloB','cell','turles','brolyB'],
 
     kame:['raditz','turles','freeza2B','a16B','cell','frieza','golden'],paoz:['raditz','turles','vegetaB','piccoloB','frieza','cell','buu'],kaio:['turles','raditz','piccoloB','vegetaB','frieza100','cell','buu'],
 
-    budokai:['piccoloB','vegetaB','majinv','fatbuu','buu','cell','jiren'],musculo:['blueE','murasakiE','a16B','turles','mecha','cell','a21B'],capsule:['a16B','a19','frieza','cell','trunksB','black','rose'],
+    budokai:['piccoloB','vegetaB','majinv','fatbuu','buu','cell','jiren'],musculo:['murasakiB','blueB','a16B','turles','mecha','cell','a21B'],capsule:['a16B','a19','frieza','cell','trunksB','black','rose'],
 
-    arena:['cellimpE','cellsemiE','cell','dabura','fatbuu','superbuuB','buu'],volcan:['freeza2B','freeza1B','ginyu','coolerB','frieza100','golden','brolyB']};
+    arena:['cellimpB','cellsemiB','cell','dabura','fatbuu','superbuuB','buu'],volcan:['freeza2B','freeza1B','ginyu','coolerB','frieza100','golden','brolyB']};
 
   for(const k in B)if(MAPS[k])MAPS[k].bosses=B[k].map(f);
 
@@ -4741,6 +4744,7 @@ const BBEAM={frieza:['RAYO MORTAL',['#a0207a','#ff6ad0','#ffffff'],8],golden:['R
   garlicB:['¡ZONA MUERTA!',['#0f172a','#6366f1','#ffffff'],22],reycoldB:['¡CORTE REAL DEVASTADOR!',['#991b1b','#fca5a5','#ffffff'],16],dodoria:['¡MAXIMUM BUSTER!',['#ea580c','#fed7aa','#ffffff'],14],
 
   zarbon:['¡MONSTER BLASTER!',['#7c3aed','#c084fc','#ffffff'],12],ginyu:['¡MILKY CANNON!',['#9333ea','#f0abfc','#ffffff'],16],buu:['¡VANISH BALL!',['#a02a78','#ff8ad0','#ffffff'],18]};
+Object.assign(BBEAM,{cellimpB:BBEAM.cellimpE,cellsemiB:BBEAM.cellsemiE});
 
 function bossBeam(e,dt){const B=BBEAM[e.type];if(!B)return false;e.bT=(e.bT===undefined?5:e.bT)-dt;
 
@@ -7928,6 +7932,7 @@ for(const k in MAPS){const M=MAPS[k],saga=WSAGA[k]||'tierra';M.pool.push([90,'zo
 
   if(saga==='buu'&&!M.pool.some(p=>p[1]==='majin'))M.pool.push([30,'majin',5])}
 
+Object.assign(ENEMIGO_HEROE,{cellimpB:['cell',0],cellsemiB:['cell',1],a18B:['a18',0],blueB:['e_blue',0],murasakiB:['e_murasaki',0],dyspoB:['dyspo',0]});if(ET.dyspoE&&ET.dyspoB)ET.dyspoB.col=ET.dyspoE.col;
 for(const id in ENEMIGO_HEROE){const [h,f]=ENEMIGO_HEROE[id];if(ET[id]&&SCPACK.h[h]&&SCPACK.h[h][f]){ET[id].hero=[h,f];delete SCPACK.e[id]}}
 
 // También los jefes que ya declaraban hero deben saltarse la tira antigua.
