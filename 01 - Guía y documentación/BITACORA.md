@@ -4646,3 +4646,27 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Acordar si empezamos por la revisión de un personaje piloto y su combate o por el mapa. Usar el panel existente y las pruebas del repositorio, y trabajar en una rama de cambios concretos con validación antes de integrar.
+
+
+## 2026-12-04 — Claude (sesión: clonado en Mac y 13 preguntas)
+
+### Lo que pidió el usuario
+- «Clona este repositorio en la carpeta… vamos a trabajar con Dragon Ball Survivor».
+- Elige empezar por «Las 13 preguntas» de `REVISION_2026-11-27.md` §6.2.
+
+### Lo que hice
+- Clonado el repositorio en el Mac de Josemi (`~/Desktop/DBSurvivor`), rama `main` al día.
+- Hechas las 13 preguntas de §6.2. **Decisiones de Josemi (4 dic.):**
+  1. **Ranuras:** opción B, 4 ranuras con recargas cortas (2-3 s) y menos daño por disparo, como PokéSurvivor.
+  2. **Cuerpo a cuerpo:** contra élites y jefes. Sin invulnerabilidad encadenada; menos daño recibido durante el combo, +30-50 % de daño a élites y jefes y algo de robo de vida. El ki, mejor contra grupos.
+  3. **Fusión:** rehacerla como «técnica combinada» que lanza las dos técnicas a la vez con efecto propio.
+  4. **Formas:** se empieza en base. Con sus palabras: «la transformación es al nivel 20 y por ejemplo si es super saiyan 3 al nivel 40, cuanto más nivel mejor transformación si tu personaje la soporta, y si tienes solo una es al nivel 30».
+  5. **Plantel:** «vamos a empezar con pocos personajes, yo pondría que comiences con Goku y ya después vas desbloqueando, así vamos a trabajar ahora las animaciones de Goku y cuando acabemos con Goku vamos a los siguientes y poco a poco lo tendremos».
+  6. **Dificultades:** bloquear de nuevo (ganar en una abre la siguiente).
+  7. **Duración:** 15 minutos y 5 jefes (uno cada 3 min).
+  8. **HUD:** quiere ver ya las dos maquetas.
+  9. **Retrato:** los bustos valen y el retrato cambia con la forma elegida.
+  10. **Nombres:** «Sala de entrenamiento» (mejoras), «Cápsulas de Bulma» (gachapón), «Shenron» (dragón).
+  11. **Mejoras permanentes:** con techo (nivel máximo y coste creciente).
+  12. **Jefes en los 12 huecos con élite:** que Claude proponga un jefe de su saga para cada hueco (solo con sprites) y Josemi lo revisa.
+  13. **Música:** música libre con licencia y aire Dragon Ball; Claude busca opciones para que las escuche.
