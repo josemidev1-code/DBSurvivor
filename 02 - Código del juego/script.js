@@ -6609,7 +6609,13 @@ const SOLID_DEF={
 SOLID_DEF.casaNamekAldea=[12,4,4,2];
 const SOLID_BY=new Map(),solidMemo=new Map(),solidNearM=new Map();let solidMap='',solidIX=0,solidIY=0,solidIsland=0;
 
-function solidInit(){if(SOLID_BY.size)return;for(const k in SOLID_DEF)if(SOLID_DEF[k]&&DECOR[k])SOLID_BY.set(DECOR[k],SOLID_DEF[k])}
+function solidInit(){
+  if(SOLID_BY.size)return;
+  for(const k in SOLID_DEF)if(SOLID_DEF[k]&&DECOR[k])SOLID_BY.set(DECOR[k],SOLID_DEF[k]);
+  // En Paoz solo la base de madera del árbol 32×32 abarca 22 px. El dibujo de reserva tiene un tronco estrecho.
+  const arbol=DECOR.ftree;
+  if(arbol&&arbol.width===32&&arbol.height===32)SOLID_BY.set(arbol,[10,3,1])
+}
 
 function solidReset(){solidMemo.clear();solidNearM.clear();solidMap='';solidIsland=0}
 

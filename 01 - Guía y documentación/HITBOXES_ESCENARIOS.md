@@ -19,3 +19,9 @@ Desde la raíz, en Windows con Edge instalado, ejecuta `node herramientas/compro
 - Ocho recorridos con eventos táctiles nativos simulados en el navegador (dos lados por mapa): se empujó el joystick hacia el obstáculo y se retrocedió. No es una prueba en un teléfono físico.
 - 34 gemas/objetos soltados dentro de estas huellas se recolocaron y pudieron recogerse. En los cuatro mapas se entró y salió del portal de jefe. La prueba de Tenkaichi cubre además las 168 casillas de grada.
 - 24 mapas: cero apariciones iniciales dentro de un sólido; los 192 destinos de la muestra de travesía siguen siendo alcanzables. Los escenarios no se han inspeccionado a mano objeto por objeto. No se garantiza cada región del mundo infinito.
+
+### Monte Paoz: raíces del árbol de copa ancha
+
+El árbol pixelado de 32 × 32 cargaba la huella estrecha del dibujo provisional: se podía pasar por los dos laterales del tronco marrón andando en vertical. Solo esa imagen usa ahora 10 px de semiancho en el pie (antes 4); la altura, la copa transitable y el árbol de reserva de 22 × 26 no cambian.
+
+Prueba comparada en Chromium: `python herramientas/pruebas/paoz_raices.py` (opcional: `BROWSER_BIN` o `--gif salida.gif`; Playwright y, para el GIF, Pillow 10.1+). Abre la portada y selecciona Monte Paoz por su tarjeta. El test compara el jugador a pie con el código público anterior en el árbol de la casilla (−3, −10): ocho cruces indebidos antes, ocho paradas y dos rodeos completos ahora. Comprueba además el recorrido seco de Paoz en 617 pasos, dos premios recuperables y, en una muestra de 53 × 53 casillas en cada uno de cuatro mapas, 51 árboles de copa ancha actualizados frente a 412 huellas de otros objetos que no cambian. El GIF recorta dos partidas con los mismos gestos táctiles simulados, sin oleadas ni técnicas automáticas; no es una prueba en móvil físico.
