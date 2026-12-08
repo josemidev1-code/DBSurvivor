@@ -6336,6 +6336,7 @@ const BOSS_ARENAS=[{map:'kame',name:'KAME HOUSE',landmark:'kamehouse'},
 
 function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=Math.hypot(mx+0.5,my+0.5);
 
+ if(I.poderDyspo)return window.RecintoDyspo.decor(mx,my,DECOR);
  if(I.jardinMurasaki)return window.JardinMurasaki.decor(mx,my,DECOR);
  if(I.tierraNappa){
    // Solo recursos ya presentes en WORLD.tierra. Nada de columnas de torneo en la meseta seca.
@@ -6375,7 +6376,8 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const namekDodoria=S.map==='namek'&&id==='dodoria'&&S.bossIdx===1&&!S.endless;
   const namekZarbon=S.map==='namek'&&id==='zarbon'&&S.bossIdx===2&&!S.endless;
   const tierraNappa=S.map==='tierra'&&id==='nappa'&&S.bossIdx===2&&!S.endless;
-  const arena=esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const poderDyspo=window.RecintoDyspo.encuentro(S.map,id,S.bossIdx,S.endless);
+  const arena=poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6394,6 +6396,7 @@ function islandTick(){const I=S.isl;if(!I)return;
     enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5}}
 
 function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Math.floor(cam.y),wf=Math.floor(time*3)%4,th=isTheme();
+ if(I.poderDyspo){window.RecintoDyspo.draw(ctx,I,cx,cy,VW,VH,time,T,TILES,DECOR,groundTile,drawLivingDecor);return}
  if(I.jardinMurasaki){window.JardinMurasaki.draw(ctx,I,cx,cy,VW,VH,time,DECOR,drawLivingDecor);return}
 
   const tx0=Math.floor(cx/T)-1,ty0=Math.floor(cy/T)-1,tx1=Math.floor((cx+VW)/T)+1,ty1=Math.floor((cy+VH)/T)+1,ax=I.x/T,ay=I.y/T;
@@ -6616,8 +6619,8 @@ function solidNear(px,py){const key=(px+65536)*131072+(py+65536);let a=solidNear
 function hitsFoot(q,x,y,r){const dx=x-q.x,dy=y-q.y;
   if(q.round){const a=Math.max(0,Math.abs(dx)-(q.rx-q.round)),b=Math.max(0,Math.abs(dy)-(q.ry-q.round)),c=q.round+r;return a*a+b*b<c*c}
   const rx=q.rx+r,ry=q.ry+r;return dx*dx/(rx*rx)+dy*dy/(ry*ry)<1}
-function solidHit(x,y,r=0){solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++)if(hitsFoot(a[i],x,y,r))return true;return false}
-function solidResolve(o,r=0){solidSync();let hit=0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));
+function solidHit(x,y,r=0){if(S?.isl?.poderDyspo&&window.RecintoDyspo.fuera(x,y,r,S.isl))return true;solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++)if(hitsFoot(a[i],x,y,r))return true;return false}
+function solidResolve(o,r=0){solidSync();let hit=S?.isl?.poderDyspo?window.RecintoDyspo.devolver(o,r,S.isl):0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));
   for(let i=0;i<a.length;i++){const q=a[i],dx=o.x-q.x,dy=o.y-q.y;
     if(q.round){const c=q.round+r,ex=Math.max(0,Math.abs(dx)-(q.rx-q.round)),ey=Math.max(0,Math.abs(dy)-(q.ry-q.round)),n2=ex*ex+ey*ey;if(n2>=c*c)continue;
       if(n2>1e-8){const k=(c+.01)/Math.sqrt(n2)-1;o.x+=(dx<0?-1:1)*ex*k;o.y+=(dy<0?-1:1)*ey*k}
