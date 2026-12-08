@@ -2,6 +2,7 @@
 
 const ACC_KEY='animesurvivor-accessibility-v1';
 
+const MEDIA_REDUCIDA=window.matchMedia('(prefers-reduced-motion: reduce)');
 const ACC_CFG=(()=>{
 
   try{
@@ -7465,7 +7466,7 @@ function render(time){
 
   cam.x=ox;cam.y=oy;
 
-  {const lo=P.hp/stats().maxhp;if(lo<0.3&&state==='play'){const a=(0.3-lo)/0.3*(0.35+0.25*Math.sin(time*8));ctx.fillStyle=`rgba(200,20,30,${a.toFixed(3)})`;ctx.fillRect(0,0,VW,4);ctx.fillRect(0,VH-4,VW,4);ctx.fillRect(0,0,4,VH);ctx.fillRect(VW-4,0,4,VH);ctx.fillStyle=`rgba(200,20,30,${(a*0.5).toFixed(3)})`;ctx.fillRect(4,4,VW-8,3);ctx.fillRect(4,VH-7,VW-8,3);ctx.fillRect(4,4,3,VH-8);ctx.fillRect(VW-7,4,3,VH-8)}}
+  {const lo=P.hp/stats().maxhp;if(lo<0.3&&state==='play'){const a=ACC_CFG.photosens||MEDIA_REDUCIDA.matches?0.25:(0.3-lo)/0.3*(0.35+0.25*Math.sin(time*8));ctx.fillStyle=`rgba(200,20,30,${a.toFixed(3)})`;ctx.fillRect(0,0,VW,4);ctx.fillRect(0,VH-4,VW,4);ctx.fillRect(0,0,4,VH);ctx.fillRect(VW-4,0,4,VH);ctx.fillStyle=`rgba(200,20,30,${(a*0.5).toFixed(3)})`;ctx.fillRect(4,4,VW-8,3);ctx.fillRect(4,VH-7,VW-8,3);ctx.fillRect(4,4,3,VH-8);ctx.fillRect(VW-7,4,3,VH-8)}}
 
   // clima del escenario con pixelfx (efectos_pixelfx.js), encima del mundo y debajo del HUD
   {const c=CLIMA[MAPK];if(c&&window.PFX&&PFX.clima)PFX.clima(ctx,c[0],c[1],cam.x,cam.y,time,VW,VH,c[2]||1)}
@@ -7532,7 +7533,8 @@ function hud(time){
   const fHp=clamp(P.hp/ps.maxhp,0,1);
   HUDST.hp=HUDST.hp>fHp?Math.max(fHp,HUDST.hp-0.006):fHp;
   // poca vida: viñeta roja que late en los bordes, sin tapar el centro
-  if(fHp<0.3){const a=(0.16+0.1*Math.sin(time*6))*(1.25-fHp*2.5);for(let i=0;i<4;i++){const d=i*4+2,c='rgba(239,68,68,'+(a*(1-i/4)).toFixed(3)+')';hudR(i*4,i*4,HW-i*8,4,c);hudR(i*4,HH-d-2,HW-i*8,4,c);hudR(i*4,i*4+4,4,HH-i*8-8,c);hudR(HW-d-2,i*4+4,4,HH-i*8-8,c)}}
+  const calm=ACC_CFG.photosens||MEDIA_REDUCIDA.matches;
+  if(fHp<0.3&&!calm){const a=(0.16+0.1*Math.sin(time*6))*(1.25-fHp*2.5);for(let i=0;i<4;i++){const d=i*4+2,c='rgba(239,68,68,'+(a*(1-i/4)).toFixed(3)+')';hudR(i*4,i*4,HW-i*8,4,c);hudR(i*4,HH-d-2,HW-i*8,4,c);hudR(i*4,i*4+4,4,HH-i*8-8,c);hudR(HW-d-2,i*4+4,4,HH-i*8-8,c)}}
 
   // Arriba a la izquierda: retrato, nombre, nivel, vida y experiencia
   {const H=HEROES[S.hid],fo=P.form>0?H.forms[P.form]:'',cw=mini?HW-12:Math.min(176,Math.max(120,Math.floor(HW/2-68))),x=6,y=5,w=cw,h=38;
@@ -7543,7 +7545,7 @@ function hud(time){
     let nm=fo&&(H.name.length+fo.length+1)<=room?H.name+' '+fo:(fo&&fo.length<=room?fo:H.name);
     text(hudCut(nm.toUpperCase(),room),bx,y+4,'#ffffff',8,'left');
     text(lv,bx+bw,y+4,'#ffd23f',8,'right');
-    const low=fHp<0.25,mid=fHp<0.5,c=low?((time*6|0)%2?'#ef4444':'#fb7185'):mid?'#f59e0b':'#22c55e',hi=low?'#fecaca':mid?'#fde68a':'#86efac',lo=low?'#991b1b':mid?'#b45309':'#15803d';
+    const low=fHp<0.25,mid=fHp<0.5,c=low?(calm?'#ef4444':(time*6|0)%2?'#ef4444':'#fb7185'):mid?'#f59e0b':'#22c55e',hi=low?'#fecaca':mid?'#fde68a':'#86efac',lo=low?'#991b1b':mid?'#b45309':'#15803d';
     hudBar(bx,y+15,bw,10,fHp,c,hi,lo,HUDST.hp);
     text(Math.ceil(Math.max(0,P.hp))+'/'+ps.maxhp,bx+bw/2,y+16,'#ffffff',8);
     hudBar(bx,y+29,bw,4,P.xp/P.need,'#ffd23f','#fff3c4','#d97706',0,0)}
