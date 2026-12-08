@@ -4230,7 +4230,9 @@ function hurt(e,dmg,kx=0,ky=0){
 
   if(texts.length<70)texts.push({x:e.x+rnd(-3,3),y:e.y-e.h*0.8,v:Math.round(dmg),t:0.6,c:crit?'#ffd23f':'#ffffff'});
 
-  sfx('hit');if(fxs.length<40&&Math.random()<0.45)fx(e.x+rnd(-3,3),e.y-e.h*0.5+rnd(-3,3),'spark',crit?'#ffd23f':'#bfe6ff',0.16);
+  sfx('hit');const pix=window.DBS_PIXELFX;
+  const handled=pix&&pix.hit(S,e.x,e.y-e.h*.5,(kx||e.x-P.x)<0,ACC_CFG.photosens);
+  if(!handled&&fxs.length<40&&Math.random()<0.45)fx(e.x+rnd(-3,3),e.y-e.h*0.5+rnd(-3,3),'spark',crit?'#ffd23f':'#bfe6ff',0.16);
 
   if(e.hp<=0)kill(e)}
 
@@ -7165,8 +7167,11 @@ function render(time){
 
   // gems
 
+  const localFx=window.DBS_PIXELFX;let orbBudget=localFx?localFx.orbLimit:0;
   for(const g of gems){const col=g.v>=20?['#ff4a5a','#ffb0b8']:g.v>=5?['#3ad870','#b0ffc8']:['#3a9aff','#c8ecff'];const x=X(g.x),y=Y(g.y)+((time*4+g.x)%2<1?0:-1);
 
+    if(x < -12||y < -10||x > VW+12||y > VH+10)continue;
+    if(orbBudget>0&&localFx.drawOrb(ctx,x,y,g.v,time+(g.x+g.y)*.017,ACC_CFG.photosens)){orbBudget--;continue}
     ctx.fillStyle=OUTL;ctx.fillRect(x-2,y-3,5,7);ctx.fillStyle=col[0];ctx.fillRect(x-1,y-2,3,5);ctx.fillStyle=col[1];ctx.fillRect(x-1,y-2,1,2)}
 
   for(const k of pickups){const x=X(k.x),y=Y(k.y);shadow(x,y+1,k.k==='chest'?18:10);
@@ -7330,6 +7335,7 @@ function render(time){
   for(const f of fxRg){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);ctx.globalAlpha=1-k*0.8;ring(x,y,Math.round(f.rad*(0.25+0.75*k)),f.col[0],2);ring(x,y,Math.round(f.rad*(0.15+0.7*k)),f.col[1],1);ctx.globalAlpha=1}
 
   if(window.PFX)PFX.draw(ctx,X,Y);
+  if(localFx)localFx.drawHits(S,ctx,X,Y,ACC_CFG.photosens);
 
   // projectiles
 

@@ -34,6 +34,7 @@ async function run(){
   await call('Page.reload');await wait(800);await ready();await roster(['goku','piccolo','vegeta']);
   const saved=await ev("JSON.parse(localStorage.getItem('animesurvivor-save'))");
   for(const key of Object.keys(legacy))assert.deepEqual(saved[key],legacy[key],key);
+  if(process.argv.includes('--pixelfx'))await require('./pruebas/pixelfx_edge.cjs')(ev);
   if(process.argv.includes('--supervivencia'))await require('./pruebas/supervivencia_edge.cjs')(ev);
   console.log('Partida antigua: conserva copias, seleccion, saldo y fecha de recompensa.');
  }finally{ws?.close();proc.kill();await wait(600);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3,retryDelay:200})}catch{console.warn('Perfil de prueba temporal: '+dir)}}
