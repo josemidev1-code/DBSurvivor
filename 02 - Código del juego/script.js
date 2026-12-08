@@ -7557,7 +7557,12 @@ function hudPill(t,y,col,edge,cx,size=8){const w=t.length*size+12,h=size+6,x=Mat
 function hudCut(t,max){if(t.length<=max)return t;t=t.replace(/\s*\(.*?\)\s*/g,' ').trim();if(t.length<=max)return t;const w=t.split(' ');let o='';for(const x of w){if((o?o.length+1:0)+x.length>max)break;o=o?o+' '+x:x}return o||t.slice(0,Math.max(1,max-1))+'.'}
 function hudLines(value,width,limit){const words=String(value).trim().split(/\s+/),out=[];let line='';for(const w of words){if(line&&(line+' '+w).length>width){out.push(line);line=''}if(w.length>width){if(line){out.push(line);line=''}for(let i=0;i<w.length;i+=width){const frag=w.slice(i,i+width);if(frag.length===width)out.push(frag);else line=frag}}else line+=(line?' ':'')+w}if(line)out.push(line);if(out.length>limit){out.length=limit;out[limit-1]=out[limit-1].slice(0,width-1)+'…'}return out}
 function hudFace(hid,form){const k=hid+':'+form;if(k in HUD_FACE)return HUD_FACE[k];HUD_FACE[k]=null;
-  try{const src=portrait(hid,form);if(src){const im=new Image();im.onload=()=>{const c=mk(26,26),g=c.getContext('2d'),iw=im.naturalWidth,ih=im.naturalHeight,z=Math.min(26/iw,26/ih);g.imageSmoothingEnabled=z<1;if(z<1)g.imageSmoothingQuality='high';const dw=Math.round(iw*z),dh=Math.round(ih*z);g.drawImage(im,(26-dw)>>1,(26-dh)>>1,dw,dh);HUD_FACE[k]=c};im.src=src}}catch(e){}
+  try{const src=portrait(hid,form);if(src){const im=new Image();im.onload=()=>{if(hid==='goku'&&PORTRAIT.goku?.[form]===src){
+    // Recorte nativo: conservar pelo, ojos y barbilla sin remuestrear el sprite dos veces.
+    const iw=im.naturalWidth,ih=im.naturalHeight,n=Math.min(iw,ih),c=mk(n,n),g=c.getContext('2d');
+    const sx=(iw-n)>>1,sy=Math.round((ih-n)*.56);g.imageSmoothingEnabled=false;
+    g.drawImage(im,sx,sy,n,n,0,0,n,n);HUD_FACE[k]=c;return}
+    const c=mk(26,26),g=c.getContext('2d'),iw=im.naturalWidth,ih=im.naturalHeight,z=Math.min(26/iw,26/ih);g.imageSmoothingEnabled=z<1;if(z<1)g.imageSmoothingQuality='high';const dw=Math.round(iw*z),dh=Math.round(ih*z);g.drawImage(im,(26-dw)>>1,(26-dh)>>1,dw,dh);HUD_FACE[k]=c};im.src=src}}catch(e){}
   return null}
 function hudCoin(x,y){hudR(x+1,y,5,7,'#92400e');hudR(x,y+1,7,5,'#92400e');hudR(x+1,y+1,5,5,'#ffd23f');hudR(x+2,y+2,1,3,'#fff3c4');hudR(x+4,y+2,1,3,'#d97706')}
 function hud(time){
@@ -7576,7 +7581,7 @@ function hud(time){
   const x=4,y=12,gap=3,heroW=tight?Math.floor((HW-11)*.53):Math.min(153,Math.floor((HW-12)*.35)),heroH=28;
   const H=HEROES[S.hid],hp=Math.ceil(Math.max(0,P.hp))+'/'+ps.maxhp,lvl='N'+P.lvl,face=!tight&&heroW>=111;
   hudPanel(x,y,heroW,heroH,'#5b8398','#0a1a2c');
-  if(face){const fc=hudFace(S.hid,P.form);if(fc)ctx.drawImage(fc,x+4,y+3,22,22)}
+  if(face){const fc=hudFace(S.hid,P.form);if(fc){ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(fc,x+4,y+3,22,22);ctx.restore()}}
   const bx=x+(face?29:5),bw=x+heroW-5-bx,room=Math.max(2,Math.floor((bw-lvl.length*6-4)/6));
   text(hudCut(H.name.toUpperCase(),room),bx,y+4,'#f5f7fb',6,'left');text(lvl,bx+bw,y+4,'#b5f7eb',6,'right');
   const low=fHp<.25,mid=fHp<.5;

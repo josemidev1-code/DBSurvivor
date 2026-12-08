@@ -34,6 +34,7 @@ async function run(){
   await call('Page.reload');await wait(800);await ready();await roster(['goku','piccolo','vegeta']);
   const saved=await ev("JSON.parse(localStorage.getItem('animesurvivor-save'))");
   for(const key of Object.keys(legacy))assert.deepEqual(saved[key],legacy[key],key);
+  if(process.argv.includes('--retrato'))await require('./pruebas/retrato_hud_edge.cjs')(ev,call);
   if(process.argv.includes('--decisiones'))await require('./pruebas/decisiones_edge.cjs')(ev,call);
   if(process.argv.includes('--pixelfx'))await require('./pruebas/pixelfx_edge.cjs')(ev);
   if(process.argv.includes('--supervivencia'))await require('./pruebas/supervivencia_edge.cjs')(ev);
