@@ -53,7 +53,8 @@ async function run(){
     const ms=[];for(let i=0;i<65;i++){const t=performance.now();__step();ms.push(performance.now()-t)}ms.sort((a,b)=>a-b);return {id:'${id}',state:AS.state,enemies:AS.enemies().filter(x=>!x.dead).length,p50:ms[32],p95:ms[61],finite:Number.isFinite(AS.P.x+AS.P.y)}})()`);
    assert.equal(timings.state,'play');assert.ok(timings.enemies>=100);assert.ok(timings.finite);stress.push(timings);
  }
- assert.deepEqual(errors,[]);const report={maps:rows,routes:route.result,stress};
+ const tournament=await require('./pruebas/budokai_edge.cjs')(ev,out&& (async name=>{const {data}=await call('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(data,'base64'))}));
+ assert.deepEqual(errors,[]);const report={maps:rows,routes:route.result,stress,tournament};
  if(out)fs.writeFileSync(path.join(out,'mapas.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify(report));
  }finally{ws?.close();proc.kill();await wait(800);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3,retryDelay:200})}catch{console.warn('Perfil temporal '+dir)}}

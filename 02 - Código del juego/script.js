@@ -5927,19 +5927,31 @@ const WORLD={
 
   Tl.pave=mkS(4,3350,(g,r,v)=>{P(g,0,0,T,T,['#e0d4b8','#dccfb2'][v&1]);P(g,0,7,T,1,'#bcae90');P(g,0,15,T,1,'#bcae90');P(g,7,0,1,7,'#bcae90');P(g,(v&1)?3:12,8,1,7,'#bcae90')});
 
-  Tl.ringst=mkS(4,3370,(g,r,v)=>{P(g,0,0,T,T,['#e4e0d4','#dedad0'][v&1]);P(g,0,T-1,T,1,'#aaa696');P(g,T-1,0,1,T,'#aaa696');P(g,0,0,T,1,'#f4f2ea');if(v===3){P(g,4,6,5,1,'#b4b0a2');P(g,8,7,1,3,'#b4b0a2')}});
+  Tl.budoRing=mkS(4,3370,(g,r,v)=>{P(g,0,0,T,T,['#e4e0d4','#dedad0'][v&1]);P(g,0,T-1,T,1,'#aaa696');P(g,T-1,0,1,T,'#aaa696');P(g,0,0,T,1,'#f4f2ea');if(v===3){P(g,4,6,5,1,'#b4b0a2');P(g,8,7,1,3,'#b4b0a2')}});
 
-  const PPL=['#2a2a2a','#5a3a1a','#e8c040','#c83a2a','#3a5ac8','#f0f0f0','#8a5ac8','#3a9a4a'];
+  const PPL=['#484653','#775843','#c4a66a','#ab6255','#667ca6','#d1c5ac','#917099','#6a906a'];
 
-  Tl.stand=mkS(6,3380,(g,r,v)=>{P(g,0,0,T,T,'#8a6a4a');P(g,0,0,T,2,'#a8886a');P(g,0,8,T,2,'#a8886a');for(let row=0;row<2;row++)for(let x=1;x<T;x+=3){if(r()<.85){P(g,x,row*8+3,2,2,'#f0c8a0');P(g,x,row*8+2,2,1,PPL[r()*PPL.length|0]);P(g,x,row*8+5,2,2,PPL[r()*PPL.length|0])}}});
+  Tl.budoStand=mkS(6,3380,(g,r,v)=>{P(g,0,0,T,T,'#716052');
+    for(let row=0;row<2;row++){const y=row*8;
+      P(g,0,y+4,16,2,'#aa8c73');P(g,0,y+6,16,2,'#67564a');
+      for(let seat=0;seat<3;seat++){if(r()<.11)continue;const x=seat*5+((row+v)&1),shirt=PPL[r()*PPL.length|0],skin=r()<.5?'#d8ad89':'#bb8869',hair=r()<.65?'#4b4142':'#77604f';
+        P(g,x+1,y+1,3,3,hair);P(g,x+1,y+2,2,2,skin);P(g,x+1,y+4,3,1,shirt);P(g,x,y+5,4,2,shirt);
+        P(g,x+1,y+7,2,1,'#59535a');if(v===2&&seat===1)P(g,x+3,y+3,1,2,skin)}
+    }});
 
   const onBR=(tx,ty)=>Math.abs(tx)<=6&&Math.abs(ty)<=6;
 
   const onPlaza=(tx,ty)=>!onBR(tx,ty)&&Math.abs(tx)<=10&&Math.abs(ty)<=10;
 
-  const onStand=(tx,ty)=>{const ax=Math.abs(tx),ay=Math.abs(ty);return Math.max(ax,ay)>=13&&Math.max(ax,ay)<=15&&!(ax<=2&&ty<0)};
+  // Ocho bloques de tres filas: cuatro bocas axiales y cuatro pasos por las esquinas.
+  // Los espectadores y las colisiones comparten este predicado; nunca hay un anillo cerrado.
+  const onStand=(tx,ty)=>{const ax=Math.abs(tx),ay=Math.abs(ty),a=Math.max(ax,ay),b=Math.min(ax,ay);return a>=13&&a<=15&&b>=4&&b<=10};
 
-  const onPath=(tx,ty)=>Math.abs(tx)<=2&&ty<-10&&ty>-22;
+  const onPath=(tx,ty)=>{const ax=Math.abs(tx),ay=Math.abs(ty),a=Math.max(ax,ay),b=Math.min(ax,ay);
+    return (a>=11&&a<=21&&b<=3)||(a>=17&&a<=19)||(a>=11&&a<=17&&a-b<=2)};
+  const ringStep=(tx,ty)=>Math.max(Math.abs(tx),Math.abs(ty))===6&&Math.min(Math.abs(tx),Math.abs(ty))<=2;
+  const edgeStep=(x,y,horiz,outer)=>{const c=['#d9cdb7','#a29989','#c6bdab'];
+    for(let i=0;i<3;i++){const o=outer?T-1-i*2:i*2;ctx.fillStyle=c[i];if(horiz)ctx.fillRect(x,y+o,T,1);else ctx.fillRect(x+o,y,1,T)}};
 
   Dc.budokai=D(72,52,(g,p)=>{shd(g,36,48,34,4);p(6,26,60,22,'#f4ead0');p(6,46,60,2,'#c8b890');for(let x=10;x<64;x+=8)p(x,28,3,18,'#d0402a');p(30,32,12,16,'#4a2a1a');
 
@@ -5950,16 +5962,26 @@ const WORLD={
   Dc.flag=D(12,30,(g,p)=>{p(2,2,1,27,'#8a8a8a');p(3,3,8,6,'#e83a2a');p(3,9,8,1,'#a02020');p(5,5,4,2,'#ffffff')},'#1a1010');
 
   WORLD.budokai={special:(tx,ty)=>onBR(tx,ty)||onPlaza(tx,ty)||onStand(tx,ty)||onPath(tx,ty),
+    graderio:onStand,
 
-    tile(tx,ty,x,y){if(onBR(tx,ty)){ctx.drawImage(groundTile(Tl.ringst,tx,ty),x,y);if(!onBR(tx,ty+1)){ctx.fillStyle='#8e8a7e';ctx.fillRect(x,y+T-5,T,5);ctx.fillStyle='#5d5a50';ctx.fillRect(x,y+T-1,T,1)}
+    tile(tx,ty,x,y){if(onBR(tx,ty)){ctx.drawImage(groundTile(Tl.budoRing,tx,ty),x,y);if(!onBR(tx,ty+1)){ctx.fillStyle='#8e8a7e';ctx.fillRect(x,y+T-5,T,5);ctx.fillStyle='#5d5a50';ctx.fillRect(x,y+T-1,T,1)}
 
-        if(!onBR(tx-1,ty)){ctx.fillStyle='#a8a496';ctx.fillRect(x,y,2,T)}if(!onBR(tx+1,ty)){ctx.fillStyle='#a8a496';ctx.fillRect(x+T-2,y,2,T)}return}
+        if(!onBR(tx-1,ty)){ctx.fillStyle='#a8a496';ctx.fillRect(x,y,2,T)}if(!onBR(tx+1,ty)){ctx.fillStyle='#a8a496';ctx.fillRect(x+T-2,y,2,T)}
+        if(ringStep(tx,ty)){const horiz=Math.abs(ty)===6;edgeStep(x,y,horiz,(horiz?ty:tx)>0)}return}
 
-      if(onStand(tx,ty)){ctx.drawImage(groundTile(Tl.stand,tx,ty),x,y);return}
+      if(onStand(tx,ty)){ctx.drawImage(groundTile(Tl.budoStand,tx,ty),x,y);
+        // Zócalo continuo: el borde dibujado también marca el obstáculo.
+        ctx.fillStyle='#594d45';if(!onStand(tx,ty+1))ctx.fillRect(x,y+T-3,T,3);if(!onStand(tx,ty-1))ctx.fillRect(x,y,T,2);
+        if(!onStand(tx-1,ty))ctx.fillRect(x,y,2,T);if(!onStand(tx+1,ty))ctx.fillRect(x+T-2,y,2,T);return}
 
-      if(onPlaza(tx,ty)||onPath(tx,ty)){ctx.drawImage(groundTile(Tl.pave,tx,ty),x,y);return}ctx.drawImage(groundTile(Tl.lawn,tx,ty),x,y)},
+      if(onPlaza(tx,ty)||onPath(tx,ty)){ctx.drawImage(groundTile(Tl.pave,tx,ty),x,y);
+        const ax=Math.abs(tx),ay=Math.abs(ty),a=Math.max(ax,ay),b=Math.min(ax,ay);
+        if(a>=7&&a<=20&&b===2){ctx.fillStyle=ty<0&&ay>ax?'#a77a57':'#ac9d80';
+          if(ax>ay)ctx.fillRect(x,y+(ty<0?2:T-4),T,2);else ctx.fillRect(x+(tx<0?2:T-4),y,2,T)}
+        if(a===19&&b>3){ctx.fillStyle='#b8ad92';if(ax>ay)ctx.fillRect(x+(tx>0?T-2:0),y,2,T);else ctx.fillRect(x,y+(ty>0?T-2:0),T,2)}
+        return}ctx.drawImage(groundTile(Tl.lawn,tx,ty),x,y)},
 
-    decor(tx,ty,v){if(tx===0&&ty===-24)return Dc.budokai;if((tx===-3||tx===3)&&ty<-10&&ty>-20&&ty%3===0)return Dc.lantern;if((Math.abs(tx)===16||Math.abs(ty)===16)&&(tx+ty)%4===0&&Math.max(Math.abs(tx),Math.abs(ty))===16)return Dc.flag;
+    decor(tx,ty,v){if(tx===0&&ty===-24)return Dc.budokai;if(Math.abs(tx)===4&&(ty===-12||ty===-16||ty===-21))return Dc.lantern;if((Math.abs(tx)===16||Math.abs(ty)===16)&&(tx+ty)%4===0&&Math.max(Math.abs(tx),Math.abs(ty))===16)return Dc.flag;
 
       if(Math.max(Math.abs(tx),Math.abs(ty))<17)return null;if(v<0.035)return Dc.palm;if(v<0.06)return Dc.ktree;return null}};
 
@@ -6449,6 +6471,7 @@ function solidAt(tx,ty){solidInit();const I=S&&S.isl,key=(tx+65536)*131072+(ty+6
 
   const W=WORLD[MAPK];let d=null,jx=0,jy=0;if(!W)return 0;
 
+  if(!I&&W.graderio&&W.graderio(tx,ty)){const q={x:tx*T+T/2,y:ty*T+T/2,rx:T*.71,ry:T*.71};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
   if(I)d=islandDecor(tx,ty);
 
   else if(!W.special(tx,ty)){d=W.decor(tx,ty,h2(tx,ty,3));jx=(h2(tx,ty,4)*8)|0;jy=(h2(tx,ty,6)*8)|0}
