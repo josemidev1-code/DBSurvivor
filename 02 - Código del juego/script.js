@@ -8301,7 +8301,7 @@ function buildMapCards(){if(mapCardsBuilt)return;mapCardsBuilt=true;const box=$(
 
     const c=mk(88,55);c.className='map';MAPK=id;cam.x=-44+(id==='arena'?-140:0);cam.y=-28+(id==='arena'?-150:id==='time'?-60:0);if(id==='futuro'){cam.x=-130;cam.y=-60}if(id==='vegetasei'){cam.x=-120;cam.y=-120}if(M.cam){cam.x=M.cam[0];cam.y=M.cam[1]}drawWorld(0);c.getContext('2d').drawImage(view,0,0,88,55,0,0,88,55);
 
-    b.appendChild(c)}b.insertAdjacentHTML('beforeend',`<h3>${M.name}</h3><p>${M.sub}</p><span class="bosses">${M.bosses.map(x=>ET[x].n).join(' · ')}</span>`);
+    b.appendChild(c)}b.insertAdjacentHTML('beforeend',`<h3>${M.name}</h3><p>${M.sub}</p><span class="bosses">${M.bosses.slice(0,BOSS_T.length).map(x=>ET[x].n).join(' · ')}</span>`);
 
     b.dataset.map=id;b.insertAdjacentHTML('beforeend','<span class="stats clr"></span>');
 
