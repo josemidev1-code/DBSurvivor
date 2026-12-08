@@ -4760,6 +4760,9 @@ function bossBeam(e,dt){const B=BBEAM[e.type];if(!B)return false;e.bT=(e.bT===un
 
 function bossAI(e,dt){
 
+  if(HERMANOS_MURASAKI.es(e,S.isl)){HERMANOS_MURASAKI.tick(e,dt,P,S.isl,enemies,solidHit,solidMove,ISLR*T-10,dmg=>{
+    if(P.iframe>0||state!=='play')return false;const hp=P.hp;hitPlayer(dmg,true);return P.hp<hp
+  });return true}
   if(KAME_ENEMIGOS.available(e))return false; // Trato propio de Raditz: no ejecuta además la IA de Freezer.
   e.aiT-=dt;const a=Math.atan2(P.y-e.y,P.x-e.x);if(bossBeam(e,dt))return true;
 
@@ -5252,7 +5255,7 @@ function update(dt){
 
     if(!e.boss&&!e.duelo&&e.choreo?.key!=='fintaCui'){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
 
-    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
+    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4&&!HERMANOS_MURASAKI.es(e,S.isl)){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
 
     if(e.shootT&&!deTorneo&&!KAME_ENEMIGOS.available(e)){e.shootT-=dt;if(e.shootT<=0){e.shootT=ET[e.type].shoot;if(d>=MELEE_AJ.sinDisparo&&d<170&&eshots.length<ROL_AJ.maxBalas)enemyPerformAttack(e,d,dx,dy)}}
 
@@ -5266,7 +5269,7 @@ function update(dt){
 
       continue}
 
-    if(!deTorneo&&d<e.r+6){if(e.boss)hitPlayer(e.dmg,true);else roce(e.dmg*ROL_AJ.roce*dt)}
+    if(!deTorneo&&d<e.r+6&&!HERMANOS_MURASAKI.es(e,S.isl)){if(e.boss)hitPlayer(e.dmg,true);else roce(e.dmg*ROL_AJ.roce*dt)}
 
     if(!e.boss&&d>far){const a=rnd(TAU),r=Math.hypot(VW,VH)/2+20;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r;solidPlace(e,e.r)}}
 
@@ -5499,7 +5502,9 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
 
   const guion=e.choreo||e.fuse!==undefined?KAME_ENEMIGOS.pose(e):null;
   const posePublicada=guion?KAME_ENEMIGOS.poseBase(o,guion):null;
-  if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
+  const mando=e.hermanos&&HERMANOS_MURASAKI.gesto(e);
+  if(mando&&!(e.flash>0)&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
+  else if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
   else if(e.powT>0&&o.Pow){A=o.Pow;i=(e.anim*1.4|0)%A.R.length}
 
   else if(eb){A=o.Beam||o.Cast;i=eb.t<0?0:Math.min(1,A.R.length-1)}
@@ -7265,10 +7270,11 @@ function render(time){
 
   // sort sprites
 
-  const list=enemies.slice();list.push(P);list.sort((a,b)=>a.y-b.y);
+  const list=enemies.slice();if(S.isl?.jardinMurasaki&&S.boss?.hermanos?.turno){HERMANOS_MURASAKI.guia(ctx,S.boss,cam.x,cam.y);HERMANOS_MURASAKI.miembros(S.boss,list)}list.push(P);list.sort((a,b)=>a.y-b.y);
 
   for(const e of list){
 
+    if(e.hermanoM){HERMANOS_MURASAKI.actor(ctx,e,cam.x,cam.y);continue}
     if(e===P){const x=P.x-cam.x,y=P.y-cam.y;ctx.save();ctx.translate(x,y);ctx.scale(0.5,0.5);ctx.translate(-x,-y);shadow(x,y,P.moving&&!P.cast&&(P.anim*1.2|0)%4===2?18:16);
 
       if(P.form>0){const fl=auraFlames(heroAura(S.hid,P.form)),f=(time*14|0)%3;
