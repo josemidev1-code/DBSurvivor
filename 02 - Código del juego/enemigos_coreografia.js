@@ -1,0 +1,84 @@
+// Coreografías de enemigo. Ningún temporizador de pared: la pausa, el KO y el aturdimiento cancelan o congelan la acción.
+const KAME_ENEMIGOS=(()=>{
+ const defs={
+  acido:{clip:'Acido',warn:.68,end:.32,cd:5.2,min:55,max:112,y:-18,reach:112,speed:122,r:3,color:'#b9eb6b',kind:'acid',side:[0],times:[0],mul:.65},
+  tiro:{clip:'Disparo',warn:.56,end:.31,cd:3.6,min:60,max:155,y:-13,reach:158,speed:145,r:2.5,color:'#ffca77',kind:'laser',side:[0],times:[0],mul:.70},
+  rafaga:{clip:'Rafaga',warn:.68,end:.40,cd:3.4,min:60,max:155,y:-13,reach:158,speed:145,r:2.5,color:'#ff967c',kind:'laser',side:[0],times:[0,.16],mul:.55},
+  domingo:{clip:'Domingo',warn:.95,end:.50,cd:3.4,min:0,max:220,y:-13,reach:222,speed:173,r:3,color:'#ffca5c',kind:'domingo',side:[1,-1],times:[0],mul:.8}
+ };
+ const by={saiba:'acido',saibaB:'acido',soldier:'tiro',soldierE:'rafaga',raditz:'domingo',raditzE:'domingo',raditzssjE:'domingo'};
+ const FUSE=.86,RADIUS=36,MAX_WARNINGS=2;
+ function available(e){return by[e.type]}
+ function shape(e,dx,dy){const angle=Math.atan2(dy-12-defs[by[e.type]].y,dx);return [Math.cos(angle),Math.sin(angle)]}
+ function lane(def,st,side){
+  return def.kind==='domingo'?{dx:st.ux*side,dy:st.uy*side,ox:(st.ux<0?-1:1)*side*10,oy:def.y}
+                            :{dx:st.ux,dy:st.uy,ox:st.ux*6-st.uy*side,oy:def.y+st.uy*6+st.ux*side}
+ }
+ function onda(g,x,y,s){
+  // Pulso de palma: silueta abombada y cola de energía, distinta de un láser recto.
+  g.save();g.translate(x,y);g.rotate(s.a);
+  const poly=(color,points)=>{g.fillStyle=color;g.beginPath();g.moveTo(points[0],points[1]);for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);g.closePath();g.fill()};
+  poly('#633c25',[-14,-1,-8,-2,-10,-4,-3,-3,0,-5,4,-3,6,0,4,3,0,5,-4,3,-10,4,-8,2,-14,1]);
+  poly('#ffb842',[-11,0,-6,-2,-1,-3,2,-3,4,-1,4,1,1,3,-2,3,-7,1]);
+  poly('#fff4b8',[-6,0,-1,-2,2,-1,3,0,1,1,-1,2]);g.restore()
+ }
+ function cancel(e){if(e.choreo){e.choreo=null;e.choreoCd=1.1}}
+ function tick(e,dt,dx,dy,perm,bullets,cap,shoot){
+  const key=by[e.type];if(!key)return;
+  const def=defs[key];let st=e.choreo;
+  if(e.stun>0||e.dead){cancel(e);return}
+  if(!st){
+   e.choreoCd=(e.choreoCd??(e.boss?2.1:1.75+(e.anim%2.1)))-dt;
+   const d2=dx*dx+dy*dy;
+   if(e.choreoCd>0||!perm||d2<def.min**2||d2>def.max**2||e.atk||e.powT>0||bullets+def.side.length>cap)return;
+   const [ux,uy]=shape(e,dx,dy);st=e.choreo={key,ux,uy,t:0,fire:0};return
+  }
+  st.t+=dt;
+  for(;st.fire<def.times.length&&st.t>=def.warn+def.times[st.fire];st.fire++){
+   if(bullets+def.side.length>cap)continue;
+   for(const side of def.side){
+    const l=lane(def,st,side),x=e.x+l.ox,y=e.y+l.oy;
+    shoot(x,y,Math.atan2(l.dy,l.dx),def.speed,e.dmg*def.mul,def.r,def.color,def.kind,{life:def.reach/def.speed});
+   }
+   bullets+=def.side.length;
+  }
+  if(st.t>=def.warn+def.end){e.choreo=null;e.choreoCd=def.cd}
+ }
+ // Índice de celda real con preparación, salida (al mismo tick del disparo) y recuperación.
+ function pose(e){
+  if(e.fuse!==undefined)return ['Sacrificio',Math.min(3,Math.floor((1-Math.max(0,e.fuse)/FUSE)*4))];
+  const s=e.choreo;if(!s)return null;const p=defs[s.key],t=s.t-p.warn;
+  return [p.clip,t<0?(s.t/p.warn<.36?0:1):s.key==='rafaga'?(t<.08?2:t<.16?3:t<.24?4:5):s.key==='tiro'?(t<.13?2:3):(t<.13?2:t<.26?3:4)]
+ }
+ // Esta rama no distribuye ningún archivo artístico nuevo: sólo clips del pack que ya carga el juego.
+ const bases={
+  Acido:[['Idle',0],['Attack2',0],['Beam',0],['Beam',1],['Idle',1]],
+  Sacrificio:[['Idle',0],['Attack2',0],['Attack2',1],['Attack',0]],
+  Disparo:[['Idle',0],['Cast',0],['Cast',1],['Idle',1]],
+  Rafaga:[['Idle',0],['Cast',0],['Cast',1],['Cast',0],['Cast',1],['Idle',1]],
+  Domingo:[['Idle',0],['Up',0],['Beam',0],['Beam',1],['Idle',1]]};
+ function poseBase(o,guion){const sel=bases[guion[0]]?.[guion[1]];if(!sel)return null;
+  const A=o[sel[0]]||o.Cast||o.Attack||o.Idle;if(!A?.R?.length)return null;
+  return [A,Math.min(sel[1],A.R.length-1)]
+ }
+ function guide(g,e,x,y){
+  if(e.fuse!==undefined){
+   // La misma distancia euclídea que el chequeo de daño. Sin cambios intermitentes de brillo.
+   const q=1-Math.max(0,e.fuse)/FUSE;
+   g.save();g.lineWidth=2;g.strokeStyle='#35263c';g.beginPath();g.arc(x,y,RADIUS,0,Math.PI*2);g.stroke();
+   g.lineWidth=1;g.strokeStyle='#ffae78';g.stroke();g.strokeStyle='#ffe2ad';g.lineWidth=2;g.beginPath();g.arc(x,y,RADIUS-3,-Math.PI/2,-Math.PI/2+Math.PI*2*q);g.stroke();g.restore();return
+  }
+  const s=e.choreo;if(!s)return;const d=defs[s.key];if(s.t>=d.warn)return;
+  g.save();g.fillStyle=d.color;
+  const progress=s.t/d.warn,last=d.reach+6;
+  for(const off of d.side){const l=lane(d,s,off),ox=x+l.ox,oy=y+l.oy;
+   // Marcas separadas dejan ver balas, gemas, enemigos y suelo entre ellas.
+   for(let j=12;j<d.reach;j+=13){
+    const px=Math.round(ox+l.dx*j),py=Math.round(oy+l.dy*j);
+    g.fillStyle='#372632';g.fillRect(px-1,py-1,4,3);
+    g.fillStyle=d.color;g.fillRect(px,py,j/last<progress?2:1,1)
+   }
+  }g.restore()
+ }
+ return {available,tick,cancel,pose,poseBase,guide,lane,onda,defs,FUSE,RADIUS,MAX_WARNINGS};
+})();
