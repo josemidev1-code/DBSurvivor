@@ -68,6 +68,22 @@ const KAME_ENEMIGOS=(()=>{
   const A=o[sel[0]]||o.Cast||o.Attack||o.Idle;if(!A?.R?.length)return null;
   return [A,Math.min(sel[1],A.R.length-1)]
  }
+ // Diálogo local del amago: un solo sello estático, sin fuentes web ni destellos.
+ // El rabo vincula la exclamación a Cui, no al jefe/HUD. Nunca reemplaza el carril.
+ let fraseCui;
+ function bocadilloCui(g,x,y){
+  if(!fraseCui){
+   const c=document.createElement('canvas');c.width=37;c.height=12;const p=c.getContext('2d');
+   const tinta='#292638',papel='#fff3d8';p.fillStyle=tinta;p.fillRect(1,0,35,9);p.fillRect(0,1,37,7);
+   p.fillRect(16,8,6,2);p.fillRect(18,10,4,1);p.fillRect(20,11,2,1);
+   p.fillStyle=papel;p.fillRect(1,1,35,7);p.fillRect(17,8,4,1);p.fillRect(19,9,2,1);
+   const tipo={F:[7,4,6,4,4],R:[6,5,6,5,5],E:[7,4,6,4,7],Z:[7,1,2,4,7],'¡':[1,0,1,1,1],'!':[1,1,1,0,1]};
+   p.fillStyle=tinta;let col=3;for(const ch of '¡FREEZER!'){const w=ch==='!'||ch==='¡'?1:3;
+    tipo[ch].forEach((bits,f)=>{for(let j=0;j<w;j++)if(bits&(1<<(w-1-j)))p.fillRect(col+j,2+f,1,1)});col+=w+1}
+   fraseCui=c
+  }
+  g.drawImage(fraseCui,Math.round(x)-20,Math.round(y)-15)
+ }
  function guide(g,e,x,y){
   if(e.fuse!==undefined){
    // La misma distancia euclídea que el chequeo de daño. Sin cambios intermitentes de brillo.
@@ -78,7 +94,7 @@ const KAME_ENEMIGOS=(()=>{
   const s=e.choreo;if(!s)return;const d=defs[s.key];
   if(s.key==='fintaCui'&&s.fire<3){
    // Tres muescas mantienen legible la longitud de la salva, también sin color o movimiento.
-   const yy=Math.round(y-(e.dh||e.h||22)-7);g.save();for(let i=s.fire;i<3;i++){const xx=Math.round(x-5+i*4);g.fillStyle='#422d36';g.fillRect(xx-1,yy-1,4,4);g.fillStyle='#ffdc9e';g.fillRect(xx,yy,2,2)}g.restore()
+   const yy=Math.round(y-(e.dh||e.h||22)-7);if(s.t<.62)bocadilloCui(g,x,yy);g.save();for(let i=s.fire;i<3;i++){const xx=Math.round(x-5+i*4);g.fillStyle='#422d36';g.fillRect(xx-1,yy-1,4,4);g.fillStyle='#ffdc9e';g.fillRect(xx,yy,2,2)}g.restore()
   }if(s.t>=d.warn)return;
   g.save();g.fillStyle=d.color;
   const progress=s.t/d.warn,last=d.reach+6;

@@ -42,6 +42,19 @@ module.exports=async function comprobarCui(ev,wait,call){
   for(let i=0;i<3;i++){const [t,a,radius,kind]=r.shots[i];assert.ok(t>=.90+.16*i-1e-7&&t<.94+.16*i,summary);assert.ok(Math.abs(a-r.shots[0][1])<1e-8,'El carril persigue');assert.equal(radius,3);assert.equal(kind,'hostil')}
   assert.ok(r.drawn>0);assert.equal(r.damage>0,action==='quieto',summary);console.log('Cui en Namek · '+action+' · 3 disparos fijados en '+r.shots.map(s=>s[0].toFixed(2)).join('/')+' s · daño '+r.damage);
  }
+ // Banco del dibujo real a escalas 1x y 2x. Mensaje local arriba; muescas y carril siguen presentes.
+ const lectura=await ev(`(()=>{const items=[];for(const scale of [1,2]){
+  const cv=document.createElement('canvas');cv.width=240*scale;cv.height=112*scale;const g=cv.getContext('2d',{willReadFrequently:true});g.setTransform(scale,0,0,scale,0,0);g.imageSmoothingEnabled=false;
+  for(const [key,t] of [['fintaCui',.10],['fintaCui',.61],['fintaCui',.62],['fintaCui',.899],['tiro',.10]]){
+   const e={type:key==='fintaCui'?'cuiE':'soldier',h:23,dh:23,choreo:{key,t,ux:1,uy:0,fire:0}};
+   g.clearRect(0,0,240,112);KAME_ENEMIGOS.guide(g,e,52,80);const d=g.getImageData(0,0,cv.width,cv.height).data;
+   const pix=(x,y)=>{const j=4*(scale*y*cv.width+scale*x);return [d[j],d[j+1],d[j+2],d[j+3]]};
+   let texto=0,papel=0;for(let y=35;y<47;y++)for(let x=28;x<76;x++){const [r,a,b,v]=pix(x,y);if(r===41&&a===38&&b===56&&v)texto++;if(r===255&&a===243&&b===216&&v)papel++}
+   const puntos=Array.from({length:11},(_,i)=>pix(70+i*13,67)[3]>0).filter(Boolean).length;
+   const muescas=[47,51,55].filter(x=>pix(x,50)[3]).length;items.push({scale,key,t,texto,papel,puntos,muescas})
+  }}return items})()`);
+ for(const p of lectura){const conFrase=p.key==='fintaCui'&&p.t<.62;assert.equal(p.texto>40&&p.papel>35,conFrase,JSON.stringify(p));assert.equal(p.puntos,11,JSON.stringify(p));if(p.key==='fintaCui')assert.equal(p.muescas,3)}
+ console.log('Cui: bocadillo local hasta 0,62 s sin tapar muescas ni carril, a 1x y 2x; no aparece en otros tiradores.');
  const limit=await ev(`(()=>{const k=KAME_ENEMIGOS,e={type:'cuiE',fintaNamek:true,x:0,y:0,dmg:12,anim:0,choreoCd:0};let n=0;
   const go=(dt,occ)=>k.tick(e,dt,80,0,true,occ,6,()=>n++);go(.01,6);const denied=!e.choreo;go(.01,0);go(.91,6);go(.16,5);go(.16,6);
   return [denied,n,k.available({type:'cuiE'})||null,k.available({type:'dodoria'})||null,k.available({type:'zarbon'})||null]})()`);
