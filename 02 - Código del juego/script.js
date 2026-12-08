@@ -4364,6 +4364,7 @@ function fire(id,m,st,ps){
      {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};
      // Gohan SSJ2: sostiene primero un haz corto y estrecho; luego alcanza toda la línea.
      if(id==='fskame'&&S.hid==='gohan'&&P.form===2&&ANIM_SET.h.gohan[2].pack.includes('/038_'))bm.empuje038={len:bm.len,wid:bm.wid};
+     if(id==='granolasnipe'&&S.hid==='granola'&&P.form===0&&t&&!t.crate){bm.lectura454={objetivo:t,tiempo:0,listo:false}}
      // Kamehameha y sus variantes: carga, rayo e impacto de pixelfx (efectos_pixelfx.js); si no carga, el rayo de siempre
      if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm)}beams.push(bm)}
 
@@ -5333,6 +5334,9 @@ function update(dt){
     if(b.empuje038&&b.t>=0){const z=b.empuje038,k=clamp((b.t/b.dur-.43)/.16,0,1),v=k*k*(3-2*k);
       b.len=z.len*(.45+.55*v);b.wid=z.wid*(.44+.56*v);
       if(b.pfx){b.pfx.o.len=b.len;b.pfx.o.wid=b.wid;b.pfx.o.palma038=true}}
+    if(b.lectura454&&!b.lectura454.gastado){const m=b.lectura454,e=m.objetivo,dx=e.x-P.x,dy=e.y-6-(P.y-13),ca=Math.cos(b.a),sa=Math.sin(b.a);
+      if(e.dead||S.hid!=='granola'||P.form!==0||nearest(P.x,P.y-13,b.len)!==e||dx*ca+dy*sa<=0||Math.abs(dx*sa-dy*ca)>e.r+8)b.lectura454=null;
+      else if(b.t<0){m.tiempo+=dt;m.listo=m.tiempo>=.10}}
     if(b.hero&&b.t>=0&&b.t<b.dur*0.8){cam.shake=Math.max(cam.shake||0,b.big?2.5:1.5);if(Math.random()<0.6)parts.push({x:b.x+rnd(-3,3),y:b.y+rnd(-3,3),vx:-fx*rnd(20,60),vy:rnd(-30,30),t:0.25,oculta038:b.suave038,c:b.col[Math.random()<0.5?1:2],s:2})}
 
     if(b.t>=0){b.tick-=dt;if(b.tick<=0){b.tick=0.1;const ca=Math.cos(b.a),sa=Math.sin(b.a);
@@ -5342,7 +5346,7 @@ function update(dt){
         // A quemarropa el tramo entre Goku y sus manos también está al frente, nunca a su espalda.
         if(along>b.len||(along<0&&!(gokuKame&&fromHero>0)))continue;
 
-        const perp=Math.abs(-ex*sa+ey*ca);if(perp<b.wid/2+e.r)hurt(e,b.dmg,ca*40,sa*40)}}}}
+        const perp=Math.abs(-ex*sa+ey*ca);if(perp<b.wid/2+e.r){const m=b.lectura454,bono=m?.listo&&!m.gastado&&m.objetivo===e;if(bono)m.gastado=true;hurt(e,b.dmg*(bono?1.2:1),ca*40,sa*40)}}}}}
 
   beams=beams.filter(b=>b.t<b.dur);
 
@@ -7632,6 +7636,8 @@ function render(time){
 
     }}
 
+  // Corchete mate en el lado de entrada; indica candidato, no el momento de bonificación.
+  if(S.hid==='granola'&&P.form===0){const b=beams.find(b=>b.lectura454&&!b.lectura454.objetivo.dead&&b.t<.10);if(b){const e=b.lectura454.objetivo,d=e.x>=P.x?1:-1,x=X(e.x)-d*(Math.ceil(e.r)+4),y=Y(e.y)-9;ctx.save();ctx.fillStyle='#182e39';ctx.fillRect(x-2,y-4,5,8);ctx.fillStyle='#d3e2be';ctx.fillRect(x-1,y-3,2,6);ctx.fillRect(d>0?x:x-2,y-3,3,2);ctx.fillRect(d>0?x:x-2,y+1,3,2);ctx.restore()}}
   cam.x=ox;cam.y=oy;
 
   {const lo=P.hp/stats().maxhp;if(lo<0.3&&state==='play'){const a=ACC_CFG.photosens||MEDIA_REDUCIDA.matches?0.25:(0.3-lo)/0.3*(0.35+0.25*Math.sin(time*8));ctx.fillStyle=`rgba(200,20,30,${a.toFixed(3)})`;ctx.fillRect(0,0,VW,4);ctx.fillRect(0,VH-4,VW,4);ctx.fillRect(0,0,4,VH);ctx.fillRect(VW-4,0,4,VH);ctx.fillStyle=`rgba(200,20,30,${(a*0.5).toFixed(3)})`;ctx.fillRect(4,4,VW-8,3);ctx.fillRect(4,VH-7,VW-8,3);ctx.fillRect(4,4,3,VH-8);ctx.fillRect(VW-7,4,3,VH-8)}}
