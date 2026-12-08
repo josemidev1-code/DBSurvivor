@@ -4307,7 +4307,7 @@ function shout(id,ev){return;const sh=SHOUTS[id];if(!sh||Math.random()<0.4)retur
 
 function fire(id,m,st,ps){
 
-  const W=MV[id],ev=m.evo,dmg=st.dmg*ps.dmg*(ev?1.7:1);
+  st=dominioStats(id,st);const W=MV[id],ev=m.evo,dmg=st.dmg*ps.dmg*(ev?1.7:1);
 
   if(P.relics?.combo&&['shot','beam','big','disc','bomb'].includes(W.kind))P.linkKick=true;
 
@@ -4938,14 +4938,15 @@ function options(){
 
   {const L=sigList(),u=P.sigU||2;if(u<L.length&&P.lvl>=UNLOCK_LV[u])o.push({t:'sig',id:L[u]});sigOpen().forEach((id,i)=>{if(sigLv(i)<5)o.push({t:'sigup',i,id,w:4})})}
 
-  const pick=[];const evo=o.filter(x=>x.t==='evo'||x.t==='sig');pick.push(...evo.slice(0,3));
+  if(!P.dominio)sigOpen().forEach((id,i)=>{const d=dominioFicha(id);if(d&&sigLv(i)===5&&P.cards[d[0]])o.push({t:'dominio',id,i,w:8})});
+  const pick=[];const dom=o.filter(x=>x.t==='dominio');if(dom.length)pick.push(dom[Math.floor(rnd(dom.length))]);const evo=o.filter(x=>x.t==='evo'||x.t==='sig');pick.push(...evo.slice(0,3-pick.length));
 
-  let rest=o.filter(x=>x.t!=='evo'&&x.t!=='sig');
+  let rest=o.filter(x=>x.t!=='evo'&&x.t!=='sig'&&x.t!=='dominio');
   // Una decisión entre especializar una técnica y reforzar el conjunto, no tres pasivas al azar.
   for(const category of ['sigup','card']){
     if(pick.length>=3)break;
     const pool=rest.filter(x=>x.t===category);
-    if(pool.length){const item=pool[Math.floor(rnd(pool.length))];pick.push(item);rest.splice(rest.indexOf(item),1)}
+    if(pool.length){const partner=category==='card'&&!P.dominio?pool.filter(x=>sigOpen().some((id,i)=>sigLv(i)>=4&&dominioFicha(id)?.[0]===x.id&&!P.cards[x.id])):[];const candidates=partner.length?partner:pool;const fresh=candidates.filter(x=>!(S.choiceLast||[]).includes(x.t+':'+x.id)),list=fresh.length?fresh:candidates;const item=list[Math.floor(rnd(list.length))];pick.push(item);rest.splice(rest.indexOf(item),1)}
   }
 
   while(pick.length<3&&rest.length){let s=rest.reduce((a,b)=>a+b.w,0),r=rnd(s),i=0;for(;i<rest.length;i++){if((r-=rest[i].w)<=0)break}
@@ -4971,6 +4972,7 @@ function applyOpt(op){
 
   switch(op.t){
 
+   case 'dominio':{const d=dominioFicha(op.id);if(!P.dominio&&d&&sigOpen()[op.i]===op.id&&sigLv(op.i)===5&&P.cards[d[0]])P.dominio=op.id;break}
    case 'fusion':
 
      P.fusionUsed=true;
@@ -4986,6 +4988,7 @@ function applyOpt(op){
        if(idxA!==-1)cur[idxA]=op.fusId;else cur[0]=op.fusId;
 
        P.sigs=cur;
+       if(P.dominio&&!cur.includes(P.dominio))P.dominio=null;
 
        P.sigTimers[op.fusId]=0;P.sel=idxA!==-1?idxA:0;P.sigCursor=P.sel;P.sigT=0;
 
@@ -5037,9 +5040,24 @@ function applyOpt(op){
 
   P.hp=Math.min(P.hp,stats().maxhp)}
 
+// Dominio es una elección táctica de la partida; no cambia el nombre ni el canon del ataque.
+const DOMINIOS={
+ shot:['cd','Fuego cruzado','count',1,'+1 proyectil'], disc:['cd','Doble trayectoria','count',1,'+1 disco'],
+ melee:['armor','Remate','hits',1,'+1 golpe por combo'], beam:['area','Barrido','wid',1.45,'Rayo un 45% más ancho'],
+ big:['area','Onda expansiva','rad',1.35,'Explosión un 35% más amplia'], sword:['area','Corte amplio','rad',1.3,'Radio de corte +30%'],
+ nova:['area','Onda amplia','rad',1.3,'Radio de onda +30%'],bomb:['area','Onda expansiva','rad',1.35,'Radio de explosión +35%'],
+ aura:['area','Perímetro','rad',1.35,'Radio del aura +35%']
+};
+function dominioFicha(id){return DOMINIOS[MV[id]?.kind]}
+function dominioStats(id,st){const d=dominioFicha(id);if(!d||P.dominio!==id)return st;
+ const k=d[2];if(!Number.isFinite(st[k]))return st;return {...st,[k]:d[3]===1?st[k]+1:st[k]*d[3]}}
+function planDominio(id){const d=dominioFicha(id);return !d||P.dominio?'':'Dominio: nivel 5 + '+CARDS[d[0]].name+' '+((P.cards[d[0]]||0)>0?'✓':'0/1')}
+function cambioTecnica(op){const W=MV[op.id],n=sigLv(op.i),a=W.st(n),b=W.st(n+1);const v=x=>Number(x.toFixed(2)).toLocaleString('es');
+ return [['count','Proyectiles'],['hits','Golpes'],['pierce','Perforación'],['dmg','Daño base'],['cd','Recarga (s)']].filter(([k])=>Number.isFinite(a[k])&&Number.isFinite(b[k])&&a[k]!==b[k]).slice(0,2).map(([k,t])=>t+' '+v(a[k])+' → '+v(b[k])).join(' · ')||'Mejora la técnica'}
 function optInfo(op){
+  if(op.t==='dominio'){const d=dominioFicha(op.id);return {cv:sigIcon(op.id,32),nm:d[1],lv:'1 POR PARTIDA',ds:MV[op.id].name+': '+d[4]+'. Elegirlo cierra los demás dominios.',cls:'evo'}}
 
-  if(op.t==='fusion'){const cv=sigIcon(op.idA||'kame',32);return{cv,nm:op.fusName,lv:'¡FUSIÓN!',ds:op.fusDesc,cls:'fusion evo'}}
+  if(op.t==='fusion'){const cv=sigIcon(op.idA||'kame',32);return{cv,nm:op.fusName,lv:'¡FUSIÓN!',ds:op.fusDesc+([op.idA,op.idB].includes(P.dominio)?' Sustituye tu dominio; podrás elegir otro.':''),cls:'fusion evo'}}
 
   if(op.t==='relic'){const R=RELICS[op.id],cv=icon(R.ic,32);return{cv,nm:R.name,lv:'LEGADO',ds:R.desc,cls:'evo'}}
 
@@ -5047,13 +5065,13 @@ function optInfo(op){
 
   if(op.t==='evo'){const W=MV[op.id],cv=sigIcon(op.id,32);return{cv,nm:W.evo,lv:'EVOLUCIÓN',ds:'Evoluciona '+W.name+': mucho más daño y tamaño.',cls:'evo'}}
 
-  if(op.t==='card'){const C=CARDS[op.id],lv=(P.cards[op.id]||0)+1,cv=icon(op.id,32);return{cv,nm:C.name,lv:'NIVEL '+lv,ds:C.ds,cls:''}}
+  if(op.t==='card'){const C=CARDS[op.id],lv=(P.cards[op.id]||0)+1,cv=icon(op.id,32);return{cv,nm:C.name,lv:(lv-1)+' → '+lv+' / 5',ds:C.ds+(sigOpen().some(id=>!P.dominio&&dominioFicha(id)?.[0]===op.id)&&lv===1?' · Cumple el requisito de dominio.':''),cls:''}}
 
   if(op.t==='sig'||op.t==='sigup'){const W=MV[op.id],cv=sigIcon(op.id,32),KD={beam:'Onda de energía gigante',big:'Esfera de energía que estalla',shot:'Ráfaga de bolas de ki',melee:'Golpes cuerpo a cuerpo',sword:'Corte en arco',nova:'Onda de choque',disc:'Disco cortante',bomb:'Esfera gigante celestial'};
 
     if(op.t==='sig')return{cv,nm:W.name,lv:'¡NUEVO ATAQUE!',ds:KD[W.kind]+'. Pulsa tecla '+((P.sigU||2)+1)+' para usarlo.',cls:'new evo'};
 
-    return{cv,nm:W.name,lv:'NIVEL '+(sigLv(op.i)+1),ds:'Más daño y alcance. Tecla '+(op.i+1)+' para usarlo.',cls:''}}
+    return{cv,nm:W.name,lv:'NIVEL '+(sigLv(op.i)+1),ds:[cambioTecnica(op),planDominio(op.id)].filter(Boolean).join('. '),cls:''}}
 
   if(op.t==='heal'){const cv=icon('senzuBolsa',32);return{cv,nm:'Semilla Senzu',lv:'CURA TOTAL',ds:'Recupera toda tu vida al 100%.',cls:'heal'}}
 
@@ -5064,12 +5082,12 @@ function openLevelUp(title,cambio){
   const box=$('#ups');box.innerHTML='';$('#luTitle').textContent=S.mastery?'¡FUSIÓN Y LEGADO DEL JEFE!':title||'¡Nivel '+P.lvl+'!';
 
   // Si una carta falla al montarse se descarta (antes el juego se quedaba congelado sin panel).
-  let ops;try{ops=options()}catch(err){console.error('options()',err);ops=[]}
+  if(!cambio)S.choiceLast=[];let ops;try{ops=options()}catch(err){console.error('options()',err);ops=[]}
   ops=ops.filter(op=>{try{optInfo(op);return true}catch(err){console.error('optInfo',op,err);return false}});
   if(!ops.length)ops=[{t:'heal'},{t:'zeni'}];
-  state='levelup';S.luOpenT=performance.now();
+  S.choiceLast=ops.map(x=>x.t+':'+x.id);state='levelup';S.luOpenT=performance.now();
   ops.forEach((op,i)=>{const inf=optInfo(op),b=document.createElement('button');b.type='button';b.className='up t-'+op.t+' '+inf.cls;
-    const cat={fusion:'FUSIÓN',relic:'LEGADO',move:'TÉCNICA',new:'TÉCNICA',evo:'EVOLUCIÓN',card:'PASIVA',sig:'ATAQUE',sigup:'ATAQUE',heal:'CURACIÓN'}[op.t]||'BOTÍN';
+    b.dataset.choice=op.t;b.dataset.item=op.id||'';const cat={dominio:'DOMINIO',fusion:'FUSIÓN',relic:'LEGADO',move:'TÉCNICA',new:'TÉCNICA',evo:'EVOLUCIÓN',card:'PASIVA',sig:'ATAQUE',sigup:'ATAQUE',heal:'CURACIÓN'}[op.t]||'BOTÍN';
     let pips='';if(op.t==='move'||op.t==='new'||op.t==='sigup'){const W=MV[op.id],mx=op.t==='sigup'?5:((W.ds&&W.ds.length)||5),n=op.t==='sigup'?sigLv(op.i)+1:(P.moves[op.id]?P.moves[op.id].lv+1:1);pips='<span class="pips" aria-label="Nivel '+n+' de '+mx+'">'+Array.from({length:mx},(_,k)=>'<i class="'+(k<n-1?'on':k===n-1?'next':'')+'"></i>').join('')+'</span>'}
     b.insertAdjacentHTML('beforeend','<span class="lv"><em>'+cat+'</em>'+inf.lv+'</span>');
     const wr=document.createElement('span');wr.className='upIco';const ic=cvCopy(inf.cv||icon(inf.ic,32));ic.setAttribute('aria-hidden','true');wr.appendChild(ic);b.appendChild(wr);
