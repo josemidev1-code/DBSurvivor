@@ -22,7 +22,7 @@ Muestreo determinista de 45 × 45 casillas centrado en el origen (no es todo el 
 | Kame House | 10 / 1571 | Archipiélago, casa, palmeras, Umigame y patio | Circuitos de estreno terminados; sesión humana larga para ajustar presión en las dos playas |
 | Monte Paoz | 103 / 218 | Casa aislada, monte y arroyo | Circuito y dos cruces terminados; valorar la legibilidad del vado en móvil |
 | Tenkaichi Budokai | 50 / 0 (+168 casillas de gradas) | Ring, público, faroles y templo al norte | 8 accesos, anillo exterior y colisión terminados; [detalle y pruebas](TENKAICHI_RUTAS.md) |
-| Base Red Ribbon | 33 / 0 | Plataforma industrial, torre y suministros | Contrastar corredores y zonas de carga, comprobar el emblema del centro |
+| Base Red Ribbon | 28 / 0 | Explanada, torre, muelle y barracones | Circuito y emblema restaurados; [detalle](BASE_RED_RIBBON_RUTAS.md) |
 | Torre Músculo | 64 / 0 | Torre, nieve, hielo y aldea | Vuelta protegida entre casas, comparar avisos de hielo y fuego enemigo |
 | Desierto | 37 / 45 | Oasis, cactus, palmeras, rocas | Conectar depresiones y oasis con pistas de orientación |
 | Bosque | 99 / 0 | Senderos, troncos y copas grandes | Revisar oclusión de personajes al pasar bajo copas densas |
@@ -44,7 +44,7 @@ Muestreo determinista de 45 × 45 casillas centrado en el origen (no es todo el 
 | Planeta de Bills | 59 / 209 | Pirámide, rocas flotantes y estanques | Referencias de entrada y salida alrededor de la pirámide |
 | Torneo del Poder | 16 / 0 | Escombros, columnas y plataforma | Dar identidad jugable a los sectores de la plataforma |
 
-**Restan 21 pases de trazado a medida** después del lote de Tenkaichi. Los 24 mapas ya tenían implementación de terreno propia; advertimos repetición sobre todo en familias de enemigos, oleadas y progresiones musicales, no «24 fondos idénticos». Las tablas de jefes desplazan al jugador a cinco arenas compartidas: no son 24 arenas finales distintas. Este lote no inventa o cambia la historia de cada combate.
+**Restan 20 pases de trazado a medida** tras la Base Red Ribbon. Los 24 mapas ya tenían implementación de terreno propia; advertimos repetición sobre todo en familias de enemigos, oleadas y progresiones musicales, no «24 fondos idénticos». Las tablas de jefes desplazan al jugador a cinco arenas compartidas: no son 24 arenas finales distintas. Este lote no inventa o cambia la historia de cada combate.
 
 ## Pruebas y reproducción
 
@@ -54,4 +54,4 @@ Desde la raíz, en Windows con Edge y Node 22+:
 - **1.000 posiciones** del personaje a lo largo de rutas reales con radio de 5 px: 277 y 106 en Kame, 617 en Paoz. Sin encallar ni ralentizarse; el arroyo fuera del cruce sí ralentiza. Se verifican Umigame, casa y la pasarela.
 - Prueba local de 65 pasos medidos después de calentar el render, 111 enemigos activos por mapa, Edge headless sin GPU a 900 × 640. Kame mediana 4,5 ms / P95 7,3 ms; Paoz mediana 4,9 ms / P95 7,6 ms en esta ejecución. Son tiempos de pasos forzados del juego en este equipo, **no** FPS garantizados de pantalla ni una partida de quince minutos.
 - `node herramientas/montar_rutas.cjs` regenera el atlas sin dependencias externas. Modelo: `02 - Código del juego/mapas_rutas.js`. Los originales de referencia y el escenario principal fuera de las zonas intervenidas no se sustituyeron.
-- No se midieron móvil físico, mando ni satisfacción en una partida humana completa. La valoración humana de los tres trazados y los 21 rediseños restantes siguen abiertos.
+- No se midieron móvil físico, mando ni satisfacción en una partida humana completa. La valoración humana de los cuatro trazados y los 20 rediseños restantes siguen abiertos.

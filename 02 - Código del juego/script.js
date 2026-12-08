@@ -5884,35 +5884,51 @@ const WORLD={
 
 
 
-  // ======= BASE RED RIBBON =======
-
-  Tl.metal=mkS(6,3100,(g,r,v)=>{P(g,0,0,T,T,['#7a808a','#747a84','#80868f'][v%3]);P(g,0,0,T,1,'#9aa0aa');P(g,0,T-1,T,1,'#50565e');P(g,T-1,0,1,T,'#5a6068');P(g,0,0,1,T,'#8a9098');
-
-    for(const [x,y] of [[2,2],[13,2],[2,13],[13,13]])P(g,x,y,1,1,'#3a4048');if(v===4)P(g,4,6,8,4,'#6a7078');if(v===5){P(g,5,5,3,1,'#5a3a2a');P(g,9,10,2,1,'#5a3a2a')}});
-
-  Tl.hazard=mkS(2,3150,(g,r,v)=>{for(let y=0;y<T;y++)for(let x=0;x<T;x++)P(g,x,y,1,1,(((x+y+v*4)>>2)&1)?'#e8c020':'#222228')});
-
-  const isHaz=(tx,ty)=>{const m=((tx%20)+20)%20,n=((ty%18)+18)%18;return m===0||n===0};
+  // ======= BASE RED RIBBON: explanada, patios diferenciados y vía de servicio =======
+  const rrPads=mkS(6,3100,(g,r,v)=>{P(g,0,0,T,T,['#889399','#8a959a','#8c979b'][v%3]);
+    P(g,0,15,T,1,'#78858b');P(g,15,0,1,T,'#818d92');for(let i=0;i<5;i++)P(g,r()*14|0,r()*14|0,2,1,'#919da1')});
+  const rrRoad=mkS(6,3110,(g,r,v)=>{P(g,0,0,T,T,['#5c6872','#5e6972','#5d6871'][v%3]);
+    for(let i=0;i<7;i++)P(g,r()*15|0,r()*16|0,1,1,i%2?'#626d76':'#58636d')});
+  const rrApron=mkS(6,3120,(g,r,v)=>{P(g,0,0,T,T,['#a4a7a5','#a5a9a7','#a4a8a6'][v%3]);
+    P(g,0,15,T,1,'#939a99');P(g,15,0,1,T,'#969d9c');if(v===2||v===4){P(g,10,5,4,1,'#989f9e');P(g,9,6,2,1,'#989f9e')}});
+  const rrRoadAt=(tx,ty)=>{const ax=Math.abs(tx),ay=Math.abs(ty);return ax<=22&&ay<=18&&
+    ((ay<=1||Math.abs(ay-10)<=1)&&ax<=17||(ax<=1||Math.abs(ax-10)<=1)&&ay<=15)};
+  const rrApronAt=(x,y)=>Math.abs(x)<=3&&Math.abs(y)<=3;
+  const rrIn=(x,y)=>Math.abs(x)<=19&&Math.abs(y)<=17;
+  const rrHubKey=(x,y)=>(x+18)*40+(y+18),rrFixed=new Map();
+  for(const [x,y,key] of [[3,-8,'rrtower'],[-5,-5,'rrfreight'],[-7,-6,'rrfreight'],[-6,-3,'barrel'],[-4,-6,'crate'],
+    [5,-5,'car'],[7,-5,'car'],[6,-7,'barrel'],[5,5,'rrbarrack'],[-5,6,'rrbarrack'],[-7,3,'crate'],[5,7,'barrel']])
+    rrFixed.set(rrHubKey(x,y),key);
 
   Dc.crate=D(16,16,(g,p)=>{p(1,2,14,13,'#a87a3a');p(1,2,14,1,'#d0a060');p(1,14,14,1,'#6a4a20');p(1,2,1,13,'#c89858');p(3,4,10,9,'#946a30');p(3,4,10,1,'#7a5422');p(7,4,2,9,'#c89858')},'#1a1008');
-
-  Dc.barrel=D(12,16,(g,p)=>{p(1,2,10,13,'#c82a2a');p(1,2,3,13,'#e85a4a');p(8,2,3,13,'#902020');p(0,5,12,1,'#6a6e78');p(0,11,12,1,'#6a6e78');p(2,1,8,2,'#e86a5a')},'#1a0808');
-
-  Dc.rrlogo=D(30,30,(g,p)=>{for(let y=-13;y<=13;y++)for(let x=-13;x<=13;x++){const d=x*x+y*y;if(d<=169)g.fillStyle=d>140?'#202024':'#f4f0e8',g.fillRect(15+x,15+y,1,1)}
-
-    p(8,9,14,4,'#d82020');p(8,9,14,1,'#ff5a4a');p(13,13,4,9,'#d82020');p(9,13,4,7,'#b01818');p(17,13,4,7,'#b01818')},0);
-
-  Dc.rrtower=D(30,52,(g,p)=>{shd(g,15,48,13,3);p(7,12,16,36,'#c8ccd4');p(7,12,4,36,'#e8ecf2');p(19,12,4,36,'#8a9098');for(let y=16;y<46;y+=7)p(9,y,12,3,'#3a4a6a');p(5,44,20,4,'#7a808a');
-
-    p(4,6,22,7,'#d82020');p(4,6,22,1,'#ff5a4a');p(9,8,12,3,'#f4f0e8');p(14,0,2,7,'#5a6068');p(13,0,4,1,'#ff4040')},'#14161c');
-
-  WORLD.redribbon={special:isHaz,
-
-    tile(tx,ty,x,y){if(isHaz(tx,ty)){ctx.drawImage(Tl.hazard[(tx+ty)&1],x,y);return}ctx.drawImage(groundTile(Tl.metal,tx,ty),x,y)},
-
-    decor(tx,ty,v){if(tx===0&&ty===0)return Dc.rrlogo;if(tx===3&&ty===-8)return Dc.rrtower;if(Math.abs(tx)<5&&Math.abs(ty)<5)return null;if(v<0.012)return Dc.crate;if(v<0.02)return Dc.barrel;if(v<0.022)return Dc.car;return null}};
-
-
+  Dc.barrel=D(12,16,(g,p)=>{p(1,2,10,13,'#ad5551');p(1,2,3,13,'#bf6860');p(8,2,3,13,'#88504c');p(0,5,12,1,'#606c72');p(0,11,12,1,'#606c72');p(2,1,8,2,'#c57d6a')},'#303840');
+  // Pintura en la LOSA: tres por dos casillas sin el descarte de decorados de los viales.
+  Dc.rrlogo=D(48,32,(g,p)=>{for(let x=3;x<45;x++){const h=3+(Math.abs(x-23.5)*.4|0);p(x,16-h,1,2*h+1,'#ae5e56')}
+    for(const ox of [7,32]){p(ox,10,2,12,'#e1d9c8');p(ox+2,10,5,2,'#e1d9c8');p(ox+6,12,2,4,'#e1d9c8');p(ox+2,15,5,2,'#e1d9c8');
+      p(ox+4,17,2,2,'#e1d9c8');p(ox+5,19,2,2,'#e1d9c8');p(ox+6,21,2,1,'#e1d9c8')}
+    p(4,23,3,1,'#a5a9a7');p(36,7,3,1,'#a5a9a7');p(13,25,2,1,'#a5a9a7')},0);
+  Dc.rrtower=D(30,52,(g,p)=>{shd(g,15,48,13,3);p(7,12,16,36,'#aebac2');p(7,12,4,36,'#d4d7d2');p(19,12,4,36,'#829097');for(let y=16;y<46;y+=7)p(9,y,12,3,'#485a6a');p(5,44,20,4,'#687980');
+    p(4,6,22,7,'#ad4845');p(4,6,22,1,'#d37869');p(9,8,12,3,'#e7d8c6');p(14,0,2,7,'#666e70');p(13,0,4,1,'#c36a5a')},'#303842');
+  Dc.rrfreight=D(34,21,(g,p)=>{shd(g,17,18,16,2);p(2,4,29,14,'#678584');p(2,3,29,3,'#98a89b');p(2,17,29,2,'#525e61');
+    for(let x=5;x<27;x+=4){p(x,7,1,9,'#546d71');p(x+1,7,1,9,'#78928b')}p(26,3,4,15,'#52676b');p(3,5,2,12,'#7e968c');p(6,8,5,3,'#c5bbaa')},'#39464c');
+  Dc.rrbarrack=D(46,27,(g,p)=>{shd(g,23,24,21,2);p(3,8,39,15,'#9b9d92');p(5,8,5,15,'#b8b8a5');p(35,8,7,15,'#808a85');p(2,6,41,4,'#677776');p(5,2,34,4,'#899591');p(7,2,30,1,'#aeb5a5');
+    p(14,13,10,10,'#4e5e61');p(16,15,6,8,'#667575');p(6,13,6,4,'#5e757c');p(28,13,7,4,'#5e757c');p(27,10,7,2,'#ad6558');p(2,23,41,2,'#68736e')},'#39454c');
+  WORLD.redribbon={special:rrRoadAt,
+    tile(tx,ty,x,y){const ax=Math.abs(tx),ay=Math.abs(ty),hub=rrApronAt(tx,ty),road=rrRoadAt(tx,ty);
+      ctx.drawImage(groundTile(hub?rrApron:road?rrRoad:rrPads,tx,ty),x,y);
+      if(hub){
+        ctx.fillStyle='#b8b7a9';if(ax===3&&ay>1)ctx.fillRect(x+(tx<0?1:13),y,2,T);if(ay===3&&ax>1)ctx.fillRect(x,y+(ty<0?1:13),T,2);
+        if(tx>=-1&&tx<=1&&ty>=-1&&ty<=0)ctx.drawImage(Dc.rrlogo,(tx+1)*T,(ty+1)*T,T,T,x,y,T,T);return}
+      if(road){
+        ctx.fillStyle='#b8b29c';if(!rrRoadAt(tx-1,ty))ctx.fillRect(x+1,y,1,T);if(!rrRoadAt(tx+1,ty))ctx.fillRect(x+14,y,1,T);
+        if(!rrRoadAt(tx,ty-1))ctx.fillRect(x,y+1,T,1);if(!rrRoadAt(tx,ty+1))ctx.fillRect(x,y+14,T,1);
+        ctx.fillStyle='#899397';if((ay===0||ay===10)&&ax>2&&Math.abs(ax-10)>2&&(tx&1)===0)ctx.fillRect(x+4,y+7,7,1);
+        if((ax===0||ax===10)&&ay>2&&Math.abs(ay-10)>2&&(ty&1)===0)ctx.fillRect(x+7,y+4,1,7);return}
+      // Señalización solo en el muelle y las plazas ocupadas, no falsas alarmas sobre todas las rutas.
+      if(tx>=-7&&tx<=-4&&ty===-3){ctx.fillStyle='#b8a777';ctx.fillRect(x,y+9,T,3);ctx.fillStyle='#746f64';for(let i=1;i<T;i+=6)ctx.fillRect(x+i,y+9,3,3)}
+      if(tx>=4&&tx<=7&&ty>=-6&&ty<=-4&&((tx&1)===0||ty===-6)){ctx.fillStyle='#c1beae';if((tx&1)===0)ctx.fillRect(x+2,y,1,T);if(ty===-6)ctx.fillRect(x,y+1,T,1)}},
+    decor(tx,ty,v){if(rrIn(tx,ty))return Dc[rrFixed.get(rrHubKey(tx,ty))]||null;
+      if(v<0.012)return Dc.crate;if(v<0.02)return Dc.barrel;if(v<0.022)return Dc.car;return null}};
 
   // ======= TORRE MÚSCULO (nieve) =======
 
@@ -6470,7 +6486,7 @@ const SOLID_DEF={
 
   spire:[15,6,1],spire2:[15,6,1],boulder:[8,5,0],crater:0,cactus:[4,4,0],palm:[4,3,1],kametable:[8,3,1],kamehouse:[29,7,1],kaiohouse:[17,6,1],kaiocar:[10,4,0],ktree:[4,3,1],pillar:[7,4,1],tpcrater:0,zenobox:[23,6,1],debris:[8,4,0],
 
-  bpyramid:[24,7,1],bfloat:[12,5,1],btree:[4,3,1],needle:[7,4,0],hbone:0,htree:[4,3,1],ybig:[6,4,1],ypop:[3,3,1],ymush:0,ycliff:[13,5,1],ypod:[12,5,1],zsword:[8,5,0],kstemple:[15,6,1],kstree:[4,3,1],crate:[7,5,0],barrel:[5,4,0],rrlogo:0,rrtower:[13,6,1],
+  bpyramid:[24,7,1],bfloat:[12,5,1],btree:[4,3,1],needle:[7,4,0],hbone:0,htree:[4,3,1],ybig:[6,4,1],ypop:[3,3,1],ymush:0,ycliff:[13,5,1],ypod:[12,5,1],zsword:[8,5,0],kstemple:[15,6,1],kstree:[4,3,1],crate:[7,5,0],barrel:[5,4,0],rrlogo:0,rrtower:[13,6,1],rrfreight:[16,6,1],rrbarrack:[21,7,1],
 
   spine:[4,3,1],snowrock:[8,4,0],muscle:[15,7,1],jhouse:[11,5,1],budokai:[32,7,1],lantern:[3,3,0],flag:[3,3,0],kamipalace:[29,7,1],lpalm:[4,3,1],lpot:[4,3,0],cdome:[16,6,1],ccorp:[29,7,1],fpine:[4,3,1],ftree:[4,3,1],gokuhouse:[20,6,1],
 

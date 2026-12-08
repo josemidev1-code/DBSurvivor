@@ -54,7 +54,8 @@ async function run(){
    assert.equal(timings.state,'play');assert.ok(timings.enemies>=100);assert.ok(timings.finite);stress.push(timings);
  }
  const tournament=await require('./pruebas/budokai_edge.cjs')(ev,out&& (async name=>{const {data}=await call('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(data,'base64'))}));
- assert.deepEqual(errors,[]);const report={maps:rows,routes:route.result,stress,tournament};
+ const travel=await require('./pruebas/redribbon_y_travesia_edge.cjs')(ev,maps,out&&(async name=>{const {data}=await call('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(data,'base64'))}));
+ assert.deepEqual(errors,[]);const report={maps:rows,routes:route.result,stress,tournament,travel};
  if(out)fs.writeFileSync(path.join(out,'mapas.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify(report));
  }finally{ws?.close();proc.kill();await wait(800);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3,retryDelay:200})}catch{console.warn('Perfil temporal '+dir)}}
