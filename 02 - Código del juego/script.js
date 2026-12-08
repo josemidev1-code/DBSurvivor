@@ -4341,7 +4341,10 @@ function fire(id,m,st,ps){
 
      attackRelease(W,aimAt(ts[0]));sfx('shot');break}
 
-   case 'beam':{const t=nearest(ox,oy,st.len);const a=aimAt(t);shout(id,ev);
+   case 'beam':{const gokuKame=id==='kame'&&S.hid==='goku',t=nearest(ox,oy,st.len);
+     const guessed=aimAt(t),dx=t?t.x-P.x:0;
+     // El origen visual puede quedar más adelantado que un rival a quemarropa.
+     const a=gokuKame&&t&&dx*Math.cos(guessed)<0?Math.atan2(t.y-6-(P.y-13),dx):guessed;shout(id,ev);
 
      const evm=ev?1.5:1;
 
@@ -5301,7 +5304,10 @@ function update(dt){
 
     if(b.t>=0){b.tick-=dt;if(b.tick<=0){b.tick=0.1;const ca=Math.cos(b.a),sa=Math.sin(b.a);
 
-      for(const e of enemies){if(e.dead)continue;const ex=e.x-b.x,ey=e.y-6-b.y,along=ex*ca+ey*sa;if(along<0||along>b.len)continue;
+      for(const e of enemies){if(e.dead)continue;const ex=e.x-b.x,ey=e.y-6-b.y,along=ex*ca+ey*sa;
+        const gokuKame=b.hero&&b.mv==='kame'&&S.hid==='goku',fromHero=(e.x-P.x)*ca+(e.y-6-(P.y-13))*sa;
+        // A quemarropa el tramo entre Goku y sus manos también está al frente, nunca a su espalda.
+        if(along>b.len||(along<0&&!(gokuKame&&fromHero>0)))continue;
 
         const perp=Math.abs(-ex*sa+ey*ca);if(perp<b.wid/2+e.r)hurt(e,b.dmg,ca*40,sa*40)}}}}
 
