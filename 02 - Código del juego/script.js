@@ -4549,7 +4549,7 @@ function director(dt){
 
   if(S.endless&&S.t>=S.nextEndless){S.nextEndless=S.t+90;const b=MAPS[S.map].bosses;spawnBoss(b[(Math.random()*b.length)|0])}}
 
-function spawnBoss(id,final){islandStart();const a=rnd(TAU);S.bossN=S.bossIdx-1;if(S.endless)S.bossN=4;const e=spawn(id,P.x+Math.cos(a)*90,P.y+Math.sin(a)*90);e.final=!!final;S.boss=e;e.powT=1.8;
+function spawnBoss(id,final){islandStart(id);const a=rnd(TAU);S.bossN=S.bossIdx-1;if(S.endless)S.bossN=4;const e=spawn(id,P.x+Math.cos(a)*90,P.y+Math.sin(a)*90);e.final=!!final;S.boss=e;e.powT=1.8;
 
   S.banner={t:3,text:'¡'+ET[id].n+'!',sub:S.isl.name+' · derrota al jefe y elige una mejora',boss:1};sfx('boss');cam.shake=6;if(window.PFX&&PFX.llegada)PFX.llegada(e.x,e.y)}
 
@@ -6278,7 +6278,7 @@ const WORLD={
 
 })();
 
-function onWaterAt(x,y){const W=WORLD[MAPK];if(S&&S.isl)return false;return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
+function onWaterAt(x,y){const W=WORLD[MAPK];if(S&&S.isl)return !!S.isl.jardinMurasaki&&window.JardinMurasaki.mojado(x-S.isl.x,y-S.isl.y);return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
 
 // ---------- boss island: each boss fight teleports you to a floating arena themed after the stage ----------
 
@@ -6296,6 +6296,7 @@ const BOSS_ARENAS=[{map:'kame',name:'KAME HOUSE',landmark:'kamehouse'},
 
 function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=Math.hypot(mx+0.5,my+0.5);
 
+ if(I.jardinMurasaki)return window.JardinMurasaki.decor(mx,my,DECOR);
  if(r>ISLR)return null;if(mx===0&&my===-6)return DECOR[I.landmark];
 
  if(Math.abs(mx)<4&&my>-9&&my<-3)return null;
@@ -6308,9 +6309,9 @@ function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=
 
 function isTheme(){return ['volcan','vegetasei','infierno'].includes(MAPK)?'lava':['poder','kaio','time'].includes(MAPK)?'void':MAPK==='lookout'?'sky':'sea'}
 
-function islandStart(){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay=Math.round(P.y/T)*T;
+function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay=Math.round(P.y/T)*T;
 
-  const arena=BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const jardin=window.JardinMurasaki;const arena=jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6329,6 +6330,7 @@ function islandTick(){const I=S.isl;if(!I)return;
     enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5}}
 
 function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Math.floor(cam.y),wf=Math.floor(time*3)%4,th=isTheme();
+ if(I.jardinMurasaki){window.JardinMurasaki.draw(ctx,I,cx,cy,VW,VH,time,DECOR,drawLivingDecor);return}
 
   const tx0=Math.floor(cx/T)-1,ty0=Math.floor(cy/T)-1,tx1=Math.floor((cx+VW)/T)+1,ty1=Math.floor((cy+VH)/T)+1,ax=I.x/T,ay=I.y/T;
 
@@ -7513,7 +7515,7 @@ function render(time){
   {const lo=P.hp/stats().maxhp;if(lo<0.3&&state==='play'){const a=ACC_CFG.photosens||MEDIA_REDUCIDA.matches?0.25:(0.3-lo)/0.3*(0.35+0.25*Math.sin(time*8));ctx.fillStyle=`rgba(200,20,30,${a.toFixed(3)})`;ctx.fillRect(0,0,VW,4);ctx.fillRect(0,VH-4,VW,4);ctx.fillRect(0,0,4,VH);ctx.fillRect(VW-4,0,4,VH);ctx.fillStyle=`rgba(200,20,30,${(a*0.5).toFixed(3)})`;ctx.fillRect(4,4,VW-8,3);ctx.fillRect(4,VH-7,VW-8,3);ctx.fillRect(4,4,3,VH-8);ctx.fillRect(VW-7,4,3,VH-8)}}
 
   // clima del escenario con pixelfx (efectos_pixelfx.js), encima del mundo y debajo del HUD
-  {const c=CLIMA[MAPK];if(c&&window.PFX&&PFX.clima)PFX.clima(ctx,c[0],c[1],cam.x,cam.y,time,VW,VH,c[2]||1)}
+  {const c=!S.isl?.jardinMurasaki&&CLIMA[MAPK];if(c&&window.PFX&&PFX.clima)PFX.clima(ctx,c[0],c[1],cam.x,cam.y,time,VW,VH,c[2]||1)}
   // destello de pantalla suave: antes llegaba a un blanco casi opaco (0,8) al transformarse o con la Genkidama
 
   if(S.flash>0){const fMax=ACC_CFG.photosens?0.08:0.35;ctx.fillStyle=`rgba(255,255,230,${Math.min(fMax,S.flash*0.7)})`;ctx.fillRect(0,0,VW,VH)}
