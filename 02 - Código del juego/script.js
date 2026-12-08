@@ -4032,6 +4032,7 @@ const cam={x:0,y:0,shake:0};
 let state='title',debugSolid=false;
 
 function newGame(hid,map){
+  $('#hitoAnunciado').textContent='';
 
   MAPK=map||MAPK;precarga(hid,MAPK);
 
@@ -4263,6 +4264,11 @@ function kill(e){if(e.crate){e.dead=true;crateLoot(e);return}
 
     putPickup({k:'chest',bossReward:true,x:e.final?P.x:e.x,y:e.final?P.y:e.y});putPickup({k:'senzu',x:e.x+14,y:e.y});putPickup({k:'dball',n:(S.ballN++%7)+1,x:e.x-14,y:e.y});
 
+    if(S.boss===e&&e.hitoCampana&&!S.endless&&S.isl&&state==='play'){
+      const id=e.hitoCampana===1?'vegeta':e.hitoCampana===2&&S.primerHitoVencido?'piccolo':null;
+      if(e.hitoCampana===1)S.primerHitoVencido=true;
+      const sv=loadSave();if(id&&!sv.owned[id]){sv.owned[id]=1;writeSave();S.isl.recluta=id}
+    }
     if(S.boss===e)S.boss=null;
 
     if(e.final&&!S.won){S.won=true;S.victoryAfterReward=true}
@@ -4553,7 +4559,7 @@ function director(dt){
 
       S.banner={t:2,text:'MINUTO '+mi,sub:['¡ESTAMPIDA!','¡TE RODEAN!','¡ATAQUE EN PINZA!'][kind]}}}
 
-  if(!S.endless&&S.bossIdx<BOSS_T.length&&S.t>=BOSS_T[S.bossIdx]){const id=MAPS[S.map].bosses[S.bossIdx];S.bossIdx++;spawnBoss(id,S.bossIdx===BOSS_T.length)}
+  if(!S.endless&&S.bossIdx<BOSS_T.length&&S.t>=BOSS_T[S.bossIdx]){const id=MAPS[S.map].bosses[S.bossIdx];S.bossIdx++;spawnBoss(id,S.bossIdx===BOSS_T.length);if(S.boss)S.boss.hitoCampana=S.bossIdx}
 
   if(S.endless&&S.t>=S.nextEndless){S.nextEndless=S.t+90;const b=MAPS[S.map].bosses;spawnBoss(b[(Math.random()*b.length)|0])}}
 
@@ -5497,6 +5503,7 @@ function updateFx(dt){
 
   for(const t of texts){t.t-=dt;t.y-=18*dt}texts=texts.filter(t=>t.t>0);
 
+  if(S.avisoRecluta&&(S.avisoRecluta.t-=dt)<=0)S.avisoRecluta=null;
   if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null}
 
   S.flash=Math.max(0,S.flash-dt);cam.shake=Math.max(0,cam.shake-dt*20)}
@@ -6393,7 +6400,11 @@ function islandTick(){const I=S.isl;if(!I)return;
 
     for(const g of gems)if(near(g)){g.x+=dx;g.y+=dy;solidPlace(g,3)}for(const p of pickups)if(near(p)){p.x+=dx;p.y+=dy;solidPlace(p,4)}
 
-    enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5}}
+    enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5;if(I.recluta||I.hitoDos){
+      const text=I.recluta?'¡'+HEROES[I.recluta].name+' se une!':'Dos jefes derrotados';
+      const sub=I.hitoDos?(I.hitoDos.siguiente?'Siguiente: '+I.hitoDos.siguiente:'Dos jefes en '+MAPS[S.map].name):'Forma base disponible en Personajes.';
+      S.avisoRecluta={t:4,text,sub};$('#hitoAnunciado').textContent=text+' '+sub;
+    }}}
 
 function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Math.floor(cam.y),wf=Math.floor(time*3)%4,th=isTheme();
  if(I.poderDyspo){window.RecintoDyspo.draw(ctx,I,cx,cy,VW,VH,time,T,TILES,DECOR,groundTile,drawLivingDecor);return}
@@ -6650,7 +6661,7 @@ function mapLockMsg(id){const o=Object.keys(MAPS),p=o[o.indexOf(id)-1];return 'B
 
 function progTick(){const k=S.bossKills||0,sv=loadSave();sv.mprog=sv.mprog||{};if(k<=(sv.mprog[S.map]||0))return;sv.mprog[S.map]=k;writeSave();
 
-  if(k===2){const o=Object.keys(MAPS),n=o[o.indexOf(S.map)+1];if(n)setTimeout(()=>{if(state==='play')S.banner={t:3.2,text:'¡NUEVO ESCENARIO!',sub:MAPS[n].name+' desbloqueado'}},3200)}}
+  if(k===2&&S.isl&&!S.endless){const o=Object.keys(MAPS),n=o[o.indexOf(S.map)+1];S.isl.hitoDos={siguiente:n?MAPS[n].name:null}}}
 
 
 // ---------- Shenron wish: the summoning plays out, the colour of the light tells the rarity ----------
@@ -7778,7 +7789,7 @@ function hud(time){
     if(P.newSig){const id=L[P.newSig.i];if(id&&(calm||(P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
 
   // Cartela limitada a los bordes: dos líneas antes que ocultar una palabra clave o cruzar al jugador.
-  if(S.banner&&!entradaEnBarra){const b=S.banner,col=b.boss?'#ffab92':b.trans?'#7fe7dc':'#ffe19a';
+  if((S.banner||S.avisoRecluta)&&!entradaEnBarra){const b=S.avisoRecluta||S.banner,col=b.boss?'#ffab92':b.trans?'#7fe7dc':'#ffe19a';
     const size=tight?7:8,cap=Math.max(8,Math.floor((HW-18)/size)),lines=hudLines(b.text,cap,2);
     const sub=b.sub?hudLines(b.sub,Math.max(12,Math.floor((HW-18)/6)),2):[];
     const width=Math.min(HW-8,Math.max(...lines.map(s=>s.length*size),...sub.map(s=>s.length*6))+12);
@@ -8854,6 +8865,7 @@ function drawCardSprites(t){const vh=innerHeight;document.querySelectorAll('#cha
 
   g.drawImage(im,Math.round(c.width/2-im.width*k/2),Math.round(c.height-2-im.height*k),Math.round(im.width*k),Math.round(im.height*k))})}
 
+function requisitoGuerrero(id){return id==='vegeta'?'Derrota al primer jefe en cualquier mapa de campaña.':id==='piccolo'?'Derrota a los dos primeros jefes en una misma partida de campaña.':''}
 function buildCards(){const box=$('#chars');box.innerHTML='';cardTimers.forEach(clearInterval);cardTimers.length=0;const sv=loadSave();
 
   const ids=Object.keys(HEROES).filter(spriteHero).sort((a,b)=>(!sv.owned[a])-(!sv.owned[b]));
@@ -8868,13 +8880,13 @@ function buildCards(){const box=$('#chars');box.innerHTML='';cardTimers.forEach(
 
     b.appendChild(img);const spr=mk(150,170);spr.className='cardSpr';spr.dataset.id=id;spr.dataset.f=fTop;b.appendChild(spr);const stars=H.rar?`<span class="rar">${'★'.repeat(H.rar)}</span>`:'';
 
-    b.insertAdjacentHTML('beforeend',own?`${stars}<h3>${H.name}</h3><p>${H.desc}</p>${statBars(H)}${mastRank(id)?`<span class="rar">MAESTRIA ${mastRank(id)}</span>`:''}${awaken(id)?`<span class="rar">DESPERTAR +${awaken(id)}</span>`:''}`:`${stars}<h3>${H.name}</h3><p>Pídeselo a Shenron.</p>`);
+    b.insertAdjacentHTML('beforeend',own?`${stars}<h3>${H.name}</h3><p>${H.desc}</p>${statBars(H)}${mastRank(id)?`<span class="rar">MAESTRIA ${mastRank(id)}</span>`:''}${awaken(id)?`<span class="rar">DESPERTAR +${awaken(id)}</span>`:''}`:`${stars}<h3>${H.name}</h3><p class="${requisitoGuerrero(id)?'requisitoCampana':''}">${requisitoGuerrero(id)||'Pídeselo a Shenron.'}</p>`);
 
     b.dataset.id=id;
 
     b.onclick=()=>{
 
-      if(!own){openGacha();return}
+      if(!own){const r=requisitoGuerrero(id);if(r){$('#rInfo').textContent=H.name+': '+r}else openGacha();return}
 
       // doble toque (o doble clic) sobre el mismo guerrero: a jugar directamente
       const now=performance.now();if(rosterAnim.lastTap&&rosterAnim.lastTap.id===id&&now-rosterAnim.lastTap.t<450){rosterAnim.lastTap=null;const bp=$('#rPlayForm');if(bp)bp.click();return}
