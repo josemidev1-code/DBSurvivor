@@ -4051,7 +4051,7 @@ function newGame(hid,map){
 
   fxs=[];ebeams=[];enemies=[];projs=[];eshots=[];beams=[];bombs=[];gems=[];pickups=[];parts=[];texts=[];
 
-  cam.x=-VW/2;cam.y=-VH/2;
+  solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;
 
 }
 
@@ -6316,7 +6316,7 @@ function islandTick(){const I=S.isl;if(!I)return;
 
     for(const g of gems)if(near(g)){g.x+=dx;g.y+=dy;solidPlace(g,3)}for(const p of pickups)if(near(p)){p.x+=dx;p.y+=dy;solidPlace(p,4)}
 
-    enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidResolve(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5}}
+    enemies=enemies.filter(e=>!near(e));P.x=I.bx;P.y=I.by;solidPlace(P,5);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.5}}
 
 function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Math.floor(cam.y),wf=Math.floor(time*3)%4,th=isTheme();
 
@@ -6480,17 +6480,18 @@ window.RUTAS_MAPA.install({WORLD,TILES,DECOR,ctx,h2});
 
 // ---------- solid map objects, saga-ordered unlockable stages, Shenron wishes ----------
 
-// [radio X, radio Y, margen desde el borde inferior]. 0 = dibujo plano y transitable.
+// [semiancho, semialto, margen inferior, radio de esquina opcional, desplazamiento X opcional].
+// Sin esquina: elipse para troncos, piedras y formas naturales. Con esquina: base rectangular redondeada. 0: transitable.
 
 const SOLID_DEF={
 
   tree0:[4,3,1],tree1:[4,3,1],rock:[6,4,1],house:[14,6,1],mesa:[20,7,1],temple:[31,7,1],hourglass:[5,3,1],pod:[8,4,0],redspire:[7,4,0],ruin0:[18,5,0],ruin1:[13,5,0],car:[10,4,0],rubble:0,
 
-  spire:[15,6,1],spire2:[15,6,1],boulder:[8,5,0],crater:0,cactus:[4,4,0],palm:[4,3,1],kametable:[8,3,1],kamehouse:[29,7,1],kaiohouse:[17,6,1],kaiocar:[10,4,0],ktree:[4,3,1],pillar:[7,4,1],tpcrater:0,zenobox:[23,6,1],debris:[8,4,0],
+  spire:[15,6,1],spire2:[15,6,1],boulder:[8,5,0],crater:0,cactus:[4,4,0],palm:[3,2,4,0,-1],kametable:[9,2,1],kamehouse:[27,5,7,3],kaiohouse:[17,6,1],kaiocar:[10,4,0],ktree:[4,3,1],pillar:[7,4,1],tpcrater:0,zenobox:[23,6,1],debris:[8,4,0],
 
-  bpyramid:[24,7,1],bfloat:[12,5,1],btree:[4,3,1],needle:[7,4,0],hbone:0,htree:[4,3,1],ybig:[6,4,1],ypop:[3,3,1],ymush:0,ycliff:[13,5,1],ypod:[12,5,1],zsword:[8,5,0],kstemple:[15,6,1],kstree:[4,3,1],crate:[7,5,0],barrel:[5,4,0],rrlogo:0,rrtower:[13,6,1],rrfreight:[16,6,1],rrbarrack:[21,7,1],
+  bpyramid:[24,7,1],bfloat:[12,5,1],btree:[4,3,1],needle:[7,4,0],hbone:0,htree:[4,3,1],ybig:[6,4,1],ypop:[3,3,1],ymush:0,ycliff:[13,5,1],ypod:[12,5,1],zsword:[8,5,0],kstemple:[15,6,1],kstree:[4,3,1],crate:[7,5,0],barrel:[5,4,0],rrlogo:0,rrtower:[10,4,4,2],rrfreight:[15,4,3,2],rrbarrack:[20,4,3,3],
 
-  spine:[4,3,1],snowrock:[8,4,0],muscle:[15,7,1],jhouse:[11,5,1],budokai:[32,7,1],lantern:[3,3,0],flag:[3,3,0],kamipalace:[29,7,1],lpalm:[4,3,1],lpot:[4,3,0],cdome:[16,6,1],ccorp:[29,7,1],fpine:[4,3,1],ftree:[4,3,1],gokuhouse:[20,6,1],
+  spine:[4,3,1],snowrock:[8,4,0],muscle:[15,7,1],jhouse:[11,5,1],budokai:[30,5,4,3],lantern:[3,3,0],flag:[1.5,2,2,0,-4],kamipalace:[29,7,1],lpalm:[4,3,1],lpot:[4,3,0],cdome:[16,6,1],ccorp:[29,7,1],fpine:[3,2,3],ftree:[4,3,1],gokuhouse:[19,4,4,4],
 
   dskull:0,dcactus:[5,4,0],drock:[11,5,0],volcano:[29,8,1],lrock:[8,4,0],mesaS:[13,5,1],mesaL:[22,7,1],rpillar:[14,6,1],reed:0,btree2:[4,3,1],bigtree:[8,4,1],log:[13,4,0],fern:0,fship:[37,7,1],podcrater:[9,5,0],turtle:[10,4,0]
 
@@ -6508,26 +6509,37 @@ function solidAt(tx,ty){solidInit();const I=S&&S.isl,key=(tx+65536)*131072+(ty+6
 
   const W=WORLD[MAPK];let d=null,jx=0,jy=0;if(!W)return 0;
 
-  if(!I&&W.graderio&&W.graderio(tx,ty)){const q={x:tx*T+T/2,y:ty*T+T/2,rx:T*.71,ry:T*.71};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
+  if(!I&&W.graderio&&W.graderio(tx,ty)){const q={x:tx*T+T/2,y:ty*T+T/2,rx:T/2,ry:T/2,round:.5};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
   if(I)d=islandDecor(tx,ty);
 
   else if(!W.special(tx,ty)){d=W.decor(tx,ty,h2(tx,ty,3));jx=(h2(tx,ty,4)*8)|0;jy=(h2(tx,ty,6)*8)|0}
 
-  const f=d&&SOLID_BY.get(d);if(!f){if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,0);return 0}const q={x:tx*T+jx+8,y:ty*T+jy+8+d.height/2-f[2]-f[1],rx:f[0],ry:f[1]};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
+  const f=d&&SOLID_BY.get(d);if(!f){if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,0);return 0}const q={x:tx*T+jx+8+(f[4]||0),y:ty*T+jy+8+d.height/2-f[2]-f[1],rx:f[0],ry:f[1],round:f[3]||0};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
 
 // footprints that can touch tile (px,py): cached so the hot loops only test real obstacles
 
 function solidNear(px,py){const key=(px+65536)*131072+(py+65536);let a=solidNearM.get(key);if(a)return a;a=[];for(let ty=py-4;ty<=py+4;ty++)for(let tx=px-4;tx<=px+4;tx++){const q=solidAt(tx,ty);if(q)a.push(q)}if(solidNearM.size>20000)solidNearM.clear();solidNearM.set(key,a);return a}
 
-function solidHit(x,y,r=0){solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++){const q=a[i],rx=q.rx+r,ry=q.ry+r,dx=x-q.x,dy=y-q.y;if(dx*dx/(rx*rx)+dy*dy/(ry*ry)<1)return true}return false}
-
-function solidResolve(o,r=0){solidSync();let hit=0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));for(let i=0;i<a.length;i++){const q=a[i],rx=q.rx+r,ry=q.ry+r,dx=o.x-q.x,dy=o.y-q.y,k=dx*dx/(rx*rx)+dy*dy/(ry*ry);if(k>=1)continue;hit=moved=1;if(k<0.000001){o.y=q.y+ry;continue}const m=1/Math.sqrt(k);o.x=q.x+dx*m;o.y=q.y+dy*m}if(!moved)break}return hit}
+// Distancia a una base de esquinas redondeadas, dilatada por el radio del actor.
+function hitsFoot(q,x,y,r){const dx=x-q.x,dy=y-q.y;
+  if(q.round){const a=Math.max(0,Math.abs(dx)-(q.rx-q.round)),b=Math.max(0,Math.abs(dy)-(q.ry-q.round)),c=q.round+r;return a*a+b*b<c*c}
+  const rx=q.rx+r,ry=q.ry+r;return dx*dx/(rx*rx)+dy*dy/(ry*ry)<1}
+function solidHit(x,y,r=0){solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++)if(hitsFoot(a[i],x,y,r))return true;return false}
+function solidResolve(o,r=0){solidSync();let hit=0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));
+  for(let i=0;i<a.length;i++){const q=a[i],dx=o.x-q.x,dy=o.y-q.y;
+    if(q.round){const c=q.round+r,ex=Math.max(0,Math.abs(dx)-(q.rx-q.round)),ey=Math.max(0,Math.abs(dy)-(q.ry-q.round)),n2=ex*ex+ey*ey;if(n2>=c*c)continue;
+      if(n2>1e-8){const k=(c+.01)/Math.sqrt(n2)-1;o.x+=(dx<0?-1:1)*ex*k;o.y+=(dy<0?-1:1)*ey*k}
+      else if(q.rx+r-Math.abs(dx)<q.ry+r-Math.abs(dy)){o.x=q.x+(dx<0?-1:1)*(q.rx+r+.01)}else o.y=q.y+(dy<0?-1:1)*(q.ry+r+.01);
+    }else{const rx=q.rx+r,ry=q.ry+r,k=dx*dx/(rx*rx)+dy*dy/(ry*ry);if(k>=1)continue;
+      if(k<.000001)o.y=q.y+ry+.01;else{const m=1.00001/Math.sqrt(k);o.x=q.x+dx*m;o.y=q.y+dy*m}}
+    hit=moved=1
+  }if(!moved)break}return hit}
 
 function solidMove(o,dx,dy,r=0){const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/3)),sx=dx/n,sy=dy/n;let hit=solidResolve(o,r);for(let i=0;i<n;i++){let z=o.x;o.x+=sx;if(solidHit(o.x,o.y,r)){o.x=z;hit|=1}z=o.y;o.y+=sy;if(solidHit(o.x,o.y,r)){o.y=z;hit|=2}}return hit}
 
 function solidPlace(o,r=0,force=0){if(!force&&!solidHit(o.x,o.y,r))return true;const ox=o.x,oy=o.y;for(let n=1;n<=24;n++){const rr=n*6;for(let i=0;i<16;i++){const a=(i+n*5)*TAU/16;o.x=ox+Math.cos(a)*rr;o.y=oy+Math.sin(a)*rr;if(!solidHit(o.x,o.y,r))return true}}o.x=ox;o.y=oy;solidResolve(o,r);return !solidHit(o.x,o.y,r)}
 
-function drawSolidDebug(){if(!debugSolid)return;solidSync();const x0=Math.floor(cam.x/T)-4,y0=Math.floor(cam.y/T)-4,x1=Math.floor((cam.x+VW)/T)+4,y1=Math.floor((cam.y+VH)/T)+4;ctx.save();ctx.strokeStyle='#ff35e8';ctx.lineWidth=1;for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const q=solidAt(tx,ty);if(!q)continue;ctx.beginPath();ctx.ellipse(q.x-cam.x,q.y-cam.y,q.rx,q.ry,0,0,TAU);ctx.stroke()}ctx.restore()}
+function drawSolidDebug(){if(!debugSolid)return;solidSync();const x0=Math.floor(cam.x/T)-4,y0=Math.floor(cam.y/T)-4,x1=Math.floor((cam.x+VW)/T)+4,y1=Math.floor((cam.y+VH)/T)+4;ctx.save();ctx.strokeStyle='#ff35e8';ctx.lineWidth=1;for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const q=solidAt(tx,ty);if(!q)continue;ctx.beginPath();if(q.round&&ctx.roundRect)ctx.roundRect(q.x-cam.x-q.rx,q.y-cam.y-q.ry,q.rx*2,q.ry*2,q.round);else ctx.ellipse(q.x-cam.x,q.y-cam.y,q.rx,q.ry,0,0,TAU);ctx.stroke()}ctx.restore()}
 
 // stages open one after another, in story order: beat 2 bosses (or win) on a stage to open the next
 
