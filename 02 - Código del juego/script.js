@@ -17,7 +17,9 @@ const ACC_CFG=(()=>{
 
 })();
 
-function saveAcc(){
+function enlaceCatalogo(){const a=document.getElementById('catalogoFX');if(a)a.href='ui/pixelfx/catalogo/index.html'+(ACC_CFG.photosens?'?seguro=1':'')}
+enlaceCatalogo();
+function saveAcc(){enlaceCatalogo();
 
   try{localStorage.setItem(ACC_KEY,JSON.stringify(ACC_CFG))}catch(e){}
 
