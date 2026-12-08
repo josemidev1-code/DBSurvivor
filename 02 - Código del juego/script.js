@@ -4353,6 +4353,8 @@ function fire(id,m,st,ps){
      const ch=st.charge||0.25,dur=st.dur*(ev?1.3:1);
 
      {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};
+     // Gohan SSJ2: sostiene primero un haz corto y estrecho; luego alcanza toda la línea.
+     if(id==='fskame'&&S.hid==='gohan'&&P.form===2&&ANIM_SET.h.gohan[2].pack.includes('/038_'))bm.empuje038={len:bm.len,wid:bm.wid};
      // Kamehameha y sus variantes: carga, rayo e impacto de pixelfx (efectos_pixelfx.js); si no carga, el rayo de siempre
      if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm)}beams.push(bm)}
 
@@ -5310,9 +5312,12 @@ function update(dt){
 
   // beams
 
-  for(const b of beams){b.t+=dt;const fx=Math.cos(b.a)<0?-1:1,hp=b.hero?heroHand(b.t<0?0:1,fx<0):null;if(hp){b.x=hp[0];b.y=hp[1]}else{b.x=P.x+fx*(b.t<0?-10:15);b.y=P.y-(b.t<0?14:19)}
+  for(const b of beams){if(b.empuje038)b.suave038=sensible038();b.t+=dt;const fx=Math.cos(b.a)<0?-1:1,hp=b.hero?heroHand(b.t<0?0:1,fx<0):null;if(hp){b.x=hp[0];b.y=hp[1]}else{b.x=P.x+fx*(b.t<0?-10:15);b.y=P.y-(b.t<0?14:19)}
 
-    if(b.hero&&b.t>=0&&b.t<b.dur*0.8){cam.shake=Math.max(cam.shake||0,b.big?2.5:1.5);if(Math.random()<0.6)parts.push({x:b.x+rnd(-3,3),y:b.y+rnd(-3,3),vx:-fx*rnd(20,60),vy:rnd(-30,30),t:0.25,c:b.col[Math.random()<0.5?1:2],s:2})}
+    if(b.empuje038&&b.t>=0){const z=b.empuje038,k=clamp((b.t/b.dur-.43)/.16,0,1),v=k*k*(3-2*k);
+      b.len=z.len*(.45+.55*v);b.wid=z.wid*(.44+.56*v);
+      if(b.pfx){b.pfx.o.len=b.len;b.pfx.o.wid=b.wid;b.pfx.o.palma038=true}}
+    if(b.hero&&b.t>=0&&b.t<b.dur*0.8){cam.shake=Math.max(cam.shake||0,b.big?2.5:1.5);if(Math.random()<0.6)parts.push({x:b.x+rnd(-3,3),y:b.y+rnd(-3,3),vx:-fx*rnd(20,60),vy:rnd(-30,30),t:0.25,oculta038:b.suave038,c:b.col[Math.random()<0.5?1:2],s:2})}
 
     if(b.t>=0){b.tick-=dt;if(b.tick<=0){b.tick=0.1;const ca=Math.cos(b.a),sa=Math.sin(b.a);
 
@@ -7024,7 +7029,17 @@ function heroTilt(left,mx,my){return 0;// Josemi, 4 nov.: al girar el tronco se 
 
 // rayos de pixelfx: todos los rayos del jugador, con sus colores; algunos con estilo propio (los de espiral, «espiral»)
 const PFX_RAYO=/./,PFX_ESTILO={galick:'galick',finalflash:'flash',masenko:'masenko',makanko:'espiral',hellflash:'flash',heatdome:'flash',gamma:'flash',doublesunday:'galick',milky:'galick',gomahwave:'galick',gloriowave:'galick'};
+function sensible038(){return ACC_CFG.photosens||MEDIA_REDUCIDA.matches}
 function drawBeam(b){
+  if(b.empuje038&&sensible038()){
+    const x=Math.round(b.x-cam.x),y=Math.round(b.y-cam.y);ctx.save();ctx.translate(x,y);ctx.rotate(b.a);
+    if(b.t<0){const r=b.t<-.3?1:2;ctx.fillStyle='#6297b5';ctx.fillRect(-r,-r,r*2,r*2)}
+    else{const len=b.len*(1-Math.pow(1-Math.min(1,b.t/.12),4)),w=b.wid;
+      // Silueta completa sin destellos, ni anillos pulsantes, ni una franja blanca prolongada.
+      for(const [color,factor] of [['#396583',1],['#5987a1',.67],['#7799aa',.28]]){
+        ctx.beginPath();ctx.moveTo(0,-1);ctx.lineTo(Math.min(16,len),-w*.5*factor);ctx.lineTo(len,-w*.5*factor);ctx.lineTo(len,w*.5*factor);ctx.lineTo(Math.min(16,len),w*.5*factor);ctx.lineTo(0,1);ctx.closePath();ctx.fillStyle=color;ctx.fill()}}
+    ctx.restore();return}
+
   if(b.pfx&&window.PFX&&PFX.drawBeam(ctx,b,b.x-cam.x,b.y-cam.y))return;
 
   const ox=Math.round(b.x-cam.x),oy=Math.round(b.y-cam.y),t=b.t;
@@ -7259,7 +7274,7 @@ function render(time){
 
   cam.x+=(P.x-VW/2-cam.x)*0.18;cam.y+=(P.y-10-VH/2-cam.y)*0.18;
 
-  const ox=cam.x,oy=cam.y;cam.x+=sx;cam.y+=sy;
+  const ox=cam.x,oy=cam.y;if(!beams.some(b=>b.suave038)){cam.x+=sx;cam.y+=sy}
 
   drawWorld(time);
 
@@ -7299,7 +7314,7 @@ function render(time){
   for(const e of list){
 
     if(e.hermanoM){HERMANOS_MURASAKI.actor(ctx,e,cam.x,cam.y);continue}
-    if(e===P){const x=P.x-cam.x,y=P.y-cam.y;ctx.save();ctx.translate(x,y);ctx.scale(0.5,0.5);ctx.translate(-x,-y);shadow(x,y,P.moving&&!P.cast&&(P.anim*1.2|0)%4===2?18:16);
+    if(e===P){for(const b of beams)if(b.empuje038&&b.t>=0)drawBeam(b);const x=P.x-cam.x,y=P.y-cam.y;ctx.save();ctx.translate(x,y);ctx.scale(0.5,0.5);ctx.translate(-x,-y);shadow(x,y,P.moving&&!P.cast&&(P.anim*1.2|0)%4===2?18:16);
 
       if(P.form>0){const fl=auraFlames(heroAura(S.hid,P.form)),f=(time*14|0)%3;
 
@@ -7465,7 +7480,7 @@ function render(time){
     else if(p.k==='disc'&&window.PFX&&PFX.disc&&PFX.disc(ctx,x,y,p.r,p.col,Math.atan2(p.vy,p.vx),time)){}
     else if(p.k==='disc'){const im=discSprite(Math.round(p.r)+2,p.col,(time*24|0)%4);ctx.globalAlpha=0.35;ctx.drawImage(im,x-(im.width>>1)-Math.round(p.vx*0.02),y-(im.height>>1)-Math.round(p.vy*0.02));ctx.globalAlpha=1;ctx.drawImage(im,x-(im.width>>1),y-(im.height>>1))}}
 
-  for(const b of beams)drawBeam(b);
+  for(const b of beams)if(!b.empuje038||b.t<0)drawBeam(b);
 
   for(const b of bombs){const k=b.t/b.fall,r=Math.round(b.rad*0.45),x=X(b.x),y=Y(b.y)-Math.round((1-k)*160);
 
@@ -7477,7 +7492,7 @@ function render(time){
 
     for(let i=0;i<n;i++){const a=P.orbA+i*TAU/n,x=X(P.x+Math.cos(a)*rad),y=Y(P.y-8+Math.sin(a)*rad);circ(x,y,4,OUTL);circ(x,y,3,m.evo?'#ffe066':'#f2911a');ctx.fillStyle='#d81e1e';ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle='#fff0b0';ctx.fillRect(x-2,y-2,1,1)}}
 
-  for(const p of parts){if(p.ring){ring(X(p.x),Y(p.y),Math.round(p.r*(1-p.t/p.T)),p.c,2);continue}ctx.fillStyle=p.c;ctx.fillRect(X(p.x),Y(p.y),p.s,p.s)}
+  for(const p of parts){if(p.oculta038)continue;if(p.ring){ring(X(p.x),Y(p.y),Math.round(p.r*(1-p.t/p.T)),p.c,2);continue}ctx.fillStyle=p.c;ctx.fillRect(X(p.x),Y(p.y),p.s,p.s)}
 
   // las explosiones grandes, algo transparentes para que se vea lo que pasa debajo
 

@@ -211,7 +211,7 @@ window.PFX = {
   },
   draw(ctx, X, Y) {
     // la explosión final sigue en la punta cuando el juego ya ha quitado el rayo
-    for (const e of rayos) if (e.t >= e.b.T + e.b.dur) pintaRayo(ctx, e, X(e.wx), Y(e.wy));
+    for (const e of rayos) if (!e.b.suave038 && e.t >= e.b.T + e.b.dur) pintaRayo(ctx, e, X(e.wx), Y(e.wy));
     for (const e of live) {
       clearFrame(e.frame); e.fx.draw(e.frame); composite(e.frame, e.img.data, null);
       e.g.putImageData(e.img, 0, 0);

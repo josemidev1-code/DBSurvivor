@@ -168,7 +168,7 @@ export function draw(p, t, o) {
       }
     }
     // fogonazo en las manos
-    orb(p, HX, HY, Math.min(7, w0 * 0.6) + 0.4 * Math.sin(u * 50), C, u);
+    orb(p, HX, HY, o.palma038 ? Math.min(2, w0 * .55) : Math.min(7, w0 * 0.6) + 0.4 * Math.sin(u * 50), C, u);
     // la cabeza del rayo: más ancha, con rayos hacia atrás y anillos
     const EX = HX + Lc, hr = esp ? w0 * 1.6 + 1 : w0 * (o.estilo === "flash" ? 1.6 : 1.3);
     for (let i = 0; i < 6; i++) {
