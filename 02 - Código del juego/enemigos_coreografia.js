@@ -70,21 +70,44 @@ const KAME_ENEMIGOS=(()=>{
  }
  // Diálogo local del amago: un solo sello estático, sin fuentes web ni destellos.
  // El rabo vincula la exclamación a Cui, no al jefe/HUD. Nunca reemplaza el carril.
- let fraseCui;
- function bocadilloCui(g,x,y){
-  if(!fraseCui){
+ const frasesCui={};
+ function bocadilloCui(g,x,y,ancla){
+  if(!frasesCui[ancla]){
    const c=document.createElement('canvas');c.width=37;c.height=12;const p=c.getContext('2d');
    const tinta='#292638',papel='#fff3d8';p.fillStyle=tinta;p.fillRect(1,0,35,9);p.fillRect(0,1,37,7);
-   p.fillRect(16,8,6,2);p.fillRect(18,10,4,1);p.fillRect(20,11,2,1);
-   p.fillStyle=papel;p.fillRect(1,1,35,7);p.fillRect(17,8,4,1);p.fillRect(19,9,2,1);
+   p.fillRect(Math.max(0,ancla-4),8,6,2);p.fillRect(ancla-2,10,4,1);p.fillRect(ancla,11,2,1);
+   p.fillStyle=papel;p.fillRect(1,1,35,7);p.fillRect(ancla-3,8,4,1);p.fillRect(ancla-1,9,2,1);
    const tipo={F:[7,4,6,4,4],R:[6,5,6,5,5],E:[7,4,6,4,7],Z:[7,1,2,4,7],'¡':[1,0,1,1,1],'!':[1,1,1,0,1]};
    p.fillStyle=tinta;let col=3;for(const ch of '¡FREEZER!'){const w=ch==='!'||ch==='¡'?1:3;
     tipo[ch].forEach((bits,f)=>{for(let j=0;j<w;j++)if(bits&(1<<(w-1-j)))p.fillRect(col+j,2+f,1,1)});col+=w+1}
-   fraseCui=c
+   frasesCui[ancla]=c
   }
-  g.drawImage(fraseCui,Math.round(x)-20,Math.round(y)-15)
+  g.drawImage(frasesCui[ancla],Math.round(x)-ancla,Math.round(y)-15)
  }
- function guide(g,e,x,y){
+ // El texto es ornamental: antes de dibujarlo respeta el HUD, Goku y las marcas
+ // reales (también el carril del propio Cui si apunta hacia arriba).
+ function anclaVoz(e,x,y,vw,vh,hud,p,rivales,priorizar=true){
+  const red=Math.round,top=red(y-(e.dh||e.h||27)-7)-15;
+  if(top<(vw/hud<285?55:41)*hud||top+12>=vh)return 0;
+  let antes=true;if(priorizar)for(const o of rivales){if(o===e){antes=false;continue}
+   if(!o.dead&&o.choreo?.key==='fintaCui'&&o.choreo.t<.62&&Math.abs(o.x-e.x)<52&&Math.abs(o.y-e.y)<26&&
+    (o.y<e.y||(o.y===e.y&&antes))&&anclaVoz(o,x+o.x-e.x,y+o.y-e.y,vw,vh,hud,p,rivales,false))return 0;
+  }
+  for(const a of [20,32,3]){const xx=red(x)-a;if(xx<1||xx+37>=vw)continue;
+   const cruza=(cx,cy,w,h)=>xx<cx+w+1&&xx+38>cx&&top<cy+h+1&&top+13>cy;
+   if(cruza(x+p.x-e.x-10,y+p.y-e.y-30,20,31))continue;
+   let libre=true;for(const o of rivales){const s=o.choreo;if(o.dead||!s)continue;
+    const rx=x+o.x-e.x,ry=y+o.y-e.y,alto=o.dh||o.h||27,d=defs[s.key];
+    if(o!==e&&cruza(rx-9,ry-alto-9,18,alto+10)){libre=false;break}
+    if(!d||s.t>=d.warn)continue;
+    for(const dir of d.side){const l=lane(d,s,dir);
+     for(let j=12;j<d.reach;j+=13)if(cruza(red(rx+l.ox+l.dx*j)-1,red(ry+l.oy+l.dy*j)-1,4,3)){libre=false;break}
+     if(!libre)break
+    }if(!libre)break
+   }if(libre)return a
+  }return 0
+ }
+ function guide(g,e,x,y,voz) {
   if(e.fuse!==undefined){
    // La misma distancia euclídea que el chequeo de daño. Sin cambios intermitentes de brillo.
    const q=1-Math.max(0,e.fuse)/FUSE;
@@ -94,7 +117,7 @@ const KAME_ENEMIGOS=(()=>{
   const s=e.choreo;if(!s)return;const d=defs[s.key];
   if(s.key==='fintaCui'&&s.fire<3){
    // Tres muescas mantienen legible la longitud de la salva, también sin color o movimiento.
-   const yy=Math.round(y-(e.dh||e.h||22)-7);if(s.t<.62)bocadilloCui(g,x,yy);g.save();for(let i=s.fire;i<3;i++){const xx=Math.round(x-5+i*4);g.fillStyle='#422d36';g.fillRect(xx-1,yy-1,4,4);g.fillStyle='#ffdc9e';g.fillRect(xx,yy,2,2)}g.restore()
+   const yy=Math.round(y-(e.dh||e.h||22)-7);if(s.t<.62){const a=voz?anclaVoz(e,x,y,voz.w,voz.h,voz.hud,voz.p,voz.rivales):20;if(a)bocadilloCui(g,x,yy,a)}g.save();for(let i=s.fire;i<3;i++){const xx=Math.round(x-5+i*4);g.fillStyle='#422d36';g.fillRect(xx-1,yy-1,4,4);g.fillStyle='#ffdc9e';g.fillRect(xx,yy,2,2)}g.restore()
   }if(s.t>=d.warn)return;
   g.save();g.fillStyle=d.color;
   const progress=s.t/d.warn,last=d.reach+6;

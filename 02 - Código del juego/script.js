@@ -5524,7 +5524,7 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
 
   else if(A.R.length>1)i=scFrame(A,t);else bob=Math.round(Math.sin(t*6+e.x*0.07)*1);
 
-  const EC=T.hero?walkCfg(T.hero[0],T.hero[1]):{},EB=o[(EC.base||[])[0]]||o.Idle,WQ=A===o.Walk&&o.Idle?(o.Paso&&o.Paso.R.length>1?(left?o.Paso.L:o.Paso.R):(left?o.Walk.L:o.Walk.R)):null,im=WQ?WQ[Math.abs((e.anim*1.2+e.x*0.05)|0)%WQ.length]:(left?A.L:A.R)[i]||A.R[0],z=e.boss?0.62:(T.z||0.5),w=im.width*z,hh=im.height*z;e.dh=hh;if(guion)KAME_ENEMIGOS.guide(ctx,e,x,y);ctx.drawImage(im,Math.round(x-w/2),Math.round(y-hh+bob),w,hh);
+  const EC=T.hero?walkCfg(T.hero[0],T.hero[1]):{},EB=o[(EC.base||[])[0]]||o.Idle,WQ=A===o.Walk&&o.Idle?(o.Paso&&o.Paso.R.length>1?(left?o.Paso.L:o.Paso.R):(left?o.Walk.L:o.Walk.R)):null,im=WQ?WQ[Math.abs((e.anim*1.2+e.x*0.05)|0)%WQ.length]:(left?A.L:A.R)[i]||A.R[0],z=e.boss?0.62:(T.z||0.5),w=im.width*z,hh=im.height*z;e.dh=hh;if(guion)KAME_ENEMIGOS.guide(ctx,e,x,y,e.choreo?.key==='fintaCui'&&e.choreo.t<.62?{w:VW,h:VH,hud:SC*DPR>2?.5:1,p:P,rivales:enemies}:null);ctx.drawImage(im,Math.round(x-w/2),Math.round(y-hh+bob),w,hh);
 
   if(e.flash>0&&!ACC_CFG.photosens){ctx.globalAlpha=0.55;const wi=e.spr.pkw||(e.spr.pkw={});const key=A===o.Hurt?'h'+left:'x';if(!wi[key])wi[key]=tintC(im,'#ffffff');ctx.drawImage(wi[key],Math.round(x-w/2),Math.round(y-hh+bob),w,hh);ctx.globalAlpha=1}
 

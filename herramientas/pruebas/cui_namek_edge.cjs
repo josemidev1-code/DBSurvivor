@@ -1,6 +1,7 @@
 // Se ejecuta dentro del Edge real que abre el index.html del jugador.
 const assert=require('node:assert/strict');
 module.exports=async function comprobarCui(ev,wait,call){
+ if(process.argv.includes('--cui-movil'))return require('./cui_alertas_moviles_edge.cjs')(ev,wait,call);
  const media=process.argv.includes('--capturas-cui');
  await ev("AS.start('goku','namek');AS.enemySprite('cuiE')");
  for(let i=0;i<80;i++){if(await ev("!!AS.enemySprite('cuiE').pk?.Cast"))break;await wait(100)}
@@ -15,7 +16,7 @@ module.exports=async function comprobarCui(ev,wait,call){
    const e=AS.spawnAt('cuiE',-85,0);e.x=p.x-85;e.y=p.y;e.spd=0;e.powT=e.choreoCd=0;e.shootT=.03;
    const frames=[],cv=document.querySelector('#game'),scale=2*Math.max(1,Math.floor(Math.round(Math.min(innerWidth,innerHeight)*devicePixelRatio/200)/2));const initial=p.hp,shots=new Map(),poses=new Set(),facings=[],origDraw=KI_COMUN.draw;
    let start=null,last=null,guideCount=0,drawn=0;
-   const origGuide=KAME_ENEMIGOS.guide;KAME_ENEMIGOS.guide=(g,o,x,y)=>{if(o===e)guideCount++;return origGuide(g,o,x,y)};
+   const origGuide=KAME_ENEMIGOS.guide;KAME_ENEMIGOS.guide=(g,o,x,y,...opt)=>{if(o===e)guideCount++;return origGuide(g,o,x,y,...opt)};
    KI_COMUN.draw=(g,k,b,...args)=>{if(k==='hostil')drawn++;return origDraw(g,k,b,...args)};
    const key=type=>dispatchEvent(new KeyboardEvent(type,{code:'ArrowDown',key:'ArrowDown',bubbles:true}));
    try{for(let i=0;i<(action==='control'?36:84);i++){
