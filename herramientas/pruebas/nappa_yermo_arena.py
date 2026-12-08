@@ -24,6 +24,9 @@ def ensayo(b):
     pos=next(i for i,f in enumerate(antes) if f[:2]==['budokai',1])
     assert antes[pos]==['budokai',1,'piccoloB','budokai','23.º TENKAICHI BUDOKAI','budokai',False,'23.º TENKAICHI BUDOKAI · derrota al jefe y elige una mejora',False]
     antes[pos]=['budokai',1,'piccoloB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora',False]
+    pos=next(i for i,f in enumerate(antes) if f[:2]==['namek',2])
+    assert antes[pos]==['namek',2,'zarbon','namek','NAMEK · ORILLA DEL LAGO',None,False,'NAMEK · ORILLA DEL LAGO · derrota al jefe y elige una mejora',False]
+    antes[pos]=['namek',2,'zarbon','budokai','TORNEO DE ARTES MARCIALES','budokai',False,'TORNEO DE ARTES MARCIALES · derrota al jefe y elige una mejora',False]
     assert len(antes)==119 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
     fila=next(r for r in rows if r[:2]==['tierra',2])
     assert fila[2:7]==['nappa','tierra','TIERRA · YERMO','spire',False] and 'TORNEO' not in fila[7]

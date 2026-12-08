@@ -52,10 +52,11 @@ def main():
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   old=subprocess.check_output(['git','-C',str(ROOT),'show',BASE+':02 - Código del juego/script.js'])
   original,err,antes=pagina(b,(760,390),2,old);base=original.evaluate(MATRIZ);info=pinta(original,True);assert not err;original.close()
-  p,err,ahora=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(base,rows) if a!=v];assert len(base)==len(rows)==120 and len(cambios)==1,cambios
+  p,err,ahora=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(base,rows) if a!=v];assert len(base)==len(rows)==120 and len(cambios)==2,cambios
+  lago=next((a,v) for a,v in cambios if a[:2]==['namek',2]);assert lago[0][2:7]==['zarbon','namek','budokai','TORNEO DE ARTES MARCIALES','budokai'] and lago[1][2:7]==['zarbon','namek','namek','NAMEK · ORILLA DEL LAGO',None];cambios.remove(lago)
   ant,nue=cambios[0];assert ant[:6]==['budokai',1,'piccoloB','budokai','kame','KAME HOUSE'] and nue[:10]==['budokai',1,'piccoloB','budokai','budokai','23.º TENKAICHI BUDOKAI','budokai',False,False,True] and nue[10]=='¡MA JUNIOR!'
   assert len(antes)==24 and [k for k in antes if antes[k]!=ahora[k]]==['budokai'] and ahora['budokai'].startswith('MA JUNIOR · ') and antes['budokai'].startswith('PICCOLO DAIMAKU · ')
-  print(json.dumps({'base':info,'sin_cambios':119,'fichas_intactas':23,'antes':ant,'ahora':nue,'prueba':p.evaluate(FISICA)},ensure_ascii=False),flush=True);assert not err;p.close()
+  print(json.dumps({'base':info,'sin_cambios':118,'fichas_intactas':23,'antes':ant,'ahora':nue,'prueba':p.evaluate(FISICA)},ensure_ascii=False),flush=True);assert not err;p.close()
   for dim in [(760,390),(320,568)]:
    for dpr in [1,2]:
     p,err,_=pagina(b,dim,dpr);print(dim,dpr,pinta(p,False),flush=True)

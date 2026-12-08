@@ -4553,7 +4553,7 @@ function director(dt){
 
   if(S.endless&&S.t>=S.nextEndless){S.nextEndless=S.t+90;const b=MAPS[S.map].bosses;spawnBoss(b[(Math.random()*b.length)|0])}}
 
-function spawnBoss(id,final){islandStart(id);const a=rnd(TAU);S.bossN=S.bossIdx-1;if(S.endless)S.bossN=4;const e=spawn(id,P.x+Math.cos(a)*90,P.y+Math.sin(a)*90);e.final=!!final;S.boss=e;e.powT=1.8;
+function spawnBoss(id,final){islandStart(id);const a=rnd(TAU);S.bossN=S.bossIdx-1;if(S.endless)S.bossN=4;const e=spawn(id,P.x+Math.cos(a)*90,P.y+Math.sin(a)*90);if(S.isl?.namekZarbon)orillaZarbonSalida(e,a);e.final=!!final;S.boss=e;e.powT=1.8;
 
   S.banner={t:3,text:'¡'+nombreDeEtapa(S.map,id,S.bossIdx,S.endless)+'!',sub:S.isl.name+' · derrota al jefe y elige una mejora',boss:1};sfx('boss');cam.shake=6;if(window.PFX&&PFX.llegada)PFX.llegada(e.x,e.y)}
 
@@ -6301,12 +6301,24 @@ const WORLD={
 
 })();
 
-function onWaterAt(x,y){const W=WORLD[MAPK];if(S&&S.isl)return !!S.isl.jardinMurasaki&&window.JardinMurasaki.mojado(x-S.isl.x,y-S.isl.y);return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
+function onWaterAt(x,y){const W=WORLD[MAPK];if(S?.isl?.namekZarbon)return orillaZarbonMojada(x,y,S.isl);if(S&&S.isl)return !!S.isl.jardinMurasaki&&window.JardinMurasaki.mojado(x-S.isl.x,y-S.isl.y);return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
 
 // ---------- boss island: each boss fight teleports you to a floating arena themed after the stage ----------
 
 const ISLR=11;
 
+// Recorte de 45 casillas de agua conectada ya presente en el terreno público de Namek.
+const LAGO_ZARBON={x:43,y:-69};
+function orillaZarbonMojada(x,y,I){return isWater(LAGO_ZARBON.x+Math.floor((x-I.x)/T),LAGO_ZARBON.y+Math.floor((y-I.y)/T))}
+function orillaZarbonSalida(e,a){
+ const I=S.isl,d=e.r+5; // Margen para el primer paso del jefe en el mismo tick del director.
+ function seca(x,y){if(solidHit(x,y,d)||Math.hypot(x-I.x,y-I.y)>ISLR*T-10-d)return false;
+  if(orillaZarbonMojada(x,y,I))return false;
+  for(let n=0;n<8;n++){const q=n*TAU/8;if(orillaZarbonMojada(x+d*Math.cos(q),y+d*Math.sin(q),I))return false}return true}
+ if(seca(e.x,e.y))return;
+ // Conserva la dirección inicial siempre que sea posible. No consume azar, no modifica los atributos del jefe.
+ for(let j=1;j<=16;j++)for(const signo of [-1,1]){const q=a+signo*j*TAU/32,x=P.x+90*Math.cos(q),y=P.y+90*Math.sin(q);if(seca(x,y)){e.x=x;e.y=y;return}}
+}
 const BOSS_ARENAS=[{map:'kame',name:'KAME HOUSE',landmark:'kamehouse'},
 
  {map:'budokai',name:'TORNEO DE ARTES MARCIALES',landmark:'budokai'},
@@ -6334,6 +6346,7 @@ function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=
    if(Math.abs(mx)===7&&Math.abs(my)===6)return DECOR.flag;
    return null
  }
+ if(I.namekZarbon){const x=mx+LAGO_ZARBON.x,y=my+LAGO_ZARBON.y;return isWater(x,y)?null:WORLD.namek.decor(x,y,h2(x,y,3))}
  if(r>ISLR)return null;if(mx===0&&my===-6)return DECOR[I.landmark];
 
  if(Math.abs(mx)<4&&my>-9&&my<-3)return null;
@@ -6355,8 +6368,9 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const jardin=window.JardinMurasaki;
   // El primer Dodoria de Namek usa la arena namekiana existente. Ginyu comparte el decorado, no esta marca de encuentro.
   const namekDodoria=S.map==='namek'&&id==='dodoria'&&S.bossIdx===1&&!S.endless;
+  const namekZarbon=S.map==='namek'&&id==='zarbon'&&S.bossIdx===2&&!S.endless;
   const tierraNappa=S.map==='tierra'&&id==='nappa'&&S.bossIdx===2&&!S.endless;
-  const arena=esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const arena=esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6390,6 +6404,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
       if(r>ISLR&&r<ISLR+2)ctx.drawImage(groundTile(TILES.budoStand,mx,my),x,y);else W.tile(mx,my,x,y,wf);
       continue
     }
+    if(I.namekZarbon){W.tile(tx-ax+LAGO_ZARBON.x,ty-ay+LAGO_ZARBON.y,x,y,wf);continue}
     if(inI(tx,ty)){const mx=tx-ax,my=ty-ay,r=Math.hypot(tx+0.5-ax,ty+0.5-ay);
 
       if(I.tierraNappa)W.tile(mx,my,x,y,wf);else if(r<3.2||W.special(mx,my))ctx.drawImage(groundTile(TILES.stone,tx,ty),x,y);else W.tile(mx,my,x,y,wf);
@@ -6412,6 +6427,10 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
     else ctx.drawImage((I.namekDodoria?TILES.water:TILES.sea)[(wf+((tx+ty)&1))%4],x,y)}
 
+  if(I.namekZarbon){
+    // Límite del encuentro, no del lago: deja ambas orillas y el agua accesibles. Sin texturas nuevas.
+    ctx.save();ctx.fillStyle='rgba(25,51,48,.25)';ctx.beginPath();ctx.rect(-2,-2,VW+4,VH+4);ctx.arc(I.x-cx,I.y-cy,ISLR*T-10,0,TAU,true);ctx.fill('evenodd');ctx.restore()
+  }
   for(let ty=ty0-3;ty<=ty1+1;ty++)for(let tx=tx0-3;tx<=tx1+1;tx++){const d=islandDecor(tx,ty);if(d)drawLivingDecor(d,tx*T-cx-d.width/2+8,ty*T-cy-d.height/2+8,time)}}
 
 // ---------- breakable crates + Dragon Balls lying around the map ----------
