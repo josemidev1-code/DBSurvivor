@@ -4123,7 +4123,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;
 
   if(e.code==='KeyM')toggleMute();
 
-  if(/^(Arrow|Space)/.test(e.code)&&state==='play')e.preventDefault()});
+  if(/^(Arrow|Space)/.test(e.code)&&state==='play'&&!(e.code==='Space'&&e.target?.closest?.('#hudBtns button')))e.preventDefault()});
 
 addEventListener('keyup',e=>{keys[e.code]=false});
 
@@ -7526,7 +7526,7 @@ function hudR(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 // Marco del HUD con el mismo estilo que las ventanas (bisel claro arriba, oscuro abajo, remaches): 13 nov.
 const HUD_MIX={};function hudMix(c,t,f){const k=c+t+f;if(HUD_MIX[k])return HUD_MIX[k];if(!/^#[0-9a-f]{6}$/i.test(c))return c;const n=parseInt(c.slice(1),16),T=t?255:0,m=v=>Math.round(v*(1-f)+T*f);return HUD_MIX[k]=`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
 function hudPanel(x,y,w,h,edge='#f97316',fill='#0c1130'){
-  const a=ctx.globalAlpha;ctx.globalAlpha=a*0.94;const L=hudMix(edge,1,.5),D=hudMix(edge,0,.45);
+  const a=ctx.globalAlpha;if(ACC_CFG.contrast){fill='#050b15';edge='#f8edd2'}ctx.globalAlpha=a*(ACC_CFG.contrast?1:0.94);const L=hudMix(edge,1,.5),D=hudMix(edge,0,.45);
   hudR(x+1,y,w-2,h,'#04060f');hudR(x,y+1,w,h-2,'#04060f');
   hudR(x+1,y+1,w-2,h-2,edge);hudR(x+2,y+1,w-4,1,L);hudR(x+1,y+2,1,h-4,L);hudR(x+2,y+h-2,w-4,1,D);hudR(x+w-2,y+2,1,h-4,D);
   hudR(x+3,y+3,w-6,h-6,'#04060f');hudR(x+3,y+4,w-6,h-7,fill);hudR(x+4,y+4,w-8,1,'rgba(255,255,255,.14)');hudR(x+4,y+h-5,w-8,1,'rgba(0,0,0,.35)');
@@ -7539,6 +7539,7 @@ function hudBar(x,y,w,h,f,c,hi,lo,lag,ticks=10){
   if(ticks)for(let i=1;i<ticks;i++)hudR(x+Math.round(w*i/ticks),y,1,h,'rgba(4,6,15,.42)')}
 function hudPill(t,y,col,edge,cx,size=8){const w=t.length*size+12,h=size+6,x=Math.round(cx-w/2);hudPanel(x,y,w,h,edge);text(t,x+w/2,y+3,col,size);return h}
 function hudCut(t,max){if(t.length<=max)return t;t=t.replace(/\s*\(.*?\)\s*/g,' ').trim();if(t.length<=max)return t;const w=t.split(' ');let o='';for(const x of w){if((o?o.length+1:0)+x.length>max)break;o=o?o+' '+x:x}return o||t.slice(0,Math.max(1,max-1))+'.'}
+function hudLines(value,width,limit){const words=String(value).trim().split(/\s+/),out=[];let line='';for(const w of words){if(line&&(line+' '+w).length>width){out.push(line);line=''}if(w.length>width){if(line){out.push(line);line=''}for(let i=0;i<w.length;i+=width){const frag=w.slice(i,i+width);if(frag.length===width)out.push(frag);else line=frag}}else line+=(line?' ':'')+w}if(line)out.push(line);if(out.length>limit){out.length=limit;out[limit-1]=out[limit-1].slice(0,width-1)+'…'}return out}
 function hudFace(hid,form){const k=hid+':'+form;if(k in HUD_FACE)return HUD_FACE[k];HUD_FACE[k]=null;
   try{const src=portrait(hid,form);if(src){const im=new Image();im.onload=()=>{const c=mk(26,26),g=c.getContext('2d'),iw=im.naturalWidth,ih=im.naturalHeight,z=Math.min(26/iw,26/ih);g.imageSmoothingEnabled=z<1;if(z<1)g.imageSmoothingQuality='high';const dw=Math.round(iw*z),dh=Math.round(ih*z);g.drawImage(im,(26-dw)>>1,(26-dh)>>1,dw,dh);HUD_FACE[k]=c};im.src=src}}catch(e){}
   return null}
@@ -7552,36 +7553,37 @@ function hud(time){
   const calm=ACC_CFG.photosens||MEDIA_REDUCIDA.matches;
   if(fHp<0.3&&!calm){const a=(0.16+0.1*Math.sin(time*6))*(1.25-fHp*2.5);for(let i=0;i<4;i++){const d=i*4+2,c='rgba(239,68,68,'+(a*(1-i/4)).toFixed(3)+')';hudR(i*4,i*4,HW-i*8,4,c);hudR(i*4,HH-d-2,HW-i*8,4,c);hudR(i*4,i*4+4,4,HH-i*8-8,c);hudR(HW-d-2,i*4+4,4,HH-i*8-8,c)}}
 
-  // Arriba a la izquierda: retrato, nombre, nivel, vida y experiencia
-  {const H=HEROES[S.hid],fo=P.form>0?H.forms[P.form]:'',cw=mini?HW-12:Math.min(176,Math.max(120,Math.floor(HW/2-68))),x=6,y=5,w=cw,h=38;
-    hudPanel(x,y,w,h);
-    hudR(x+4,y+4,30,30,'#04060f');hudR(x+5,y+5,28,28,'#1d2758');hudR(x+5,y+5,28,1,'#f97316');
-    const fc=hudFace(S.hid,P.form);if(fc)ctx.drawImage(fc,x+6,y+6);
-    const bx=x+38,bw=w-43,lv='NV.'+P.lvl,room=Math.floor((bw-lv.length*8-4)/8);
-    let nm=fo&&(H.name.length+fo.length+1)<=room?H.name+' '+fo:(fo&&fo.length<=room?fo:H.name);
-    text(hudCut(nm.toUpperCase(),room),bx,y+4,'#ffffff',8,'left');
-    text(lv,bx+bw,y+4,'#ffd23f',8,'right');
-    const low=fHp<0.25,mid=fHp<0.5,c=low?(calm?'#ef4444':(time*6|0)%2?'#ef4444':'#fb7185'):mid?'#f59e0b':'#22c55e',hi=low?'#fecaca':mid?'#fde68a':'#86efac',lo=low?'#991b1b':mid?'#b45309':'#15803d';
-    hudBar(bx,y+15,bw,10,fHp,c,hi,lo,HUDST.hp);
-    text(Math.ceil(Math.max(0,P.hp))+'/'+ps.maxhp,bx+bw/2,y+16,'#ffffff',8);
-    hudBar(bx,y+29,bw,4,P.xp/P.need,'#ffd23f','#fff3c4','#d97706',0,0)}
-
-  // Arriba en el centro: tiempo y las siete esferas
-  if(!mini){const pw=118,px=Math.round(HW/2-pw/2),m=Math.floor(S.t/60),s=Math.floor(S.t%60);
-    hudPanel(px,-3,pw,41,'#f59e0b');
-    text(m+':'+String(s).padStart(2,'0'),HW/2,3,'#ffd23f',16);
-    for(let i=0;i<7;i++){const bxx=px+6+i*15+1,byy=22,im=DBIMG[i+1];hudR(bxx,byy,13,13,'#04060f');
-      if(i<S.balls&&im&&im.complete&&im.naturalWidth){ctx.drawImage(im,bxx,byy,13,13)}else if(i<S.balls){hudR(bxx+2,byy+2,9,9,'#ea580c')}else{hudR(bxx+1,byy+1,11,11,'#1a1f3e');hudR(bxx+4,byy+4,5,5,'#2b3263')}}}
-
-  // Arriba a la derecha (o bajo el tiempo en pantallas estrechas): K.O., zeni y escenario
-  const statY=compact?42:5;let topY=44;
-  if(mini){const m=Math.floor(S.t/60),t=m+':'+String(Math.floor(S.t%60)).padStart(2,'0'),ko=S.kills+' KO',zn=String(S.zeni),w=Math.min(HW-12,(t.length+ko.length+zn.length)*8+40),x=Math.round(HW/2-w/2);hudPanel(x,45,w,15,'#f59e0b');text(t,x+6,49,'#ffd23f',8,'left');const kx=x+6+t.length*8+8;text(ko,kx,49,'#ffffff',8,'left');const cx=kx+ko.length*8+8;hudCoin(cx,49);text(zn,cx+10,49,'#ffd23f',8,'left');topY=62;if(S.balls>0){for(let i=0;i<S.balls&&i<7;i++){const im=DBIMG[i+1];if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,Math.round(HW/2-S.balls*6)+i*12,62,11,11)}topY=75}}
-  else{const ko=S.kills+' KO',zn=String(S.zeni),sub=(S.isl?S.isl.name:MAPS[S.map].name)+(S.diff?' · '+DIFF[S.diff].n:''),line=ko.length*8+zn.length*8+27,showSub=!compact&&HW>=560,w=Math.max(line,showSub?Math.min(sub.length*8,Math.floor(HW/2-82)):0)+12,h=showSub?28:15,x=compact?Math.round(HW/2-w/2):HW-6-w;
-    hudPanel(x,statY,w,h,'#3b4a9c');
-    text(ko,x+6,statY+4,'#ffffff',8,'left');
-    const cx=x+6+ko.length*8+10;hudCoin(cx,statY+4);text(zn,cx+10,statY+4,'#ffd23f',8,'left');
-    if(showSub)text(hudCut(sub,Math.floor((w-12)/8)),x+6,statY+16,'#9db4f5',8,'left');
-    if(compact)topY=60}
+  // Barra EXP transversal: progreso de nivel visible incluso cuando una técnica tapa el centro.
+  const tight=HW<285,railX=48,railW=HW-railX-5,exp=clamp(P.xp/P.need,0,1);
+  hudR(0,0,HW,9,'#0b172b');text('EXP '+Math.floor(exp*100)+'%',4,1,'#bdf9ff',6,'left');
+  hudBar(railX,2,railW,4,exp,'#25b7c8','#a3f7ef','#147b98',0,0);
+  const x=4,y=12,gap=3,heroW=tight?Math.floor((HW-11)*.53):Math.min(153,Math.floor((HW-12)*.35)),heroH=28;
+  const H=HEROES[S.hid],hp=Math.ceil(Math.max(0,P.hp))+'/'+ps.maxhp,lvl='N'+P.lvl,face=!tight&&heroW>=111;
+  hudPanel(x,y,heroW,heroH,'#5b8398','#0a1a2c');
+  if(face){const fc=hudFace(S.hid,P.form);if(fc)ctx.drawImage(fc,x+4,y+3,22,22)}
+  const bx=x+(face?29:5),bw=x+heroW-5-bx,room=Math.max(2,Math.floor((bw-lvl.length*6-4)/6));
+  text(hudCut(H.name.toUpperCase(),room),bx,y+4,'#f5f7fb',6,'left');text(lvl,bx+bw,y+4,'#b5f7eb',6,'right');
+  const low=fHp<.25,mid=fHp<.5;
+  hudBar(bx,y+14,bw,8,fHp,low?'#c73c48':mid?'#b4771c':'#248954',low?'#ffc4c6':mid?'#ffdb8d':'#80eab0',low?'#6e1228':mid?'#724918':'#0d4f42',HUDST.hp,0);
+  text(hp,bx+bw/2,y+15,'#ffffff',6);
+  const clockW=tight?HW-x*2-heroW-gap:Math.min(129,Math.floor((HW-12)*.30)),clockX=tight?x+heroW+gap:Math.round((HW-clockW)/2);
+  const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+  const now=Math.floor(S.t),bossAt=BOSS_T[S.bossIdx]??Infinity,waveAt=WAVE_T[S.waveIdx||0]??Infinity;
+  const waveNext=waveAt<bossAt,next=Math.min(waveAt,bossAt),foe=!!(S.boss&&!S.boss.dead);
+  const goal=foe?'EN COMBATE':!Number.isFinite(next)?(S.endless?'INFINITO':'SUPERVIVENCIA'):(waveNext?'OLA ':'JEFE ')+fmt(Math.max(0,Math.ceil(next-S.t)));
+  hudPanel(clockX,y,clockW,heroH,foe||(!waveNext&&bossAt-S.t<=20)?'#e27158':'#c99848','#181b30');
+  text(fmt(now),clockX+clockW/2,y+3,'#fff1c7',12);
+  text(hudCut(goal,Math.floor((clockW-6)/6)),clockX+clockW/2,y+17,foe?'#ffb1a3':'#d7e4f6',6);
+  const rewardX=tight?4:clockX+clockW+gap,rewardY=tight?y+heroH+2:y;
+  const rewardW=tight?HW-8:HW-rewardX-4,rewardH=tight?12:heroH;
+  hudPanel(rewardX,rewardY,rewardW,rewardH,'#4e6794','#0a172c');
+  const compactLoot='KO '+S.kills+'  Z '+S.zeni;
+  if(tight){text(hudCut(compactLoot,Math.floor((rewardW-45)/6)),rewardX+6,rewardY+3,'#ffdea2',6,'left');const ball=DBIMG[1],bx=rewardX+rewardW-31;if(ball?.complete&&ball.naturalWidth)ctx.drawImage(ball,bx,rewardY+2,8,8);text(S.balls+'/7',bx+10,rewardY+3,'#ffca85',6,'left')}
+  else{const rx=rewardX+5; text(hudCut('KO '+S.kills+'  Z '+S.zeni,Math.floor((rewardW-10)/6)),rx,rewardY+4,'#ffe0a6',6,'left');
+    const ball=DBIMG[1];if(ball?.complete&&ball.naturalWidth)ctx.drawImage(ball,rx,rewardY+14,9,9);
+    text(S.balls+'/7',rx+12,rewardY+16,'#fcbe6f',6,'left');
+    const map=S.isl?S.isl.name:MAPS[S.map].name,avail=Math.floor((rewardW-43)/6);if(avail>=5)text(hudCut(map.toUpperCase(),avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}
+  let topY=rewardY+rewardH+3;
 
   // Jefe: nombre y barra grande con rastro de daño
   if(S.boss&&!S.boss.dead){const w=Math.min(300,HW-40)&~1,x=Math.round(HW/2-w/2),y=topY,f=S.boss.hp/S.boss.maxhp;
@@ -7599,10 +7601,10 @@ function hud(time){
     if(E.k==='tiempo'){t='TIEMPO DETENIDO · '+T+'s';col='#e0e7ff';ed='#6366f1'}
     if(E.k==='fusion')t='FUSIÓN · '+T+'s';
     if(E.k==='genkidama'){t='GENKIDAMA '+T;col='#bae6fd';ed='#0ea5e9'}
-    if(t)hudPill(t,topY,col,ed,HW/2)}
+    if(t)topY+=hudPill(hudCut(t,Math.floor((HW-18)/7)),topY,col,ed,HW/2,7)+2}
 
   // Abajo al centro: bandeja de ataques; las casillas aún cerradas se ven con candado
-  {const L=sigOpen(),n=L.length,t2=TACTIL?1.5:1,w=Math.round(28*t2),gap=4,total=Math.max(n,Math.min(TACTIL?n+1:6,sigList().length,Math.floor((HW-18+gap)/(w+gap)))),tw=total*w+(total-1)*gap+10,tx=Math.round(HW/2-tw/2),y=HH-(TACTIL?10:HW<420?26:7)-w-5,x0=tx+5;P.barR=[];
+  {const L=sigOpen(),n=L.length,t2=TACTIL?(tight?1.05:1.2):1,gap=tight?2:4,w=Math.min(Math.round(28*t2),Math.floor((HW-12-(n-1)*gap)/Math.max(n,1))),total=Math.max(n,Math.min(TACTIL?n+1:6,sigList().length,Math.floor((HW-18+gap)/(w+gap)))),tw=total*w+(total-1)*gap+10,tx=Math.round(HW/2-tw/2),y=HH-(tight?29:7)-w-5,x0=tx+5;P.barR=[];
     hudPanel(tx,y-5,tw,w+10,'#7c2d12');
     for(let i=0;i<total;i++){const x=x0+i*(w+gap);
       if(i>=n){hudR(x,y,w,w,'#090c22');hudR(x,y,w,1,'#1a1f3e');const c=x+w/2|0,m=y+w/2|0;hudR(c-3,m-5,6,1,'#3b4a7c');hudR(c-3,m-5,1,4,'#3b4a7c');hudR(c+2,m-5,1,4,'#3b4a7c');hudR(c-4,m-1,8,6,'#3b4a7c');continue}
@@ -7612,20 +7614,28 @@ function hud(time){
       hudR(x-1,sy-1,w+2,w+2,'#04060f');hudR(x,sy,w,w,on?'#9a3412':'#171d48');hudR(x,sy,w,1,on?'#fb923c':'#2c3570');
       ctx.drawImage(sigIcon(id,24),x+2,sy+2,w-4,w-4);
       if(!ready){const maxCd=Math.max(0.4,MV[id].st(sigLv(i)).cd*ps.cd),hc=Math.round(w*clamp(cdT/maxCd,0,1));hudR(x,sy+w-hc,w,hc,'rgba(4,6,15,.72)');if(cdT>=0.95)text(String(Math.ceil(cdT)),x+w/2,sy+w/2-4,'#ffffff',8)}
-      const fl=HUDST.flash[id];if(fl&&time-fl<0.25){hudR(x,sy,w,w,'rgba(255,255,255,'+(0.75*(1-(time-fl)/0.25)).toFixed(2)+')')}
-      const bc=on?'#ffd23f':ready?'#ea580c':'#3b2a33';hudR(x,sy,w,1,bc);hudR(x,sy+w-1,w,1,bc);hudR(x,sy,1,w,bc);hudR(x+w-1,sy,1,w,bc);
-      if(on){const o=(time*3|0)%2,L1=5;hudR(x-2-o,sy-2-o,L1,2,'#fff3c4');hudR(x-2-o,sy-2-o,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy-2-o,L1,2,'#fff3c4');hudR(x+w+o,sy-2-o,2,L1,'#fff3c4');hudR(x-2-o,sy+w+o,L1,2,'#fff3c4');hudR(x-2-o,sy+w+o-L1+2,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy+w+o,L1,2,'#fff3c4');hudR(x+w+o,sy+w+o-L1+2,2,L1,'#fff3c4')}
+      const fl=HUDST.flash[id];if(!calm&&fl&&time-fl<0.25){hudR(x,sy,w,w,'rgba(255,255,255,'+(0.75*(1-(time-fl)/0.25)).toFixed(2)+')')}
+      // Marca fija y relleno al pie: disponibilidad distinguible sin depender del color ni de destellos.
+      if(ready){hudR(x+w-7,sy+3,2,2,'#dafce4');hudR(x+w-5,sy+1,2,2,'#dafce4')}
+      else{const len=Math.round((w-4)*(1-clamp(cdT/Math.max(.4,MV[id].st(sigLv(i)).cd*ps.cd),0,1)));hudR(x+2,sy+w-3,w-4,2,'#12182c');hudR(x+2,sy+w-3,len,2,'#8bdde7')}
+      const bc=on?'#ffd23f':ready?'#55b6a1':'#3b4355';hudR(x,sy,w,1,bc);hudR(x,sy+w-1,w,1,bc);hudR(x,sy,1,w,bc);hudR(x+w-1,sy,1,w,bc);
+      if(on){const o=calm?0:(time*3|0)%2,L1=5;hudR(x-2-o,sy-2-o,L1,2,'#fff3c4');hudR(x-2-o,sy-2-o,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy-2-o,L1,2,'#fff3c4');hudR(x+w+o,sy-2-o,2,L1,'#fff3c4');hudR(x-2-o,sy+w+o,L1,2,'#fff3c4');hudR(x-2-o,sy+w+o-L1+2,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy+w+o,L1,2,'#fff3c4');hudR(x+w+o,sy+w+o-L1+2,2,L1,'#fff3c4')}
       hudR(x-1,sy+w-11,12,12,'#04060f');text(String(i+1),x+1,sy+w-9,on?'#ffd23f':'#fed7aa',8,'left')}
     let ly=y-21;
-    const shown=ACC_CFG.soloTecnica?P.sel:(P.lastSig??P.sel);if(L[shown]){const W=MV[L[shown]];hudPill((ACC_CFG.soloTecnica?'':'AUTO · ')+W.name.toUpperCase(),ly,'#ffd23f','#7c2d12',HW/2);ly-=18}
+    const shown=ACC_CFG.soloTecnica?P.sel:(P.lastSig??P.sel);if(L[shown]){const W=MV[L[shown]];const label=(ACC_CFG.soloTecnica?'':'AUTO · ')+W.name.toUpperCase();hudPill(hudCut(label,Math.floor((HW-18)/7)),ly,'#ffe4a0','#916339',HW/2,7);ly-=17}
     if(S.t<12&&!TACTIL){const hint='WASD MOVER · 1-'+n+(ACC_CFG.soloTecnica?' ATAQUE':' PRIORIDAD')+' · ESC PAUSA';if(hint.length*8+12<HW)hudPill(hint,ly,'#c7d2fe','#3b4a9c',HW/2);ly-=18}
-    if(!(S.boss&&!S.boss.dead)&&S.bossIdx<BOSS_T.length){const left=BOSS_T[S.bossIdx]-S.t;if(left<20){const t='SE ACERCA '+ET[MAPS[S.map].bosses[S.bossIdx]].n.toUpperCase()+' '+Math.ceil(left),big=t.length*16+12<HW;hudPill(t,ly-(big?8:0),(time*4|0)%2?'#fca5a5':'#ffffff','#dc2626',HW/2,big?16:8);ly-=big?30:18}}
-    if(P.newSig){const id=L[P.newSig.i];if(id&&((P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
+    if(!(S.boss&&!S.boss.dead)&&S.bossIdx<BOSS_T.length){const left=BOSS_T[S.bossIdx]-S.t;if(left<8&&!tight){const t='SE ACERCA '+ET[MAPS[S.map].bosses[S.bossIdx]].n.toUpperCase()+' '+Math.ceil(left),big=t.length*16+12<HW;hudPill(t,ly-(big?8:0),calm?'#fca5a5':(time*4|0)%2?'#fca5a5':'#ffffff','#dc2626',HW/2,big?16:8);ly-=big?30:18}}
+    if(P.newSig){const id=L[P.newSig.i];if(id&&(calm||(P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
 
-  // Avisos grandes: franja con filetes dorados
-  if(S.banner){const b=S.banner,y=Math.round(HH*0.28),big=b.text.length*16<=HW-24,h=(big?26:18)+(b.sub?12:0),edge=b.boss?'#ef4444':'#ffd23f';
-    hudR(0,y-5,HW,h+6,'rgba(8,11,32,.82)');hudR(0,y-6,HW,1,edge);hudR(0,y+h+1,HW,1,edge);
-    text(b.text,HW/2,y,b.boss?'#ff6b78':'#ffd23f',big?16:8);if(b.sub)text(b.sub,HW/2,y+(big?20:12),'#ffffff',8)}
+  // Cartela limitada a los bordes: dos líneas antes que ocultar una palabra clave o cruzar al jugador.
+  if(S.banner){const b=S.banner,col=b.boss?'#ffab92':b.trans?'#7fe7dc':'#ffe19a';
+    const size=tight?7:8,cap=Math.max(8,Math.floor((HW-18)/size)),lines=hudLines(b.text,cap,2);
+    const sub=b.sub?hudLines(b.sub,Math.max(12,Math.floor((HW-18)/6)),2):[];
+    const width=Math.min(HW-8,Math.max(...lines.map(s=>s.length*size),...sub.map(s=>s.length*6))+12);
+    const h=7+lines.length*(size+2)+sub.length*8,py=Math.min(topY+1,Math.max(3,HH*.40-h)),px=Math.round((HW-width)/2);
+    hudPanel(px,py,width,h,col,'#101d2e');hudR(px+3,py+4,2,h-8,col);
+    let yy=py+4;for(const line of lines){text(line,HW/2,yy,col,size);yy+=size+2}
+    for(const line of sub){text(line,HW/2,yy,'#f4f6fb',6);yy+=8}}
   ctx.restore();
   // en coordenadas del mundo: flecha del radar y joystick táctil
   drawRadar(time);
@@ -8278,6 +8288,7 @@ function buildMapCards(){if(mapCardsBuilt)return;mapCardsBuilt=true;const box=$(
 function startGame(hid,map){initAudio();newGame(hid,map);state='play';hideMenus();$('#maps').hidden=true;$('#end').hidden=true;$('#hudBtns').hidden=false;last=performance.now()}
 
 function pauseGame(){state='pause';$('#pause').hidden=false;
+  $('#pRun').textContent='Tiempo '+Math.floor(S.t/60)+':'+String(Math.floor(S.t%60)).padStart(2,'0')+' · EXP '+Math.floor(P.xp)+'/'+P.need+' · '+S.kills+' KO · '+S.zeni+' zeni · '+S.balls+'/7 bolas';
   const ps=stats(),H=HEROES[S.hid],fo=P.form>0?H.forms[P.form]:'';
   $('#pFace').src=portrait(S.hid,P.form);$('#pName').textContent=H.name;$('#pForm').textContent=(fo||'Forma base')+' · Nivel '+P.lvl;
   const fila=(cl,nm,v,f)=>'<div class="pStat '+cl+'"><span>'+nm+'</span><b>'+v+'</b><u><i style="width:'+Math.round(clamp(f,0.03,1)*100)+'%"></i></u></div>',chip=(nm,v)=>'<span><em>'+nm+'</em>'+v+'</span>';
@@ -8290,7 +8301,7 @@ function pauseGame(){state='pause';$('#pause').hidden=false;
   if(!cd.children.length)cd.innerHTML='<p class="pVacio">Elige pasivas al subir de nivel.</p>';
   setTimeout(()=>$('#bResume').focus(),20)}
 
-function resume(){state='play';$('#pause').hidden=true;last=performance.now()}
+function resume(){state='play';$('#pause').hidden=true;last=performance.now();$('#bPause').focus({preventScroll:true})}
 
 // ---------- save (tickets, zeni, owned heroes, pity, records) ----------
 
@@ -8828,10 +8839,11 @@ buildCards();
 $('#bPause').onclick=()=>{if(state==='play')pauseGame();else if(state==='pause')resume()};
 
 $('#bResume').onclick=resume;
+$('#pause').addEventListener('keydown',e=>{if(state!=='pause'||e.key!=='Tab')return;const first=$('#bResume'),last=$('#bQuit');if((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first).focus()}});
 
 $('#bQuit').onclick=()=>{$('#pause').hidden=true;endGame(false)};
 
-function toggleMute(){muted=!muted;$('#bMute').textContent=muted?'MUDO':'SON'}
+function toggleMute(){muted=!muted;const b=$('#bMute');b.textContent=muted?'MUDO':'SON';b.setAttribute('aria-pressed',String(muted))}
 
 $('#bMute').onclick=toggleMute;
 
@@ -9053,9 +9065,9 @@ function setLabels(){
 
   const shk=$('#sShake');if(shk)shk.textContent='TEMBLOR: '+(ACC_CFG.shake===1?'100%':ACC_CFG.shake===0.5?'50% (SUAVE)':'0% (NO)');
 
-  const fls=$('#sFlash');if(fls)fls.textContent='FOTOSENSIBILIDAD: '+(ACC_CFG.photosens?'SÍ (REDUCIDO)':'NO');
+  const fls=$('#sFlash');if(fls)fls.setAttribute('aria-pressed',String(ACC_CFG.photosens));if(fls)fls.textContent='FOTOSENSIBILIDAD: '+(ACC_CFG.photosens?'SÍ (REDUCIDO)':'NO');
 
-  const cnt=$('#sContrast');if(cnt)cnt.textContent='ALTO CONTRASTE: '+(ACC_CFG.contrast?'SÍ':'NO');
+  const cnt=$('#sContrast');if(cnt)cnt.setAttribute('aria-pressed',String(ACC_CFG.contrast));if(cnt)cnt.textContent='ALTO CONTRASTE: '+(ACC_CFG.contrast?'SÍ':'NO');
 
   const dmg=$('#sDmgNum');if(dmg)dmg.textContent='NÚMEROS DAÑO: '+(ACC_CFG.dmgNum==='big'?'GRANDES':ACC_CFG.dmgNum==='off'?'NO':'NORMAL');
 

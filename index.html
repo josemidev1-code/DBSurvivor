@@ -5,11 +5,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <link rel="stylesheet" href="02 - Código del juego/interfaz.css?v=1">
-<link rel="stylesheet" href="02 - Código del juego/style.css?v=101">
+<link rel="stylesheet" href="02 - Código del juego/style.css?v=102">
 
 <canvas id="game" aria-label="DragonBall Survivor, juego"></canvas>
 <div id="radarAviso" hidden><img data-ui="radarAnimado" alt="Radar del Dragón animado de Lady-Pixel"><span>RADAR ACTIVO</span></div>
-<div id="hudBtns" hidden><button id="bMute" type="button" aria-label="Silenciar">SON</button><button id="bPause" type="button" aria-label="Pausa">II</button></div>
+<div id="hudBtns" role="group" aria-label="Controles de partida" hidden><button id="bMute" type="button" aria-label="Silenciar sonido" aria-pressed="false">SON</button><button id="bPause" type="button" aria-label="Pausar la partida" aria-keyshortcuts="Escape" title="Pausa (Esc)">Ⅱ</button></div>
 
 <div id="start" class="ov start" hidden>
   <div class="tituloWrap"><img class="tituloImg" data-ui="titulo" alt=""></div>
@@ -175,9 +175,10 @@
   <div class="luBuild" id="luBuild"></div>
   </div>
 </div>
-<div id="pause" class="ov dark" hidden>
+<div id="pause" class="ov dark" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
   <div class="pausePanel">
-    <h2>PAUSA</h2>
+    <h2 id="pTitle">PAUSA</h2>
+    <p id="pRun"></p>
     <div class="pauseCols">
       <section class="pauseHero">
         <div class="pHead"><img id="pFace" alt=""><div><b id="pName"></b><span id="pForm"></span></div></div>
@@ -214,4 +215,4 @@
 <script src="02 - Código del juego/efectos_packs.js?v=1"></script>
 <script src="ui/pixelfx/pixelfx.js?v=1"></script>
 <script src="02 - Código del juego/enemigos_coreografia.js?v=1"></script>
-<script src="02 - Código del juego/script.js?v=202"></script>
+<script src="02 - Código del juego/script.js?v=203"></script>
