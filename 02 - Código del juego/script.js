@@ -4762,6 +4762,9 @@ function bossBeam(e,dt){const B=BBEAM[e.type];if(!B)return false;e.bT=(e.bT===un
 
 function bossAI(e,dt){
 
+  if(NAPPA_YERMO.es(e,S)){NAPPA_YERMO.tick(e,dt,P,S.isl,ISLR*T-10,solidHit,solidMove,d=>{
+    if(P.iframe>0||state!=='play')return false;const antes=P.hp;hitPlayer(d,true);return P.hp<antes
+  },()=>sfx('boom'));return true}
   if(DODORIA_NAMEK.es(e,S)){DODORIA_NAMEK.tick(e,dt,P,S.isl,ISLR*T-10,solidHit,solidMove,d=>{
     if(P.iframe>0||state!=='play')return false;const antes=P.hp;hitPlayer(d,true);return P.hp<antes
   },()=>sfx('boom'));return true}
@@ -5501,13 +5504,13 @@ function text(s,x,y,col,size=8,align='center'){s=s.normalize('NFD').replace(/[\u
 
   ctx.fillStyle=OUTL;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+b);ctx.fillStyle=col;ctx.fillText(s,x,y)}
 
-function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.ondaNamek?.tiro?e.ondaNamek.tiro.izq:e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
+function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.frenteYermo?.onda?e.frenteYermo.onda.u<0:e.ondaNamek?.tiro?e.ondaNamek.tiro.izq:e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
 
   const eb=e.boss&&o.Cast?ebeams.find(b=>b.e===e&&b.t<b.dur):null;
 
   const guion=e.choreo||e.fuse!==undefined?KAME_ENEMIGOS.pose(e):null;
   const posePublicada=guion?KAME_ENEMIGOS.poseBase(o,guion):null;
-  const mando=e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
+  const mando=e.frenteYermo?NAPPA_YERMO.pose(e):e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
   if(mando&&!(e.flash>0)&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
   else if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
   else if(e.powT>0&&o.Pow){A=o.Pow;i=(e.anim*1.4|0)%A.R.length}
@@ -6307,6 +6310,14 @@ const BOSS_ARENAS=[{map:'kame',name:'KAME HOUSE',landmark:'kamehouse'},
 function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=Math.hypot(mx+0.5,my+0.5);
 
  if(I.jardinMurasaki)return window.JardinMurasaki.decor(mx,my,DECOR);
+ if(I.tierraNappa){
+   // Solo recursos ya presentes en WORLD.tierra. Nada de columnas de torneo en la meseta seca.
+   if((mx===0&&my===-6)||(mx===-7&&my===-4))return DECOR.spire;
+   if((mx===6&&my===-3)||(mx===-5&&my===4))return DECOR.boulder;
+   if(mx===6&&my===5)return DECOR.crater;
+   if(mx===-8&&my===1)return DECOR.cactus;
+   return null
+ }
  if(r>ISLR)return null;if(mx===0&&my===-6)return DECOR[I.landmark];
 
  if(Math.abs(mx)<4&&my>-9&&my<-3)return null;
@@ -6324,7 +6335,8 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const jardin=window.JardinMurasaki;
   // El primer Dodoria de Namek usa la arena namekiana existente. Ginyu comparte el decorado, no esta marca de encuentro.
   const namekDodoria=S.map==='namek'&&id==='dodoria'&&S.bossIdx===1&&!S.endless;
-  const arena=namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const tierraNappa=S.map==='tierra'&&id==='nappa'&&S.bossIdx===2&&!S.endless;
+  const arena=tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6353,14 +6365,16 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
     if(inI(tx,ty)){const mx=tx-ax,my=ty-ay,r=Math.hypot(tx+0.5-ax,ty+0.5-ay);
 
-      if(r<3.2||W.special(mx,my))ctx.drawImage(groundTile(TILES.stone,tx,ty),x,y);else W.tile(mx,my,x,y,wf);
+      if(I.tierraNappa)W.tile(mx,my,x,y,wf);else if(r<3.2||W.special(mx,my))ctx.drawImage(groundTile(TILES.stone,tx,ty),x,y);else W.tile(mx,my,x,y,wf);
 
-      if(r>=2.6&&r<3.2){ctx.fillStyle='#8e8a7e';ctx.fillRect(x,y+T-2,T,2)}
+      if(!I.tierraNappa&&r>=2.6&&r<3.2){ctx.fillStyle='#8e8a7e';ctx.fillRect(x,y+T-2,T,2)}
 
       if(!inI(tx,ty+1)){ctx.fillStyle='#7a5a3a';ctx.fillRect(x,y+T-6,T,6);ctx.fillStyle='#5a3e26';ctx.fillRect(x+((tx*5)&7),y+T-4,7,1);ctx.fillStyle='#2a1c10';ctx.fillRect(x,y+T-1,T,1)}
 
       continue}
 
+    if(I.tierraNappa){ctx.drawImage(groundTile(TILES.canyon,tx-ax,ty-ay),x,y);
+      if(inI(tx,ty-1)){ctx.fillStyle='#5a3c22';ctx.fillRect(x,y,T,4)}continue}
     if(inI(tx,ty-1)){ctx.fillStyle=th==='lava'?'#3a1a10':I.namekDodoria?'#286861':th==='sea'?'#1a5a8a':'#20183a';ctx.fillRect(x,y,T,T);ctx.fillStyle='#5a3e26';ctx.fillRect(x+2,y,T-4,5+((tx*3)&3));continue}
 
     if(th==='lava')ctx.drawImage((TILES.lava2||TILES.lava)[(wf+((tx+ty)&1))%4],x,y);
@@ -7278,6 +7292,7 @@ function render(time){
 
   // sort sprites
 
+  if(S.boss?.frenteYermo?.onda)NAPPA_YERMO.dibujar(ctx,S.boss,cam.x,cam.y,ACC_CFG.photosens);
   if(S.boss?.ondaNamek?.tiro)DODORIA_NAMEK.dibujar(ctx,S.boss,cam.x,cam.y,ACC_CFG.photosens);
   const list=enemies.slice();if(S.isl?.jardinMurasaki&&S.boss?.hermanos?.turno){HERMANOS_MURASAKI.guia(ctx,S.boss,cam.x,cam.y);HERMANOS_MURASAKI.miembros(S.boss,list)}list.push(P);list.sort((a,b)=>a.y-b.y);
 
@@ -7643,14 +7658,15 @@ function hud(time){
     text(S.balls+'/7',rx+12,rewardY+16,'#fcbe6f',6,'left');
     const map=S.isl?S.isl.name:MAPS[S.map].name,avail=Math.floor((rewardW-43)/6);if(avail>=5)text(hudCut(map.toUpperCase(),avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}
   let topY=rewardY+rewardH+3;
-  // Solo la presentación de Dodoria en Namek: reutiliza la caja existente y deja el terreno libre desde el primer cuadro.
-  const entradaEnBarra=!!(S.banner?.boss&&S.isl?.namekDodoria);
+  // Solo las llegadas específicas de Dodoria y Nappa: reutilizan la caja existente y deja el terreno libre desde el primer cuadro.
+  const entradaEnBarra=!!(S.banner?.boss&&(S.isl?.namekDodoria||S.isl?.tierraNappa));
 
   // Jefe: nombre y barra grande con rastro de daño
   if(S.boss&&!S.boss.dead){const w=Math.min(300,HW-40)&~1,x=Math.round(HW/2-w/2),y=topY,f=S.boss.hp/S.boss.maxhp;
     if(HUDST.bossE!==S.boss){HUDST.bossE=S.boss;HUDST.boss=f}HUDST.boss=HUDST.boss>f?Math.max(f,HUDST.boss-0.004):f;
     hudPanel(x,y,w,25,'#dc2626','#1f0a14');
-    const titulo=entradaEnBarra?(w>=272?'DODORIA · NAMEK · NAVE DE FREEZER':'DODORIA · NAMEK'):'★ '+ET[S.boss.type].n.toUpperCase()+' ★';
+    const nombre=ET[S.boss.type].n.toUpperCase(),lugar=S.isl?.tierraNappa?(w>=200?'TIERRA · YERMO':'YERMO'):(w>=272?'NAMEK · NAVE DE FREEZER':'NAMEK');
+    const titulo=entradaEnBarra?nombre+' · '+lugar:'★ '+nombre+' ★';
     text(titulo,HW/2,y+4,'#fecaca',entradaEnBarra&&w<136?7:8);
     hudBar(x+6,y+14,w-12,6,f,'#ef4444','#fca5a5','#991b1b',HUDST.boss,20);topY=y+29}
 

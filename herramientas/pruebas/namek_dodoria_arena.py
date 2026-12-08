@@ -5,9 +5,9 @@ import hashlib,io,json,math,os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 BASE=Path(__file__).resolve().parents[2]
-# SHA256 de las otras 119 filas de la matriz REAL de fe72ee687: mapa, etapa, jefe, arena,
+# SHA256 de las otras 118 filas (la nueva excepción tierra/nappa se valida por separado) de la matriz REAL de fe72ee687: mapa, etapa, jefe, arena,
 # rótulo, monumento, bandera del jardín y texto del director. Nunca se calcula a partir del candidato.
-REFERENCIA='6955ba47117a05581118c68a3ee1e2c188181633e85f294a9ea72310c2c39e3c'
+REFERENCIA='0311f8dfd2d0e367b42b1f20974e2d89c5e27990523d27c1ced69328978ac13d'
 def pagina(b,tactil=False):
     kw=dict(viewport={'width':760 if tactil else 960,'height':390 if tactil else 650},device_scale_factor=1,has_touch=tactil,is_mobile=tactil)
     p=b.new_page(**kw);errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
@@ -19,8 +19,9 @@ def ensayo(b):
     rows=p.evaluate("""()=>{const A=AS,out=[];for(const m of A.maps())for(let k=0;k<5;k++){A.start('goku',m);const s=A.S;s.t=[180,360,540,720,900][k]-.01;s.bossIdx=k;s.spawnT=999;A.tick(.08);const I=s.isl;
     if(Boolean(I.namekDodoria)!==(m==='namek'&&k===0))throw Error('Marca fuera de su encuentro: '+m+' '+k);
     out.push([m,k+1,s.boss.type,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,s.banner.sub])}return out}""")
-    antes=[r for r in rows if r[:2]!=['namek',1]]
-    assert len(antes)==119 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
+    assert next(r for r in rows if r[:2]==['tierra',2])[2:6]==['nappa','tierra','TIERRA · YERMO','spire']
+    antes=[r for r in rows if r[:2] not in (['namek',1],['tierra',2])]
+    assert len(antes)==118 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
     fila=next(r for r in rows if r[:2]==['namek',1])
     assert fila[2:7]==['dodoria','namek','NAMEK · NAVE DE FREEZER','fship',False] and 'KAME HOUSE' not in fila[7]
     fisica=p.evaluate("""()=>{const A=AS,todo=[];
