@@ -7397,6 +7397,15 @@ function render(time){
 
     if(e.ball)drawDBall(x,y-e.h*sc-6+Math.round(Math.sin(time*6)),4)}
 
+  // Aviso de Gero por encima de la multitud: signo fijo durante la preparación, sin destellos.
+  for(const e of enemies){
+    if(e.type!=='geroE'||e.dead||e.stun>0||e.spr.pending||!(e.shootT>0&&e.shootT<0.35)||eshots.length>=ROL_AJ.maxBalas)continue;
+    const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<MELEE_AJ.sinDisparo||d>=170)continue;
+    const x=Math.round(e.x-cam.x),y=Math.round(e.y-cam.y-(e.dh||e.h)-13);
+    ctx.save();ctx.fillStyle='#192137';ctx.fillRect(x-2,y,5,8);
+    ctx.fillStyle='#ffda78';ctx.fillRect(x,y+1,1,3);ctx.fillRect(x,y+5,1,1);ctx.restore();
+  }
+
   // eventos en el mundo: marcas de meteoritos y Genkidama sobre la cabeza
 
   if(S.ev){const E=S.ev;
