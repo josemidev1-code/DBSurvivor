@@ -1999,7 +1999,7 @@ const DECOR={};
 
   for(const k in window.ESC_TILES||{}){const E=ESC_TILES[k];pinta(E.src,E.f,c=>{const L=[];for(let i=0;i<E.n;i++){const t=mk(T,T);t.getContext('2d').drawImage(c,i*T,0,T,T,0,0,T,T);L.push(t)}if(TILES[k])TILES[k].splice(0,TILES[k].length,...L)})}
 
-  for(const k in window.ESC_DECOR||{}){const E=ESC_DECOR[k];pinta(E.src,E.f,c=>{DECOR[k]=c})}})();
+  for(const k in window.ESC_DECOR||{}){const E=ESC_DECOR[k];pinta(E.src,E.f,c=>{DECOR[k]=c;SOLID_BY.clear();solidReset()})}})();
 
 (function buildDecor(){
 
@@ -6056,7 +6056,7 @@ const WORLD={
 
     tile(tx,ty,x,y,wf){if(isRiver(tx,ty)){ctx.drawImage(Tl.river[(wf+((tx+ty)&1))%4],x,y);return}ctx.drawImage(groundTile(Tl.fgrass,tx,ty),x,y);edges(tx,ty,x,y,isRiver,'#a8c870','#6a9a50')},
 
-    decor(tx,ty,v){if(tx===2&&ty===-4)return Dc.gokuhouse;if(Math.abs(tx)<5&&Math.abs(ty)<5)return null;if(v<0.05)return Dc.fpine;if(v<0.08)return Dc.ftree;if(v<0.056)return Dc.rock;return null}};
+    decor(tx,ty,v){if(tx===2&&ty===-4)return Dc.gokuhouse;if(Math.abs(tx)<5&&Math.abs(ty)<5)return null;if(v<0.05)return Dc.fpine;if(v<0.08)return Dc.ftree;if(v<0.086)return Dc.rock;return null}};
 
 
 
@@ -6404,11 +6404,11 @@ function drawRadar(time){if(!S||S.isl)return;const k=pickups.find(p=>p.k==='dbal
 
   // place landmarks on solid ground, deterministically
 
-  const spot=(W,x0,y0)=>{for(let r=0;r<12;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const x=x0+dx,y=y0+dy;if(!W.special(x,y)&&!W.special(x+1,y)&&!W.special(x,y+1)&&!W.special(x-1,y))return x+','+y}return ''};
-
-  const pin=(id,list)=>{const W=WORLD[id];if(!W)return;const at={};for(const [x,y,d] of list)at[spot(W,x,y)]=d;const old=W.decor;
-
-    W.decor=(tx,ty,v)=>{const k=at[tx+','+ty];if(k)return DECOR[k];for(const s in at){const [x,y]=s.split(',').map(Number);if(Math.abs(tx-x)<4&&Math.abs(ty-y)<3)return null}return old(tx,ty,v)}};
+  const spot=(W,x0,y0)=>{for(let r=0;r<12;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const x=x0+dx,y=y0+dy;if(!W.special(x,y)&&!W.special(x+1,y)&&!W.special(x,y+1)&&!W.special(x-1,y))return {x,y}}return null};
+  const pin=(id,list)=>{const W=WORLD[id];if(!W)return;const at=[];
+    for(const [x,y,key] of list){const p=spot(W,x,y);if(p)at.push({...p,key})}const old=W.decor;
+    W.decor=(tx,ty,v)=>{for(const p of at)if(tx===p.x&&ty===p.y)return DECOR[p.key];
+      for(const p of at)if(Math.abs(tx-p.x)<4&&Math.abs(ty-p.y)<3)return null;return old(tx,ty,v)}};
 
   pin('namek',[[14,-9,'fship']]);pin('tierra',[[-9,6,'podcrater'],[12,10,'podcrater']]);pin('gizard',[[-10,7,'podcrater']]);pin('pradera',[[9,7,'podcrater']]);pin('vegetasei',[[8,-7,'podcrater']]);
 
@@ -6418,6 +6418,8 @@ function drawRadar(time){if(!S||S.isl)return;const k=pickups.find(p=>p.k==='dbal
 
 })();
 
+window.RUTAS_MAPA.install({WORLD,TILES,DECOR,ctx,h2});
+
 // ---------- solid map objects, saga-ordered unlockable stages, Shenron wishes ----------
 
 // [radio X, radio Y, margen desde el borde inferior]. 0 = dibujo plano y transitable.
@@ -6426,7 +6428,7 @@ const SOLID_DEF={
 
   tree0:[4,3,1],tree1:[4,3,1],rock:[6,4,1],house:[14,6,1],mesa:[20,7,1],temple:[31,7,1],hourglass:[5,3,1],pod:[8,4,0],redspire:[7,4,0],ruin0:[18,5,0],ruin1:[13,5,0],car:[10,4,0],rubble:0,
 
-  spire:[15,6,1],spire2:[15,6,1],boulder:[8,5,0],crater:0,cactus:[4,4,0],palm:[4,3,1],kamehouse:[29,7,1],kaiohouse:[17,6,1],kaiocar:[10,4,0],ktree:[4,3,1],pillar:[7,4,1],tpcrater:0,zenobox:[23,6,1],debris:[8,4,0],
+  spire:[15,6,1],spire2:[15,6,1],boulder:[8,5,0],crater:0,cactus:[4,4,0],palm:[4,3,1],kametable:[8,3,1],kamehouse:[29,7,1],kaiohouse:[17,6,1],kaiocar:[10,4,0],ktree:[4,3,1],pillar:[7,4,1],tpcrater:0,zenobox:[23,6,1],debris:[8,4,0],
 
   bpyramid:[24,7,1],bfloat:[12,5,1],btree:[4,3,1],needle:[7,4,0],hbone:0,htree:[4,3,1],ybig:[6,4,1],ypop:[3,3,1],ymush:0,ycliff:[13,5,1],ypod:[12,5,1],zsword:[8,5,0],kstemple:[15,6,1],kstree:[4,3,1],crate:[7,5,0],barrel:[5,4,0],rrlogo:0,rrtower:[13,6,1],
 
@@ -6452,7 +6454,7 @@ function solidAt(tx,ty){solidInit();const I=S&&S.isl,key=(tx+65536)*131072+(ty+6
 
   else if(!W.special(tx,ty)){d=W.decor(tx,ty,h2(tx,ty,3));jx=(h2(tx,ty,4)*8)|0;jy=(h2(tx,ty,6)*8)|0}
 
-  const f=d&&SOLID_BY.get(d);if(!f){solidMemo.set(key,0);return 0}const q={x:tx*T+jx+8,y:ty*T+jy+8+d.height/2-f[2]-f[1],rx:f[0],ry:f[1]};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
+  const f=d&&SOLID_BY.get(d);if(!f){if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,0);return 0}const q={x:tx*T+jx+8,y:ty*T+jy+8+d.height/2-f[2]-f[1],rx:f[0],ry:f[1]};if(solidMemo.size>50000)solidMemo.clear();solidMemo.set(key,q);return q}
 
 // footprints that can touch tile (px,py): cached so the hot loops only test real obstacles
 
@@ -6664,22 +6666,10 @@ const envParts=[];
 
 function drawEnvWind(time,cx,cy){
 
-  if(envParts.length<42&&Math.random()<0.65){
-
-    const mp=S?S.map:'tierra';let k='leaf',cols=['#4ade80','#22c55e','#16a34a','#86efac'];
-
-    if(mp==='paoz'||mp==='kame')cols=['#f472b6','#fb7185','#4ade80','#86efac'];
-
-    else if(mp==='namek'){k='spore';cols=['#2dd4bf','#5eead4','#99f6e4','#a7f3d0']}
-
-    else if(mp==='volcan'||mp==='infierno'){k='ember';cols=['#f97316','#ef4444','#fbbf24']}
-
-    else if(mp==='desierto'||mp==='gizard'){k='dust';cols=['#d97706','#b45309','#fde68a']}
-
-    else if(mp==='time'||mp==='kaioshin'||mp==='bills'){k='sparkle';cols=['#93c5fd','#fef08a','#c084fc','#ffffff']}
-
-    envParts.push({x:cx+rnd(-20,VW+40),y:cy+(k==='ember'?VH+10:rnd(-20,VH+20)),vx:(k==='ember'?rnd(-15,15):rnd(25,65)),vy:(k==='ember'?rnd(-45,-20):rnd(10,30)),t:rnd(3.5,6.0),k,col:cols[(Math.random()*cols.length)|0],sz:(k==='spore'||k==='sparkle'?(Math.random()<.5?2:1):(Math.random()<.4?3:2)),rot:rnd(TAU)});
-
+  if(envParts.length<26&&Math.random()<0.28){
+    const c=window.RUTAS_MAPA.weather[MAPK],k=c[0],ash=k==='ash',snow=k==='snow',ember=k==='ember';
+    envParts.push({x:cx+rnd(-14,VW+28),y:cy+(ember?VH+5:rnd(-15,VH+15)),vx:ember||snow||ash?rnd(-6,13):rnd(12,30),
+      vy:ember?rnd(-31,-14):snow?rnd(13,23):rnd(3,14),t:rnd(2.4,4.2),k,col:c[Math.random()<.5?1:2],sz:Math.random()<.20?2:1,rot:rnd(TAU)})
   }
 
   const dt=1/60;
