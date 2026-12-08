@@ -4223,7 +4223,7 @@ const DEATHK={saiba:'green',saibaR:'fire',celljr:'green',blob:'pink',majin:'pink
 
 // ---------- combat ----------
 
-function hurt(e,dmg,kx=0,ky=0){
+function hurt(e,dmg,kx=0,ky=0,proj=null){
 
   if(e.dead)return;if(S.ev&&S.ev.k==='furia')dmg*=2;const st=stats(),crit=Math.random()<(st.critChance||0.08);if(crit)dmg*=2.2;
 
@@ -4233,7 +4233,8 @@ function hurt(e,dmg,kx=0,ky=0){
 
   sfx('hit');const pix=window.DBS_PIXELFX;
   const handled=pix&&pix.hit(S,e.x,e.y-e.h*.5,(kx||e.x-P.x)<0,ACC_CFG.photosens);
-  if(!handled&&fxs.length<40&&Math.random()<0.45)fx(e.x+rnd(-3,3),e.y-e.h*0.5+rnd(-3,3),'spark',crit?'#ffd23f':'#bfe6ff',0.16);
+  if(proj?.vfxCom&&(!handled||KI_COMUN.quiet(ACC_CFG.photosens)))KI_COMUN.hit(S,proj.x,proj.y,proj.vx,proj.vy,false);
+  else if(!handled&&fxs.length<40&&Math.random()<0.45)fx(e.x+rnd(-3,3),e.y-e.h*0.5+rnd(-3,3),'spark',crit?'#ffd23f':'#bfe6ff',0.16);
 
   if(e.hp<=0)kill(e)}
 
@@ -4336,7 +4337,7 @@ function fire(id,m,st,ps){
 
      for(let i=0;i<n;i++){const t=ts[i%Math.max(1,ts.length)];const a=W.ring?i*TAU/n+rnd(-0.05,0.05):aimAt(t)+(ts.length<n?(i-(n-1)/2)*0.18:rnd(-0.05,0.05));
 
-       projs.push({k:'ki',x:ox,y:oy,vx:Math.cos(a)*st.spd,vy:Math.sin(a)*st.spd,r:4*ps.area,dmg,pierce:st.pierce+(ev?2:0),life:W.home?2.2:1.3,home:W.home?(t||true):null,age:0,hit:new Set(),col:W.col,spr:FO&&KI_REAL.has(id)?heroKi():null})}
+       projs.push({k:'ki',x:ox,y:oy,vx:Math.cos(a)*st.spd,vy:Math.sin(a)*st.spd,r:4*ps.area,dmg,pierce:st.pierce+(ev?2:0),life:W.home?2.2:1.3,home:W.home?(t||true):null,age:0,hit:new Set(),col:W.col,vfxCom:KI_COMUN.player(id),spr:FO&&KI_REAL.has(id)?heroKi():null})}
 
      attackRelease(W,aimAt(ts[0]));sfx('shot');break}
 
@@ -4702,7 +4703,7 @@ function enemyPerformAttack(e,d,dx,dy){
 
   // Estándar: esfera de ki con el color característico del enemigo
 
-  eshot(ex,ey,a,100,dmg,3,ET[t].col||'#ffe05a','ball');
+  eshot(ex,ey,a,100,dmg,3,ET[t].col||'#ffe05a','ball',{vfxCom:'hostil'});
 
 }
 
@@ -5281,11 +5282,11 @@ function update(dt){
 
       if(p.k==='big'){if(!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col)}p.life=0;return}
 
-      const l=Math.hypot(p.vx,p.vy)||1;hurt(e,p.dmg,p.vx/l*70,p.vy/l*70);if(p.pierce--<=0)p.life=0}});
+      const l=Math.hypot(p.vx,p.vy)||1;hurt(e,p.dmg,p.vx/l*70,p.vy/l*70,p);if(p.pierce--<=0)p.life=0}});
 
     if(p.k==='big'&&p.life<=0&&!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col)}
 
-    if(p.k==='ki'&&Math.random()<0.5)parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.15,c:p.col[1],s:1})}
+    if(p.k==='ki'&&!p.vfxCom&&Math.random()<0.5)parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.15,c:p.col[1],s:1})}
 
   projs=projs.filter(p=>p.life>0);
 
@@ -5331,7 +5332,8 @@ function update(dt){
 
     if(Math.abs(s.x-P.x)<s.r+6&&s.y>P.y-30-s.r&&s.y<P.y+s.r){
 
-      hitPlayer(s.dmg);
+      const vulnerable=!(P.iframe>0)&&state==='play';hitPlayer(s.dmg);
+      if(vulnerable&&s.extra?.vfxCom==='hostil')KI_COMUN.hit(S,s.x,s.y,s.vx,s.vy,true);
 
       if(s.extra?.slow){P.slowT=Math.max(P.slowT||0,s.extra.slow);texts.push({x:P.x,y:P.y-30,v:'¡RALENTIZADO!',t:0.8,c:'#a3e635'})}
 
@@ -7383,12 +7385,13 @@ function render(time){
 
   if(window.PFX)PFX.draw(ctx,X,Y);
   if(localFx)localFx.drawHits(S,ctx,X,Y,ACC_CFG.photosens);
+  KI_COMUN.contacts(ctx,S,X,Y,ACC_CFG.photosens);
 
   // projectiles
 
   for(const p of projs){const x=X(p.x),y=Y(p.y);
 
-    if(p.k==='ki')drawKi(p,x,y,time)
+    if(p.k==='ki'){if(!p.vfxCom||p.packFx||!KI_COMUN.draw(ctx,p.vfxCom,p,x,y,time,VW,VH,ACC_CFG.photosens))drawKi(p,x,y,time)}
 
     else if(p.k==='big'){drawKi(p,x,y,time);const r=Math.round(p.r)+4;for(let i=0;i<5;i++){const a=time*7+i*1.3,d=r+((time*30+i*7|0)%4);ctx.fillStyle=i%2?p.col[2]:p.col[1];ctx.fillRect(Math.round(x+Math.cos(a)*d),Math.round(y+Math.sin(a)*d),i%2?1:2,i%2?1:2)}
 
@@ -7454,6 +7457,7 @@ function render(time){
   for(const s of eshots){
 
     const x=Math.round(X(s.x)),y=Math.round(Y(s.y)),r=Math.round(s.r);
+    if(s.extra?.vfxCom==='hostil'&&KI_COMUN.draw(ctx,'hostil',s,x,y,time,VW,VH,ACC_CFG.photosens))continue;
 
     switch(s.k){
 
