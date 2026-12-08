@@ -2297,7 +2297,8 @@ function icon(id,size=32){
 
 // ---------- game data ----------
 
-const FORM_LV=[0,10,20,30,40];
+// Nivel de cada transformación en el orden de formas que admite el personaje.
+function nivelForma(total,i){if(i<=0)return 1;if(total===2)return 30;if(total===3)return i===1?20:40;return 10+10*i}
 
 // moves: up to 4 slots, max level 5, evolve at 5 with matching run card ("carta dorada")
 
@@ -3091,7 +3092,15 @@ const UNLOCK_LV=[1,1,4,8,12,16];
 let FO=null;const fxSl=[],fxRg=[];
 
 // Lista de técnicas de un personaje tal como viene en las tablas (no se modifica nunca).
-function baseSigs(hid){if(SIGS[hid])return SIGS[hid];const st=HEROES[hid]&&HEROES[hid].start;return['kiblast','punch',MV[st]&&st!=='kiblast'?st:'kame','kick','renzoku']}
+function baseSigs(hid){
+  if(SIGS[hid]?.length)return SIGS[hid];
+  // Sin kit revisado no se regala una técnica de otro guerrero. El ataque inicial configurado sí se conserva.
+  const st=HEROES[hid]?.start;
+  return [...new Set(['kiblast',...(st&&MV[st]?[st]:[]),'punch','kick','renzoku'])];
+}
+function auditKits(){return Object.keys(HEROES).filter(spriteHero).map(id=>({
+  id,nombre:HEROES[id].name,listaExplicita:!!SIGS[id]?.length,tecnicas:baseSigs(id).map(k=>({id:k,nombre:MV[k]?.name||null}))
+}))}
 // Lista de la partida en curso: una copia propia (P.sigs) para que la fusión no cambie las tablas ni las partidas siguientes.
 function sigList(){return (typeof P!=='undefined'&&P&&P.sigs)||baseSigs(S.hid)}
 
@@ -3109,7 +3118,7 @@ function sigSelect(n){
 
   // Volver a pulsar la ranura ya elegida no hace nada: antes adelantaba la recarga 0,25 s y anulaba el retardo global.
   // Al cambiar de ranura, la técnica conserva su propia recarga y sale en cuanto esté lista.
-  if(prevSel===n)return;
+  if(prevSel===n){if(!ACC_CFG.soloTecnica)P.sigCursor=n;return}
 
   P.sel=n;P.sigCursor=n;
 
@@ -3224,31 +3233,19 @@ function sigUpdate(dt,ps){
 
   if(P.sigT>0)return;
 
-  // La cola rota: una técnica rápida no puede impedir las demás.
-
+  // En rotación, la tecla prioriza el siguiente disparo. En exclusivo solo dispara esa ranura.
   let chosen=-1,t=null;
-
-  // Control exclusivo manual por teclado: SOLO se ejecuta el ataque seleccionado por el jugador
-
-  const selId=L[P.sel],selW=MV[selId];
-
-  if(selW&&(!P.sigTimers[selId]||P.sigTimers[selId]<=0)){
-
-    const st=selW.st(sigLv(P.sel));
-
-    t=nearest(P.x,P.y,sigReach(selW,st));
-
-    if(t)chosen=P.sel;
-
+  for(let offset=0;offset<(ACC_CFG.soloTecnica?1:L.length);offset++){
+    const i=ACC_CFG.soloTecnica?P.sel:((P.sigCursor||0)+offset)%L.length,id=L[i],W=MV[id];
+    if(!W||P.sigTimers[id]>0)continue;
+    const target=nearest(P.x,P.y,sigReach(W,W.st(sigLv(i))));
+    if(target){chosen=i;t=target;break}
   }
-
-  // Si la técnica seleccionada está en enfriamiento o fuera de alcance, NO disparar nada más de forma automática
-
   if(chosen<0)return;
 
   const id=L[chosen],W=MV[id],st=W.st(sigLv(chosen)),m={lv:sigLv(chosen),evo:false};
 
-  P.sigCursor=chosen;P.lastSig=chosen;
+  P.sigCursor=(chosen+1)%L.length;P.lastSig=chosen;
 
   const a=Math.atan2(t.y-6-(P.y-13),t.x-P.x);
 
@@ -3860,9 +3857,20 @@ const MAPS={
 
 };
 
-const BOSS_T=[120,240,360,480,600,750,900];
+// Cinco encuentros de campaña. Las reservas siguen disponibles en el infinito.
+const BOSS_T=[180,360,540,720,900];
+function pulseDirector(t,level){
+  // Cada minuto alterna un empuje reconocible con una ventana para recoger XP.
+  const minute=Math.min(15,Math.floor(t/60)),phase=t%60,rest=phase>=46;
+  const interval=(rest?1.52:phase<14?1.05:0.80)-minute*0.015;
+  return {interval,count:rest?1:Math.min(7,2+Math.floor(minute/3)+Math.min(1,Math.floor(level/15))),
+          cap:Math.min(MAXE,36+minute*8+(rest?0:12))};
+}
+function ringAngles(count,gap){
+  return Array.from({length:count},(_,i)=>gap+0.40+(TAU-0.80)*i/Math.max(1,count-1));
+}
 
-const WAVE_T=[130,230,310,410,490,590,670,770,850];
+const WAVE_T=[65,230,310,410,490,590,670,770,850];
 
 const WAVES={"freezer":[["saibaR",14],["soldierE",8],["ginyu",1],["coolerE",1],["saibaX",12],["jeice",1]],"tierra":[["celljr",10],["cellimpE",1],["saibaR",14],["a16E",1],["soldier",12],["a17e",1]],"buu":[["majin",18],["majin",10],["fatbuuE",1],["majinvE",1],["kidbuuE",1],["celljrE",3]],"super":[["soldierE",10],["coolerE",1],["majinvE",1],["a16E",1],["kidbuuE",1],["cellimpE",2]]},WSAGA={"namek":"freezer","vegetasei":"freezer","yardrat":"freezer","volcan":"freezer","gizard":"freezer","kaio":"freezer","tierra":"tierra","redribbon":"tierra","musculo":"tierra","capsule":"tierra","desierto":"tierra","futuro":"tierra","kame":"tierra","paoz":"tierra","pradera":"tierra","bosque":"tierra","arena":"buu","lookout":"buu","budokai":"buu","kaioshin":"buu","infierno":"buu","time":"super","bills":"super","poder":"super"};
 
@@ -4032,7 +4040,7 @@ function newGame(hid,map){
 
   const chosenForm=(s.selForm&&s.selForm[hid]!==undefined)?s.selForm[hid]:(rosterAnim.id===hid?(rosterAnim.form||0):0);
 
-  const initForm=clamp(chosenForm,0,(H.forms?H.forms.length-1:0));
+  const initForm=formaInicial(hid,chosenForm);
 
   P={dir:'down',cast:null,x:0,y:0,hp:H.hp,face:1,anim:0,moving:false,iframe:0,lvl:1,xp:0,need:need(1),form:initForm,startForm:initForm,
 
@@ -4397,7 +4405,7 @@ function updateMoves(dt,ps){
 
   // Solo habilidades pasivas orbitales de soporte continuo
 
-  // Las técnicas de combate se controlan exclusivamente por el jugador mediante el teclado numérico en sigUpdate
+  // sigUpdate gestiona las técnicas activas y respeta el modo elegido en Ajustes.
 
   for(const id of P.order){const m=P.moves[id],W=MV[id];if(!W||W.kind!=='orbit')continue;const st=W.st(m.lv);
 
@@ -4417,17 +4425,17 @@ function updateMoves(dt,ps){
 
 function spawn(type,x,y){
 
-  let d=ET[type];if(!d)throw new Error('Enemigo sin animaciones revisadas: '+type);if(d.boss)d={r:13,...d,...BOSS_SLOT[Math.max(0,Math.min(4,S.bossN||0))]};else if(d.r==null)d={...d,r:6};const lv=(P&&P.lvl||1)-1,sc=(1+Math.max(0,S.t-60)/170+(S.endless?S.t/300:0))*(1+0.03*lv);
+  let d=ET[type];if(!d)throw new Error('Enemigo sin animaciones revisadas: '+type);if(d.boss)d={r:13,...d,...BOSS_SLOT[Math.max(0,Math.min(4,S.bossN||0))]};else if(d.r==null)d={...d,r:6};const lv=(P&&P.lvl||1)-1,sc=(1+Math.max(0,S.t-60)/170+(S.endless?S.t/300:0))*(1+0.012*Math.min(lv,35));
 
   if(x===undefined){const a=rnd(TAU),r=Math.min((VW/2+18)/Math.max(0.05,Math.abs(Math.cos(a))),(VH/2+18)/Math.max(0.05,Math.abs(Math.sin(a))));x=P.x+Math.cos(a)*r;y=P.y+Math.sin(a)*r}
 
   const spr=enemySprite(type);
 
-  const e={type,x,y,hp:d.hp*(d.boss?1:sc),maxhp:0,spd:d.spd*(d.boss?1:rnd(0.9,1.1)),dmg:d.dmg*(1+S.t/500)*(1+0.02*lv)*(S.t<180?0.6+0.4*S.t/180:1),xp:d.xp,r:d.r,boss:!!d.boss,final:!!d.final,ai:d.ai,
+  const e={type,x,y,hp:d.hp*(d.boss?1:sc),maxhp:0,spd:d.spd*(d.boss?1:rnd(0.9,1.1)),dmg:d.dmg*(1+S.t/500)*(1+0.008*Math.min(lv,35))*(S.t<180?0.6+0.4*S.t/180:1),xp:d.xp,r:d.r,boss:!!d.boss,final:!!d.final,ai:d.ai,
 
     kx:0,ky:0,flash:0,anim:rnd(4),spr,h:spr.h*(spr.big?1:d.boss?2:1),shootT:d.shoot?rnd(1,d.shoot):0,aiT:2,aiS:0,pc:(PAL[type]||{}).g||(PAL[type]||{}).p||(PAL[type]||{}).s,aura:d.aura};
 
-  if(d.boss)e.hp*=1+0.03*lv;if(d.boss&&S.endless)e.hp*=1+S.t/600;
+  if(d.boss)e.hp*=1+0.015*Math.min(lv,35);if(d.boss&&S.endless)e.hp*=1+S.t/600;
 
   {const D=DIFF[S.diff||0];e.hp*=D.hp;e.dmg*=D.dmg;if(!d.boss)e.spd*=Math.min(1.25,1+(D.hp-1)*0.05)}
 
@@ -4501,15 +4509,15 @@ function director(dt){
 
   S.spawnT-=dt;
 
-  if(S.spawnT<=0){S.spawnT=Math.max(0.22,0.85-S.t/500)/DIFF[S.diff||0].sp;const n=2+Math.floor(S.t/100)+Math.floor((P.lvl||1)/8);
+  if(S.spawnT<=0){const pulse=pulseDirector(S.t,P.lvl||1);S.spawnT=pulse.interval/DIFF[S.diff||0].sp;const n=pulse.count;
 
-    for(let i=0;i<n&&enemies.length<MAXE;i++)spawn(pickType(S.t))}
+    for(let i=0;i<n&&enemies.length<pulse.cap;i++)spawn(pickType(S.t))}
 
   if(S.ringIdx<RINGS.length&&S.t>=RINGS[S.ringIdx]){S.ringIdx++;const n=S.t<200?18:36,r=Math.max(VW,VH)/2+10,typ=MAPS[S.map].ring[S.t>400?1:0];
 
-    const bi=(Math.random()*n)|0;for(let i=0;i<n;i++){const a=i/n*TAU,e=spawn(typ,P.x+Math.cos(a)*r,P.y+Math.sin(a)*r);if(e&&i===bi)e.ball=1}
+    const angles=ringAngles(Math.min(n,Math.max(0,MAXE-enemies.length)),rnd(TAU)),bi=(Math.random()*angles.length)|0;for(let i=0;i<angles.length;i++){const a=angles[i],e=spawn(typ,P.x+Math.cos(a)*r,P.y+Math.sin(a)*r);if(e&&i===bi)e.ball=1}
 
-    S.banner={t:2,text:'¡EMBOSCADA!',sub:'Te están rodeando'}}
+    S.banner={t:2,text:'¡EMBOSCADA!',sub:'Busca el hueco en el cerco'}}
 
   {const Q=MAPS[S.map].squad;if(Q&&!S.squadDone&&S.t>=Q[0]){S.squadDone=1;Q[1].forEach((id,i)=>{const a=i/Q[1].length*TAU,e=spawn(id,P.x+Math.cos(a)*140,P.y+Math.sin(a)*140);if(e&&i===0)e.ball=1});
 
@@ -4517,9 +4525,9 @@ function director(dt){
 
   {S.waveIdx=S.waveIdx||0;if(S.waveIdx<WAVE_T.length&&S.t>=WAVE_T[S.waveIdx]){const L=WAVES[WSAGA[S.map]||'tierra'],w=L[S.waveIdx%L.length];S.waveIdx++;
 
-    const [typ,cnt]=w,a0=rnd(TAU),r=Math.max(VW,VH)/2+16;for(let i=0;i<cnt&&enemies.length<MAXE;i++){const a=a0+(cnt>1?(i/(cnt-1)-0.5)*1.3:0),e=spawn(typ,P.x+Math.cos(a)*(r+rnd(0,24)),P.y+Math.sin(a)*(r+rnd(0,24)));if(e&&ET[typ].elite&&cnt===1)e.ball=1}
+    const [typ,cnt]=S.map==='kame'&&S.waveIdx===1?['saiba',8]:w,a0=rnd(TAU),r=Math.max(VW,VH)/2+16;for(let i=0;i<cnt&&enemies.length<MAXE;i++){const a=a0+(cnt>1?(i/(cnt-1)-0.5)*1.3:0),e=spawn(typ,P.x+Math.cos(a)*(r+rnd(0,24)),P.y+Math.sin(a)*(r+rnd(0,24)));if(e&&ET[typ].elite&&cnt===1)e.ball=1}
 
-    S.banner={t:2,text:'¡OLEADA!',sub:ET[typ].n,boss:ET[typ].elite?1:0}}}
+    S.banner={t:2,text:S.map==='kame'&&S.waveIdx===1?'DESEMBARCO EN KAME HOUSE':'¡OLEADA!',sub:ET[typ].n,boss:ET[typ].elite?1:0}}}
 
   {const mi=Math.floor(S.t/60);if(mi>(S.minute||0)){S.minute=mi;const L=MAPS[S.map].pool.filter(p=>S.t>=p[0]&&!ET[p[1]].elite).map(p=>p[1]),typ=L[(Math.random()*L.length)|0]||'saiba',
 
@@ -4529,7 +4537,7 @@ function director(dt){
 
       S.banner={t:2,text:'MINUTO '+mi,sub:['¡ESTAMPIDA!','¡TE RODEAN!','¡ATAQUE EN PINZA!'][kind]}}}
 
-  if(S.bossIdx<BOSS_T.length&&S.t>=BOSS_T[S.bossIdx]){const id=MAPS[S.map].bosses[S.bossIdx];S.bossIdx++;spawnBoss(id,S.bossIdx===5)}
+  if(!S.endless&&S.bossIdx<BOSS_T.length&&S.t>=BOSS_T[S.bossIdx]){const id=MAPS[S.map].bosses[S.bossIdx];S.bossIdx++;spawnBoss(id,S.bossIdx===BOSS_T.length)}
 
   if(S.endless&&S.t>=S.nextEndless){S.nextEndless=S.t+90;const b=MAPS[S.map].bosses;spawnBoss(b[(Math.random()*b.length)|0])}}
 
@@ -4942,6 +4950,12 @@ function options(){
   const pick=[];const evo=o.filter(x=>x.t==='evo'||x.t==='sig');pick.push(...evo.slice(0,3));
 
   let rest=o.filter(x=>x.t!=='evo'&&x.t!=='sig');
+  // Una decisión entre especializar una técnica y reforzar el conjunto, no tres pasivas al azar.
+  for(const category of ['sigup','card']){
+    if(pick.length>=3)break;
+    const pool=rest.filter(x=>x.t===category);
+    if(pool.length){const item=pool[Math.floor(rnd(pool.length))];pick.push(item);rest.splice(rest.indexOf(item),1)}
+  }
 
   while(pick.length<3&&rest.length){let s=rest.reduce((a,b)=>a+b.w,0),r=rnd(s),i=0;for(;i<rest.length;i++){if((r-=rest[i].w)<=0)break}
 
@@ -5088,31 +5102,17 @@ function luBuild(){const b=$('#luBuild');b.hidden=false;b.innerHTML='<span class
 
 // las formas se piden a Shenron en el menú (guardado: formas[héroe] = cuántas hay despertadas); cuesta FORMA_TK × número de la forma
 
-const FORMA_TK=5;
-
 function formasAbiertas(hid){const H=HEROES[hid];return H?clamp(((loadSave().formas||{})[hid])||0,0,H.forms.length-1):0}
+// Los antiguos deseos pagados siguen permitiendo elegir esa forma de salida; una vista previa no la compra.
+function formaInicial(hid,elegida){return Number.isInteger(elegida)&&elegida>0&&elegida<=formasAbiertas(hid)?elegida:0}
+function formaUI(){const b=$('#gForma');if(!b)return;const H=HEROES[companion()];b.hidden=!H||H.forms.length<2;
+  b.onclick=null;b.disabled=true;if(!b.hidden)b.textContent='TRANSFORMACIÓN EN PARTIDA · NIVEL '+nivelForma(H.forms.length,1)+' · SIN TICKETS'}
 
-function costeForma(hid){return FORMA_TK*(formasAbiertas(hid)+1)}
+// ---------- fin del deseo de transformación antiguo
 
-function pedirForma(hid){const s=loadSave(),H=HEROES[hid],n=formasAbiertas(hid)+1;if(!H||n>=H.forms.length)return 'todas';
 
-  const c=FORMA_TK*n;if((s.tickets||0)<c)return 'faltan';s.tickets-=c;(s.formas||(s.formas={}))[hid]=n;writeSave();return 'ok'}
-
-function formaUI(){const b=$('#gForma');if(!b)return;const hid=companion(),H=HEROES[hid];if(!H||H.forms.length<2){b.hidden=true;return}
-
-  const n=formasAbiertas(hid)+1;b.hidden=false;b.disabled=n>=H.forms.length;
-
-  if(b.disabled){b.textContent=`${H.name}: TODAS SUS FORMAS DESPERTADAS`;return}
-
-  b.textContent=`DESEO: DESPERTAR ${H.forms[n]} DE ${H.name} · ${FORMA_TK*n} TICKETS`;
-
-  b.onclick=()=>{const r=pedirForma(hid);gachaInfo();formaUI();
-
-    $('#gInfo').textContent=r==='ok'?`¡Deseo cumplido! ${H.name} ya puede transformarse en ${H.forms[n]} al subir de nivel.`:`Te faltan tickets: necesitas ${FORMA_TK*n}. Gana más jugando partidas.`;if(r==='ok')sfx('trans')}}
-
-// ---------- fin del deseo de transformación
-
-function checkForm(){const lv=FORM_LV.filter(l=>P.lvl>=l).length-1,f=Math.min(HEROES[S.hid].forms.length-1,Math.max(P.startForm||0,lv));
+function checkForm(){const n=HEROES[S.hid].forms.length;let f=P.startForm||0;
+  while(f+1<n&&P.lvl>=nivelForma(n,f+1))f++;
 
   if(f>P.form){S.forms+=f-P.form;P.form=f;P.hp=stats().maxhp;
 
@@ -6482,9 +6482,6 @@ function progTick(){const k=S.bossKills||0,sv=loadSave();sv.mprog=sv.mprog||{};i
 
   if(k===2){const o=Object.keys(MAPS),n=o[o.indexOf(S.map)+1];if(n)setTimeout(()=>{if(state==='play')S.banner={t:3.2,text:'¡NUEVO ESCENARIO!',sub:MAPS[n].name+' desbloqueado'}},3200)}}
 
-function heroMigrate(sv){if(sv.lockv)return;sv.lockv=1;const keep={goku:1,vegeta:1,piccolo:1};for(const k in sv.owned)if(CUSTOM.some(c=>c.id===k))keep[k]=sv.owned[k];
-
-  try{localStorage.setItem('animesurvivor-owned-backup',JSON.stringify(sv.owned))}catch(e){}sv.owned=keep;sv.tickets=Math.max(sv.tickets||0,20);writeSave()}
 
 // ---------- Shenron wish: the summoning plays out, the colour of the light tells the rarity ----------
 
@@ -7554,7 +7551,7 @@ function hud(time){
     hudPanel(tx,y-5,tw,w+10,'#7c2d12');
     for(let i=0;i<total;i++){const x=x0+i*(w+gap);
       if(i>=n){hudR(x,y,w,w,'#090c22');hudR(x,y,w,1,'#1a1f3e');const c=x+w/2|0,m=y+w/2|0;hudR(c-3,m-5,6,1,'#3b4a7c');hudR(c-3,m-5,1,4,'#3b4a7c');hudR(c+2,m-5,1,4,'#3b4a7c');hudR(c-4,m-1,8,6,'#3b4a7c');continue}
-      const on=i===P.sel,sy=on?y-2:y,id=L[i];P.barR.push([x*hk/2,sy*hk/2,w*hk/2,w*hk/2]);
+      const on=i===(ACC_CFG.soloTecnica?P.sel:(P.lastSig??P.sel)),sy=on?y-2:y,id=L[i];P.barR.push([x*hk/2,sy*hk/2,w*hk/2,w*hk/2]);
       const cdT=(P.sigTimers||{})[id]||0,ready=cdT<=0;
       if(!ready)HUDST.cd[id]=1;else if(HUDST.cd[id]){HUDST.cd[id]=0;HUDST.flash[id]=time}
       hudR(x-1,sy-1,w+2,w+2,'#04060f');hudR(x,sy,w,w,on?'#9a3412':'#171d48');hudR(x,sy,w,1,on?'#fb923c':'#2c3570');
@@ -7565,8 +7562,8 @@ function hud(time){
       if(on){const o=(time*3|0)%2,L1=5;hudR(x-2-o,sy-2-o,L1,2,'#fff3c4');hudR(x-2-o,sy-2-o,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy-2-o,L1,2,'#fff3c4');hudR(x+w+o,sy-2-o,2,L1,'#fff3c4');hudR(x-2-o,sy+w+o,L1,2,'#fff3c4');hudR(x-2-o,sy+w+o-L1+2,2,L1,'#fff3c4');hudR(x+w+o-L1+2,sy+w+o,L1,2,'#fff3c4');hudR(x+w+o,sy+w+o-L1+2,2,L1,'#fff3c4')}
       hudR(x-1,sy+w-11,12,12,'#04060f');text(String(i+1),x+1,sy+w-9,on?'#ffd23f':'#fed7aa',8,'left')}
     let ly=y-21;
-    if(L[P.sel]){const W=MV[L[P.sel]];hudPill(W.name.toUpperCase(),ly,'#ffd23f','#7c2d12',HW/2);ly-=18}
-    if(S.t<12&&!TACTIL){const hint='WASD MOVER · 1-'+n+' ATAQUE · ESC PAUSA';if(hint.length*8+12<HW)hudPill(hint,ly,'#c7d2fe','#3b4a9c',HW/2);ly-=18}
+    const shown=ACC_CFG.soloTecnica?P.sel:(P.lastSig??P.sel);if(L[shown]){const W=MV[L[shown]];hudPill((ACC_CFG.soloTecnica?'':'AUTO · ')+W.name.toUpperCase(),ly,'#ffd23f','#7c2d12',HW/2);ly-=18}
+    if(S.t<12&&!TACTIL){const hint='WASD MOVER · 1-'+n+(ACC_CFG.soloTecnica?' ATAQUE':' PRIORIDAD')+' · ESC PAUSA';if(hint.length*8+12<HW)hudPill(hint,ly,'#c7d2fe','#3b4a9c',HW/2);ly-=18}
     if(!(S.boss&&!S.boss.dead)&&S.bossIdx<BOSS_T.length){const left=BOSS_T[S.bossIdx]-S.t;if(left<20){const t='SE ACERCA '+ET[MAPS[S.map].bosses[S.bossIdx]].n.toUpperCase()+' '+Math.ceil(left),big=t.length*16+12<HW;hudPill(t,ly-(big?8:0),(time*4|0)%2?'#fca5a5':'#ffffff','#dc2626',HW/2,big?16:8);ly-=big?30:18}}
     if(P.newSig){const id=L[P.newSig.i];if(id&&((P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
 
@@ -8246,7 +8243,7 @@ let SAVE=null;
 
 function loadSave(){if(SAVE)return SAVE;let d={};try{d=JSON.parse(localStorage.getItem('animesurvivor-save')||'{}')}catch(e){}
 
-  SAVE={tickets:d.tickets??10,zeni:d.zeni||0,pity:d.pity||0,pulls:d.pulls||0,owned:d.owned||{goku:1,vegeta:1,piccolo:1},best:d.best||{},up:d.up||{},mis:d.mis||{},st:d.st||{},mast:d.mast||{},daily:d.daily||'',streak:d.streak||0,clear:d.clear||{},bes:d.bes||{},mprog:d.mprog||{},lockv:d.lockv||0,sel:d.sel||'goku',selForm:d.selForm||{}};
+  SAVE={tickets:d.tickets??20,zeni:d.zeni||0,pity:d.pity||0,pulls:d.pulls||0,owned:{...d.owned,goku:d.owned?.goku||1},best:d.best||{},up:d.up||{},mis:d.mis||{},st:d.st||{},mast:d.mast||{},daily:d.daily||'',streak:d.streak||0,clear:d.clear||{},bes:d.bes||{},mprog:d.mprog||{},lockv:d.lockv||1,sel:d.sel||'goku',selForm:d.selForm||{}};
   // Conserva el resto de lo guardado (formas, freeD, pity4, guar, hist…): antes se perdía al recargar la página.
   for(const k in d)if(!(k in SAVE))SAVE[k]=d[k];
   return SAVE}
@@ -8641,11 +8638,11 @@ function drawCardSprites(t){const vh=innerHeight;document.querySelectorAll('#cha
 
   g.drawImage(im,Math.round(c.width/2-im.width*k/2),Math.round(c.height-2-im.height*k),Math.round(im.width*k),Math.round(im.height*k))})}
 
-function buildCards(){const box=$('#chars');box.innerHTML='';cardTimers.forEach(clearInterval);cardTimers.length=0;const sv=loadSave();heroMigrate(sv);unlockAll(sv);
+function buildCards(){const box=$('#chars');box.innerHTML='';cardTimers.forEach(clearInterval);cardTimers.length=0;const sv=loadSave();
 
   const ids=Object.keys(HEROES).filter(spriteHero).sort((a,b)=>(!sv.owned[a])-(!sv.owned[b]));
 
-  for(const id of ids){const H=HEROES[id],own=!!sv.owned[id]||id==='gokuui',b=document.createElement('button');b.type='button';b.className='card'+(own?'':' locked');
+  for(const id of ids){const H=HEROES[id],own=!!sv.owned[id],b=document.createElement('button');b.type='button';b.className='card'+(own?'':' locked');
 
     const img=document.createElement('img');img.className='cardFace';
 
@@ -8851,7 +8848,6 @@ function companion(){const s=loadSave();if(s.sel&&s.owned[s.sel]&&spriteHero(s.s
 
 // every character with sprites is playable from the start (the gacha now only awakens them)
 
-function unlockAll(sv){let n=0;for(const k in HEROES)if(spriteHero(k)&&!sv.owned[k]){sv.owned[k]=1;n++}if(n)writeSave()}
 
 function pickHero(id,form){
 
@@ -8936,9 +8932,10 @@ function rosterForm(d){const id=rosterAnim.id,H=HEROES[id];if(!H)return;const n=
 
   const formName=(H.forms||[])[f]||'BASE';$('#rFormN').textContent=formName;$('#rFormL').disabled=$('#rFormR').disabled=n<2;$('#rForm').classList.toggle('one',n<2);
 
-  $('#rFormLock').hidden=true;
+  const lista=f===0||formaInicial(id,f)===f,nota=$('#rFormLock');nota.hidden=lista;
+  if(!lista)nota.textContent='Vista previa · Se alcanza al nivel '+nivelForma(n,f)+' durante la partida.';
 
-  const bPlayF=$('#rPlayForm');if(bPlayF)bPlayF.textContent=n>1?`JUGAR COMO ${formName}`:'JUGAR CON ESTE GUERRERO';
+  const bPlayF=$('#rPlayForm');if(bPlayF)bPlayF.textContent=!lista?'JUGAR DESDE BASE':n>1?`JUGAR COMO ${formName}`:'JUGAR CON ESTE GUERRERO';
 
   const cardSpr=document.querySelector(`#chars .cardSpr[data-id="${id}"]`);if(cardSpr)cardSpr.dataset.f=f;
 
@@ -8991,6 +8988,7 @@ function openRank(){hideMenus();state='title';$('#rank').hidden=false;const best
 function openSettings(){hideMenus();state='title';$('#settings').hidden=false;setLabels()}
 
 function setLabels(){
+  const mode=$('#sTecnicas');if(mode)mode.textContent='TÉCNICAS: '+(ACC_CFG.soloTecnica?'SOLO SELECCIONADA':'ROTACIÓN AUTOMÁTICA');
 
   $('#sMute').textContent='SONIDO: '+(muted||ACC_CFG.vol===0?'NO':'SÍ');
 
@@ -9036,6 +9034,7 @@ function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();el
 
   const bCnt=$('#sContrast');if(bCnt)bCnt.onclick=()=>{ACC_CFG.contrast=!ACC_CFG.contrast;saveAcc();setLabels();sfx('hit')};
 
+  const mode=$('#sTecnicas');if(mode)mode.onclick=()=>{ACC_CFG.soloTecnica=!ACC_CFG.soloTecnica;saveAcc();setLabels()};
   const bDmg=$('#sDmgNum');if(bDmg)bDmg.onclick=()=>{const seq=['normal','big','off'];let idx=(seq.indexOf(ACC_CFG.dmgNum)+1)%seq.length;ACC_CFG.dmgNum=seq[idx];saveAcc();setLabels();sfx('hit')};
 
   const bAim=$('#sAutoAim');if(bAim)bAim.onclick=()=>{ACC_CFG.autoAim=!ACC_CFG.autoAim;saveAcc();setLabels();sfx('hit')};
@@ -9070,7 +9069,7 @@ function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();el
   });
 })();
 
-window.AS={SCPACK,scHero,scLoad,heroAnim,rotSpr,walkCycle,bodySplit,walkCfg,spawnAt:(t,dx,dy)=>spawn(t,P.x+dx,P.y+dy),spawnBoss,spawnCrate,putPickup,dropGem,addMove:id=>{addMove(id);const m=P.moves[id];m.lv=5},ebeamT:()=>ebeams.length?ebeams[0].t:null,setDiff:d=>{pickedDiff=d},kiSprite,autoWalk,ET,fxFrames,sparkFrames,fxN:()=>fxs.length,HDEF,loadSave,doPull,heroFrames,enemySprite,beamT:()=>{const b=beams.find(q=>q.hero);return b?b.t:-1},beamsN:()=>beams.length,enemies:()=>enemies,eshots:()=>eshots,gems:()=>gems,pickups:()=>pickups,spd:()=>stats().spd,maps:()=>Object.keys(WORLD),decorAudit:()=>Object.keys(DECOR).filter(k=>!(k in SOLID_DEF)),obstacle:(tx,ty)=>{solidSync();return solidAt(tx,ty)},solid:(x,y,r)=>solidHit(x,y,r),move:(o,dx,dy,r)=>solidMove(o,dx,dy,r),place:(o,r,f)=>solidPlace(o,r,f),setMap:id=>{MAPK=id;S.map=id;S.isl=null;solidReset()},get state(){return state},get S(){return S},get P(){return P},aj:MELEE_AJ,rol:ROL_AJ,start:startGame,tick:(sec)=>{for(let i=0;i<sec*30;i++){if(state==='play')update(1/30)}},pick:i=>{const b=$('#ups').querySelectorAll('button')[i||0];b&&b.click()}};
+window.AS={auditKits,SCPACK,scHero,scLoad,heroAnim,rotSpr,walkCycle,bodySplit,walkCfg,spawnAt:(t,dx,dy)=>spawn(t,P.x+dx,P.y+dy),spawnBoss,spawnCrate,putPickup,dropGem,addMove:id=>{addMove(id);const m=P.moves[id];m.lv=5},ebeamT:()=>ebeams.length?ebeams[0].t:null,setDiff:d=>{pickedDiff=d},kiSprite,autoWalk,ET,fxFrames,sparkFrames,fxN:()=>fxs.length,HDEF,loadSave,doPull,heroFrames,enemySprite,beamT:()=>{const b=beams.find(q=>q.hero);return b?b.t:-1},beamsN:()=>beams.length,enemies:()=>enemies,eshots:()=>eshots,gems:()=>gems,pickups:()=>pickups,spd:()=>stats().spd,maps:()=>Object.keys(WORLD),decorAudit:()=>Object.keys(DECOR).filter(k=>!(k in SOLID_DEF)),obstacle:(tx,ty)=>{solidSync();return solidAt(tx,ty)},solid:(x,y,r)=>solidHit(x,y,r),move:(o,dx,dy,r)=>solidMove(o,dx,dy,r),place:(o,r,f)=>solidPlace(o,r,f),setMap:id=>{MAPK=id;S.map=id;S.isl=null;solidReset()},get state(){return state},get S(){return S},get P(){return P},aj:MELEE_AJ,rol:ROL_AJ,start:startGame,tick:(sec)=>{for(let i=0;i<sec*30;i++){if(state==='play')update(1/30)}},pick:i=>{const b=$('#ups').querySelectorAll('button')[i||0];b&&b.click()}};
 
 newGame('goku');showTitle();
 

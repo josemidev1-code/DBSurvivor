@@ -7,7 +7,7 @@ function section(a,b){const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>=0&&j>i
 const fired=[],c=vm.createContext({window:{},Math,Set,console});
 vm.runInContext(section('const NUEVOS={','// formas añadidas'),c);
 vm.runInContext(section('const MV={','const UNLOCK_LV='),c);
-Object.assign(c,{S:{hid:'goku'},P:{x:0,y:0,sel:0,sigU:6,sigB:[],lvl:1,sigN:6,sigT:0},
+Object.assign(c,{ACC_CFG:{soloTecnica:true},S:{hid:'goku'},P:{x:0,y:0,sel:0,sigU:6,sigB:[],lvl:1,sigN:6,sigT:0},
  clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),fxSl:[],fxRg:[],FO:null,
  nearest:()=>({x:90,y:0}),fire:(id,m,st)=>{assert(Number.isFinite(st.dmg));fired.push(id)},
  sfx:()=>{},state:'play'});

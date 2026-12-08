@@ -18,9 +18,13 @@ function tramo(desde,hasta){const a=src.indexOf(desde),b=src.indexOf(hasta,a);as
   assert.equal(JSON.stringify(s.formas),JSON.stringify({goku:2}),'se pierden las formas pagadas');assert.equal(s.freeD,'2026-11-27','se pierde la cápsula gratis del día');
   assert.equal(s.pity4,4);assert.equal(s.guar,1);assert.equal(JSON.stringify(s.hist),JSON.stringify([{id:'goku'}]));
   vm.runInContext('writeSave()',c);assert.equal(guardado.freeD,'2026-11-27','el siguiente guardado borra campos');
+  // Los personajes conseguidos antes de lockv conservan sus copias y su seleccion.
+  vm.runInContext('SAVE=null',c);guardado={owned:{goku:2,vegeta:4,piccolo:1},sel:'vegeta',tickets:1};
+  const old=vm.runInContext('loadSave()',c);assert.equal(JSON.stringify(old.owned),JSON.stringify(guardado.owned));assert.equal(old.sel,'vegeta');assert.equal(old.tickets,1);
   // Sin partida guardada, valores por defecto
   vm.runInContext('SAVE=null',c);guardado={};const d=vm.runInContext('loadSave()',c);
-  assert.equal(d.tickets,10);assert.equal(d.sel,'goku');assert.equal(JSON.stringify(d.owned),JSON.stringify({goku:1,vegeta:1,piccolo:1}));
+  // Los 20 tickets que antes daba la migracion al abrir el plantel se asignan al crear la partida.
+  assert.equal(d.tickets,20);assert.equal(d.sel,'goku');assert.equal(JSON.stringify(d.owned),JSON.stringify({goku:1}));
 }
 
 // 2) Fusión
