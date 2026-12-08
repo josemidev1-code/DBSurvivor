@@ -45,7 +45,8 @@ with sync_playwright() as pw:
    const pre=e.hermanos.turno;if(pre===first&&pre&&pre.t>=.30&&!kept&&modo==='lado'){nueva(pre.ex,pre.ey);kept=true}if(pre===first&&pre&&pre.t>=1.12&&keys.length){keys.forEach(k=>key('keyup',k));keys.length=0}
    const x=p.x,y=p.y,hp=p.hp,was=pre?pre.impactos.slice():[];
    now+=1000/30;__loop(now);const a=e.hermanos.turno;peaks=Math.max(peaks,AS.eshots().length);
-   if(a&&a!==old){first??=a;const min=Math.min(...[0,1].map(i=>Math.hypot(p.x-H.pos(a,i,0)[0],p.y-H.pos(a,i,0)[1])));stages.push({ids:a.ids.slice(),f:frame,min:+min.toFixed(2),dir:[a.ex,a.ey],len:a.len});old=a}
+   if(a&&a!==old){first??=a;const min=Math.min(...[0,1].map(i=>Math.hypot(p.x-H.pos(a,i,0)[0],p.y-H.pos(a,i,0)[1])));const salida=a.galerias.map((g,i)=>{if(!g)return null;const arr=H.pos(a,i,i?1.91:.67),d=Math.hypot(p.x-arr[0],p.y-arr[1]);
+    return {marca:+d.toFixed(2),distOrigen:+Math.hypot(p.x-g.x-g.nx*g.total,p.y-g.y-g.ny*g.total).toFixed(2),pasillo:+g.l.toFixed(2)}});stages.push({ids:a.ids.slice(),f:frame,min:+min.toFixed(2),salida,dir:[a.ex,a.ey],len:a.len});old=a}
    if(a===first&&a){if(goodDistance==null&&(p.x-loc[0])*a.ex+(p.y-loc[1])*a.ey>20)goodDistance=a.t;
     for(let i=0;i<2;i++)if(a.impactos[i]&&!was[i])hits.push({i,t:a.t,push:+Math.hypot(x-p.x,y-p.y).toFixed(3),damage:+(hp-p.hp).toFixed(3)})}
    if(a)poses++;else if(first&&draws)later++;
@@ -58,7 +59,8 @@ with sync_playwright() as pw:
   for action in ('quieto','lado'):
    r=p.evaluate('([a,b,c])=>ensayo(a,b,c,false)',[zone,action,8]);print(json.dumps(r,ensure_ascii=False),flush=True);final.append(r)
    assert r['f'] and r['n']==8 and r['stages'] and r['stages'][0]['ids']==[1,2],(zone,action,r)
-   assert r['stages'][0]['min']>=39 and r['draws']>20 and r['shows']>10,(zone,action,r)
+   assert all(g and g['marca']>=39 and g['distOrigen']>=95 and g['pasillo']>15 for g in r['stages'][0]['salida']),(zone,action,r)
+   assert r['stages'][0]['min']>=95 and r['draws']>20 and r['shows']>10,(zone,action,r)
    if action=='lado': assert r['hits']==[] and r['goodDistance'] is not None and r['goodDistance']<.90,(zone,action,r)
    else: assert len(r['hits'])>=1 and any(x['damage']>0 and x['push']>4 for x in r['hits']),(zone,action,r)
   assert final[-1]['basePos']==final[-2]['basePos']
@@ -79,6 +81,22 @@ with sync_playwright() as pw:
    let first=null,banner=null;for(let i=0;i<240&&!first;i++){AS.tick(1/30);if(e.hermanos?.turno){first=s.t-born;banner=s.banner?.t||0}}return [first,banner]}""")
  assert timing[0] and timing[0]>=3.0 and timing[1]<=0,timing
  print('Fuera del jardín: espiral conserva balas, sin hermanos.',real,'Primera señal sin cartel de llegada',timing)
+ muestra=p.evaluate("""()=>{const A=AS,I=A.S.isl,H=HERMANOS_MURASAKI,datos={parejas:0,caminos:0,perdidos:0,pasos:0,menor:1000,fallos:0,choques:0};
+ for(const rad of [0,30,62,95,130,148,160])for(let n=0;n<(rad?32:1);n++){
+   const ang=n*Math.PI/16,p={x:I.x+rad*Math.cos(ang),y:I.y+rad*Math.sin(ang)};if(A.solid(p.x,p.y,5))continue;
+   const a=H.ruta({x:I.x+62,y:I.y+85},p,I,[],A.solid,166);if(!a)continue;datos.parejas++;
+   a.galerias=[0,1].map(i=>H.galeria(a,i,p,I,A.solid,166));
+   for(let i=0;i<2;i++){const c=a.galerias[i];if(!c){datos.perdidos++;continue}datos.caminos++;
+    for(let n=0;n<=120;n++){const q=n/120,t1=(i?1.10:0)+(i?.81:.67)*q,t2=H.HIT[i]+H.DUR+.44+.54*(1-q);
+     const [x,y]=H.pos(a,i,t1),[v,w]=H.pos(a,i,t2);datos.pasos++;
+     if(Math.hypot(x-v,y-w)>9)datos.fallos++;
+     if(A.solid(x,y,4))datos.choques++;
+     datos.menor=Math.min(datos.menor,Math.hypot(x-p.x,y-p.y))
+    }
+   }
+ }return datos}""")
+ print('Accesos desde la galería en el suelo del mapa:',muestra)
+ assert muestra['parejas']>110 and muestra['caminos']>220 and muestra['menor']>=39 and not any(muestra[k] for k in ['perdidos','fallos','choques']),muestra
 
  if len(sys.argv)>1:
   # Para la entrega se graba otra entrada real: no recolocar ni invocar hermanos o jefe.
