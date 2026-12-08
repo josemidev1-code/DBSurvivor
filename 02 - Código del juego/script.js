@@ -5219,7 +5219,7 @@ function update(dt){
   // enemies
 
   const far=Math.hypot(VW,VH)*0.75;
-  let avisosEnemigos=0;for(const e of enemies)if(!e.dead&&e.choreo)avisosEnemigos++;
+  let avisosEnemigos=0,duelos=0;for(const e of enemies)if(!e.dead){if(e.choreo)avisosEnemigos++;if(e.duelo){avisosEnemigos++;duelos++}}
 
   for(const e of enemies){if(e.dead)continue;
 
@@ -5238,16 +5238,19 @@ function update(dt){
       KAME_ENEMIGOS.tick(e,dt,dx,dy,e.boss||avisosEnemigos<KAME_ENEMIGOS.MAX_WARNINGS,eshots.length,ROL_AJ.maxBalas,eshot);
       avisosEnemigos+=Number(!!e.choreo)-Number(antes);
     }
-    if(e.choreo||e.fuse!==undefined)skip=true;
-    let vx=0,vy=0;if(e.stun>0){rolCancel(e);e.stun-=dt}else if(!skip){const v=rolAI(e,d,dx,dy,dt);if(v){vx=v[0];vy=v[1]}else{const tb=rolTurbo(e,d);vx=dx/d*e.spd*tb;vy=dy/d*e.spd*tb;if(e.avoidT>0){e.avoidT-=dt;const q=e.avoid||1,nx=-dy/d*q,ny=dx/d*q;vx=vx*0.3+nx*e.spd*0.95;vy=vy*0.3+ny*e.spd*0.95}}}
+    const deTorneo=DUELOS_TORNEO.is(e);
+    if(deTorneo){const antes=!!e.duelo;DUELOS_TORNEO.tick(e,dt,P,!duelos&&avisosEnemigos<KAME_ENEMIGOS.MAX_WARNINGS,S.boss&&!S.boss.dead,solidHit,hitPlayer);
+      const cambio=Number(!!e.duelo)-Number(antes);duelos+=cambio;avisosEnemigos+=cambio}
+    if(e.choreo||e.duelo||e.fuse!==undefined)skip=true;
+    let vx=0,vy=0;if(e.stun>0){rolCancel(e);e.stun-=dt}else if(!skip&&deTorneo){[vx,vy]=DUELOS_TORNEO.velocity(e,dx,dy,d)}else if(!skip){const v=rolAI(e,d,dx,dy,dt);if(v){vx=v[0];vy=v[1]}else{const tb=rolTurbo(e,d);vx=dx/d*e.spd*tb;vy=dy/d*e.spd*tb;if(e.avoidT>0){e.avoidT-=dt;const q=e.avoid||1,nx=-dy/d*q,ny=dx/d*q;vx=vx*0.3+nx*e.spd*0.95;vy=vy*0.3+ny*e.spd*0.95}}}
 
     if(!skip){vx+=e.kx;vy+=e.ky;const hit=solidMove(e,vx*dt,vy*dt,e.r);if(hit){e.avoidT=0.45;e.avoid=e.avoid||(((e.x*13+e.y*7)|0)&1?1:-1)}}else solidResolve(e,e.r);e.kx*=0.86;e.ky*=0.86;
 
-    if(!e.boss){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
+    if(!e.boss&&!e.duelo){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
 
     e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
 
-    if(e.shootT&&!KAME_ENEMIGOS.available(e)){e.shootT-=dt;if(e.shootT<=0){e.shootT=ET[e.type].shoot;if(d>=MELEE_AJ.sinDisparo&&d<170&&eshots.length<ROL_AJ.maxBalas)enemyPerformAttack(e,d,dx,dy)}}
+    if(e.shootT&&!deTorneo&&!KAME_ENEMIGOS.available(e)){e.shootT-=dt;if(e.shootT<=0){e.shootT=ET[e.type].shoot;if(d>=MELEE_AJ.sinDisparo&&d<170&&eshots.length<ROL_AJ.maxBalas)enemyPerformAttack(e,d,dx,dy)}}
 
     if(ET[e.type].kami){if(e.fuse===undefined&&d<28){e.fuse=KAME_ENEMIGOS.FUSE}
 
@@ -5259,7 +5262,7 @@ function update(dt){
 
       continue}
 
-    if(d<e.r+6){if(e.boss)hitPlayer(e.dmg,true);else roce(e.dmg*ROL_AJ.roce*dt)}
+    if(!deTorneo&&d<e.r+6){if(e.boss)hitPlayer(e.dmg,true);else roce(e.dmg*ROL_AJ.roce*dt)}
 
     if(!e.boss&&d>far){const a=rnd(TAU),r=Math.hypot(VW,VH)/2+20;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r;solidPlace(e,e.r)}}
 
@@ -5483,7 +5486,7 @@ function text(s,x,y,col,size=8,align='center'){s=s.normalize('NFD').replace(/[\u
 
   ctx.fillStyle=OUTL;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+b);ctx.fillStyle=col;ctx.fillText(s,x,y)}
 
-function drawPkEnemy(e,x,y){const o=e.spr.pk,t=e.anim/6,left=e.choreo?e.choreo.ux<0:e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
+function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.choreo?e.choreo.ux<0:e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
 
   const eb=e.boss&&o.Cast?ebeams.find(b=>b.e===e&&b.t<b.dur):null;
 
