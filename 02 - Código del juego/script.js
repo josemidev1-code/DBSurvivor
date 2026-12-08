@@ -3167,6 +3167,8 @@ function attackRelease(W,a,duration=0.24){
   P.atkK=P.atkPose==='kick'?2:P.atkPose==='atk'?0:1;
 }
 
+function bigBang237(id){return id==='bigbang'&&S.hid==='vegeta'&&P.form===1&&ANIM_SET.h.vegeta[1].pack.includes('/237_')}
+function frente237(z,e){return !z||((e.x-z.x)*z.c+(e.y-6-z.y)*z.s)>=0}
 function sigOrigin(pose,a){const f=pose==='beam'?13:8;return pose==='up'?{x:P.x,y:P.y-34}:{x:P.x+Math.cos(a)*f,y:P.y-13+Math.sin(a)*(pose==='beam'?3:9)}}
 
 function sigUpdate(dt,ps){
@@ -3224,7 +3226,7 @@ function sigUpdate(dt,ps){
 
     fxSl.push({x:P.x,y:P.y-10,a,arc:G.arc,r:G.rad,t:0,dur:0.22,col:G.col});if(!(P.atkT>0))attackRelease(MV[G.id]||{kind:'sword'},a,0.25);sfx('shot')}
 
-  if(P.pend){const Q=P.pend;if((Q.t-=dt)<=0){P.pend=null;FO=sigOrigin(Q.pose,Q.a);fire(Q.id,Q.m,Q.st,ps);FO=null}return}
+  if(P.pend){const Q=P.pend;if((Q.t-=dt)<=0){P.pend=null;FO=sigOrigin(Q.pose,Q.a);if(Q.r237&&bigBang237(Q.id))FO.z237={a:Q.a,range:Q.r237};fire(Q.id,Q.m,Q.st,ps);FO=null}return}
 
   P.linkT=Math.max(0,(P.linkT||0)-dt);
 
@@ -3256,9 +3258,9 @@ function sigUpdate(dt,ps){
 
   if(W.pose==='up'||W.kind==='nova'||(W.kind!=='beam'&&W.kind!=='melee'&&W.kind!=='sword'&&W.pose==='cast')){
 
-    const up=W.pose==='up',wind=up?0.5:W.kind==='nova'?0.3:0.12;
+    const up=W.pose==='up',wind=bigBang237(id)?0.24:up?0.5:W.kind==='nova'?0.3:0.12;
 
-    P.pend={id,m,st,t:wind,T:wind,pose:attackPose(W),a,col:W.col};{const d=Math.cos(a)<0?-1:1;if(!P.moving){P.face=d;P.dir='side'}}return}
+    P.pend={id,m,st,t:wind,T:wind,pose:attackPose(W),a,col:W.col,...(bigBang237(id)?{r237:Math.hypot(t.x-P.x,t.y-6-(P.y-13))}:{})};{const d=Math.cos(a)<0?-1:1;if(!P.moving){P.face=d;P.dir='side'}}return}
 
   FO=sigOrigin(W.pose,a);fire(id,m,st,ps);FO=null}
 
@@ -4273,12 +4275,13 @@ function dropGem(x,y,v){if(gems.length>450){const g=gems[(Math.random()*gems.len
 
 function burst(x,y,n,cols){for(let i=0;i<n&&parts.length<500;i++){const a=rnd(TAU),s=rnd(20,90);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(0.25,0.6),c:cols[i%cols.length],s:Math.random()<.3?2:1})}}
 
-function explode(x,y,rad,dmg,cols){
+function explode(x,y,rad,dmg,cols,direccion){
 
-  near(x,y,rad+12,e=>{const d=Math.hypot(e.x-x,e.y-y);if(d<rad+e.r)hurt(e,dmg,(e.x-x)/(d||1)*80,(e.y-y)/(d||1)*80)});
+  near(x,y,rad+12,e=>{if(!frente237(direccion,e))return;const d=Math.hypot(e.x-x,e.y-y);if(d<rad+e.r)hurt(e,dmg,(e.x-x)/(d||1)*80,(e.y-y)/(d||1)*80)});
 
   // efectos de pixelfx (efectos_pixelfx.js); si no está o se llega al tope, la explosión de siempre
 
+  if(direccion){const quiet=ACC_CFG.photosens||MEDIA_REDUCIDA.matches;fxRg.push({x,y,t:0,dur:.32,rad,col:cols,z237:direccion,quiet});if(!quiet)cam.shake=Math.max(cam.shake,3);sfx('boom');return}
   const pfx=window.PFX&&PFX.boom(x,y,rad,cols);
 
   if(!pfx){if(FXI.boom&&fxs.length<90)fxs.push({x,y,fr:boomFrames(rad,cols),t:0,T:0.42});else fx(x,y,fxKind(cols[1]),Math.max(8,Math.min(28,rad*0.8|0)),0.45)}smoke(x,y,4);
@@ -4319,7 +4322,7 @@ function fire(id,m,st,ps){
 
   const aimAt=t=>t?Math.atan2(t.y-6-oy,t.x-ox):(P.face>0?0:Math.PI);
   if(['shot','big','disc','bomb'].includes(W.kind)){
-    const target=nearest(ox,oy,sigReach(W,st)),a=aimAt(target);
+    const target=nearest(ox,oy,sigReach(W,st)),a=FO?.z237?.a??aimAt(target);
     attackRelease(W,a,W.pose==='up'?0.32:0.24);
     const hand=heroHand(1,Math.cos(a)<0,P.atkPose);
     if(hand){ox=hand[0];oy=hand[1]}
@@ -4360,9 +4363,10 @@ function fire(id,m,st,ps){
 
      P.cast={a,t:ch+dur,pose:attackPose(W),id};sfx('charge');setTimeout(()=>sfx('beam'),ch*1000);break}
 
-   case 'big':{const t=nearest(ox,oy,220);const a=aimAt(t);shout(id,ev);attackRelease(W,a,0.3);
+   case 'big':{const z=bigBang237(id)?FO?.z237:null,t=z?null:nearest(ox,oy,220);const a=z?z.a:aimAt(t);shout(id,ev);attackRelease(W,a,0.3);
 
-     projs.push({k:'big',packFx:id==='masenko'?'masenko':null,x:ox,y:oy,vx:Math.cos(a)*st.spd,vy:Math.sin(a)*st.spd,r:(ev?9:6)*ps.area,dmg,rad:st.rad*ps.area*(ev?1.4:1),life:1.8,hit:new Set(),col:W.col,pierce:0});
+     const c=Math.cos(a),sn=Math.sin(a),de=z?Math.max(1,Math.min(220,z.range)-((ox-P.x)*c+(oy-(P.y-13))*sn)):0;
+     projs.push({k:'big',...(z?{b237:{x:P.x,y:P.y-13,c,s:sn},endX:ox+de*c,endY:oy+de*sn}:{}),packFx:id==='masenko'?'masenko':null,x:ox,y:oy,vx:Math.cos(a)*st.spd,vy:Math.sin(a)*st.spd,r:(ev?9:6)*ps.area,dmg,rad:st.rad*ps.area*(ev?1.4:1),life:1.8,hit:new Set(),col:W.col,pierce:0});
 
      sfx('shot');break}
 
@@ -5300,16 +5304,17 @@ function update(dt){
 
     p.x+=p.vx*dt;p.y+=p.vy*dt;
 
+    if(p.b237&&((p.x-p.endX)*p.b237.c+(p.y-p.endY)*p.b237.s)>=0){p.x=p.endX;p.y=p.endY;p.life=0}
     // Las bolas grandes estallan una sola vez: al tocar a alguien o al caducar (antes, dos veces o ninguna).
-    if(p.life<=0){if(p.k==='big'&&!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col)}continue}
+    if(p.life<=0){if(p.k==='big'&&!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col,p.b237)}continue}
 
-    near(p.x,p.y+6,p.r+14,e=>{if(p.life<=0||p.hit.has(e))return;if(Math.hypot(e.x-p.x,e.y-6-p.y)<p.r+e.r){p.hit.add(e);
+    near(p.x,p.y+6,p.r+14,e=>{if(p.life<=0||p.hit.has(e)||!frente237(p.b237,e))return;if(Math.hypot(e.x-p.x,e.y-6-p.y)<p.r+e.r){p.hit.add(e);
 
-      if(p.k==='big'){if(!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col)}p.life=0;return}
+      if(p.k==='big'){if(!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col,p.b237)}p.life=0;return}
 
       const l=Math.hypot(p.vx,p.vy)||1;hurt(e,p.dmg,p.vx/l*70,p.vy/l*70,p);if(p.pierce--<=0)p.life=0}});
 
-    if(p.k==='big'&&p.life<=0&&!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col)}
+    if(p.k==='big'&&p.life<=0&&!p.boomed){p.boomed=1;explode(p.x,p.y,p.rad,p.dmg,p.col,p.b237)}
 
     if(p.k==='ki'&&!p.vfxCom&&Math.random()<0.5)parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.15,c:p.col[1],s:1})}
 
@@ -7499,11 +7504,18 @@ function render(time){
 
     if(E.k==='genkidama'){const r=Math.round(4+(10-E.t)*1.2),kb=kiSprite(r,['#2a7ad8','#6ab8ff','#ffffff'],(time*12|0)%2);ctx.drawImage(kb,Math.round(P.x-cam.x-kb.width/2),Math.round(P.y-cam.y-22-kb.height))}}
 
+  // Marca discreta de alcance previsto; la esfera puede detonar antes si toca un rival.
+  if(P.pend?.r237&&bigBang237(P.pend.id)){const z=P.pend,x=X(P.x+Math.cos(z.a)*z.r237),y=Y(P.y-13+Math.sin(z.a)*z.r237);
+    const r=4+Math.round(3*z.t/z.T);ctx.fillStyle='#82c7ed';for(const side of [-1,1]){ctx.fillRect(Math.round(x+side*r),Math.round(y)-2,1,5);ctx.fillRect(Math.round(x)-2,Math.round(y+side*r),5,1)}}
   // sword slashes and shock rings
 
   for(const f of fxSl){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);ctx.globalAlpha=1-k;for(let j=0;j<3;j++){ctx.fillStyle=j?f.col[0]:'#ffffff';const rr=f.r*(0.55+0.15*j+0.3*k);for(let b=-f.arc/2;b<=f.arc/2;b+=0.06){const c=f.a+b,w=1+((f.arc/2-Math.abs(b))*3|0);ctx.fillRect(Math.round(x+Math.cos(c)*rr),Math.round(y+Math.sin(c)*rr*0.7),w>2?2:1,w>1?2:1)}}ctx.globalAlpha=1}
 
-  for(const f of fxRg){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);ctx.globalAlpha=1-k*0.8;ring(x,y,Math.round(f.rad*(0.25+0.75*k)),f.col[0],2);ring(x,y,Math.round(f.rad*(0.15+0.7*k)),f.col[1],1);ctx.globalAlpha=1}
+  for(const f of fxRg){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);
+    if(f.z237){const z=f.z237,hx=z.x-cam.x,hy=z.y-cam.y,a=Math.atan2(z.s,z.c),r=Math.max(2,Math.round(f.rad*(f.quiet?1:Math.min(1,.24+k*1.6))));
+      ctx.save();ctx.translate(hx,hy);ctx.rotate(a);ctx.beginPath();ctx.rect(0,-512,768,1024);ctx.clip();ctx.rotate(-a);ctx.translate(-hx,-hy);
+      ctx.globalAlpha=(1-k)*(f.quiet?.45:.85);ring(x,y,r,f.col[1],2);ring(x,y,Math.max(1,r-2),f.col[2],1);if(!f.quiet&&k<.45)ring(x,y,Math.max(1,Math.round(r*.56)),f.col[0],2);ctx.restore();continue}
+    ctx.globalAlpha=1-k*0.8;ring(x,y,Math.round(f.rad*(0.25+0.75*k)),f.col[0],2);ring(x,y,Math.round(f.rad*(0.15+0.7*k)),f.col[1],1);ctx.globalAlpha=1}
 
   if(window.PFX)PFX.draw(ctx,X,Y);
   if(localFx)localFx.drawHits(S,ctx,X,Y,ACC_CFG.photosens);
