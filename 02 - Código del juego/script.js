@@ -4555,7 +4555,7 @@ function director(dt){
 
 function spawnBoss(id,final){islandStart(id);const a=rnd(TAU);S.bossN=S.bossIdx-1;if(S.endless)S.bossN=4;const e=spawn(id,P.x+Math.cos(a)*90,P.y+Math.sin(a)*90);e.final=!!final;S.boss=e;e.powT=1.8;
 
-  S.banner={t:3,text:'¡'+ET[id].n+'!',sub:S.isl.name+' · derrota al jefe y elige una mejora',boss:1};sfx('boss');cam.shake=6;if(window.PFX&&PFX.llegada)PFX.llegada(e.x,e.y)}
+  S.banner={t:3,text:'¡'+nombreDeEtapa(S.map,id,S.bossIdx,S.endless)+'!',sub:S.isl.name+' · derrota al jefe y elige una mejora',boss:1};sfx('boss');cam.shake=6;if(window.PFX&&PFX.llegada)PFX.llegada(e.x,e.y)}
 
 
 
@@ -4763,6 +4763,11 @@ function bossBeam(e,dt){const B=BBEAM[e.type];if(!B)return false;e.bT=(e.bT===un
   return ebeams.some(b=>b.e===e&&b.t<0.8)}
 
 function bossAI(e,dt){
+  if(BRAZO_MAJUNIOR.es(e,S)){const palmas=BRAZO_MAJUNIOR.manos(e.spr.pk);
+    if(palmas){BRAZO_MAJUNIOR.tick(e,dt,P,S.isl,ISLR*T-10,solidHit,solidMove,d=>{
+      if(P.iframe>0||state!=='play')return false;const antes=P.hp;hitPlayer(d,true);return P.hp<antes
+    },palmas);return true}}
+
 
   if(NAPPA_YERMO.es(e,S)){NAPPA_YERMO.tick(e,dt,P,S.isl,ISLR*T-10,solidHit,solidMove,d=>{
     if(P.iframe>0||state!=='play')return false;const antes=P.hp;hitPlayer(d,true);return P.hp<antes
@@ -5265,7 +5270,7 @@ function update(dt){
 
     if(!e.boss&&!e.duelo&&e.choreo?.key!=='fintaCui'){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
 
-    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4&&!e.ondaNamek?.tiro&&!HERMANOS_MURASAKI.es(e,S.isl)){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
+    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4&&!e.brazo23&&!e.ondaNamek?.tiro&&!HERMANOS_MURASAKI.es(e,S.isl)){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
 
     if(e.shootT&&!deTorneo&&!KAME_ENEMIGOS.available(e)){e.shootT-=dt;if(e.shootT<=0){e.shootT=ET[e.type].shoot;if(d>=MELEE_AJ.sinDisparo&&d<170&&eshots.length<ROL_AJ.maxBalas)enemyPerformAttack(e,d,dx,dy)}}
 
@@ -5509,14 +5514,14 @@ function text(s,x,y,col,size=8,align='center'){s=s.normalize('NFD').replace(/[\u
 
   ctx.fillStyle=OUTL;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+b);ctx.fillStyle=col;ctx.fillText(s,x,y)}
 
-function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.frenteYermo?.onda?e.frenteYermo.onda.u<0:e.ondaNamek?.tiro?e.ondaNamek.tiro.izq:e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
+function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.brazo23?.agarre?e.brazo23.agarre.dir<0:e.frenteYermo?.onda?e.frenteYermo.onda.u<0:e.ondaNamek?.tiro?e.ondaNamek.tiro.izq:e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
 
   const eb=e.boss&&o.Cast?ebeams.find(b=>b.e===e&&b.t<b.dur):null;
 
   const guion=e.choreo||e.fuse!==undefined?KAME_ENEMIGOS.pose(e):null;
   const posePublicada=guion?KAME_ENEMIGOS.poseBase(o,guion):null;
-  const mando=e.frenteYermo?NAPPA_YERMO.pose(e):e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
-  if(mando&&!(e.flash>0)&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
+  const mando=e.brazo23?BRAZO_MAJUNIOR.pose(e):e.frenteYermo?NAPPA_YERMO.pose(e):e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
+  if(mando&&(e.brazo23?.agarre||!(e.flash>0))&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
   else if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
   else if(e.powT>0&&o.Pow){A=o.Pow;i=(e.anim*1.4|0)%A.R.length}
 
@@ -5544,7 +5549,7 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
 
   const EC=T.hero?walkCfg(T.hero[0],T.hero[1]):{},EB=o[(EC.base||[])[0]]||o.Idle,WQ=A===o.Walk&&o.Idle?(o.Paso&&o.Paso.R.length>1?(left?o.Paso.L:o.Paso.R):(left?o.Walk.L:o.Walk.R)):null,im=WQ?WQ[Math.abs((e.anim*1.2+e.x*0.05)|0)%WQ.length]:(left?A.L:A.R)[i]||A.R[0],z=e.boss?0.62:(T.z||0.5),w=im.width*z,hh=im.height*z;e.dh=hh;if(guion)KAME_ENEMIGOS.guide(ctx,e,x,y,e.choreo?.key==='fintaCui'&&e.choreo.t<.62?{w:VW,h:VH,hud:SC*DPR>2?.5:1,p:P,rivales:enemies}:null);ctx.drawImage(im,Math.round(x-w/2),Math.round(y-hh+bob),w,hh);
 
-  if(e.flash>0&&!ACC_CFG.photosens){ctx.globalAlpha=0.55;const wi=e.spr.pkw||(e.spr.pkw={});const key=A===o.Hurt?'h'+left:'x';if(!wi[key])wi[key]=tintC(im,'#ffffff');ctx.drawImage(wi[key],Math.round(x-w/2),Math.round(y-hh+bob),w,hh);ctx.globalAlpha=1}
+  if(e.flash>0&&!e.brazo23?.agarre&&!ACC_CFG.photosens){ctx.globalAlpha=0.55;const wi=e.spr.pkw||(e.spr.pkw={});const key=A===o.Hurt?'h'+left:'x';if(!wi[key])wi[key]=tintC(im,'#ffffff');ctx.drawImage(wi[key],Math.round(x-w/2),Math.round(y-hh+bob),w,hh);ctx.globalAlpha=1}
 
   // aviso de ataque: «!» parpadeando sobre la cabeza y, al cargar una embestida, la línea por donde va a pasar
 
@@ -6323,6 +6328,12 @@ function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=
    if(mx===-8&&my===1)return DECOR.cactus;
    return null
  }
+ if(I.budokaiMaJunior){
+   if(mx===0&&my===-10)return DECOR.budokai;
+   if(Math.abs(mx)===5&&my===-8)return DECOR.lantern;
+   if(Math.abs(mx)===7&&Math.abs(my)===6)return DECOR.flag;
+   return null
+ }
  if(r>ISLR)return null;if(mx===0&&my===-6)return DECOR[I.landmark];
 
  if(Math.abs(mx)<4&&my>-9&&my<-3)return null;
@@ -6335,13 +6346,17 @@ function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=
 
 function isTheme(){return ['volcan','vegetasei','infierno'].includes(MAPK)?'lava':['poder','kaio','time'].includes(MAPK)?'void':MAPK==='lookout'?'sky':'sea'}
 
+// El mismo id también existe fuera del torneo. No cambies ET.piccoloB ni su atlas.
+function esMaJunior(m,id,etapa,infinito){return m==='budokai'&&id==='piccoloB'&&etapa===1&&!infinito}
+function nombreDeEtapa(m,id,etapa,infinito){return esMaJunior(m,id,etapa,infinito)?'MA JUNIOR':ET[id].n}
+
 function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay=Math.round(P.y/T)*T;
 
   const jardin=window.JardinMurasaki;
   // El primer Dodoria de Namek usa la arena namekiana existente. Ginyu comparte el decorado, no esta marca de encuentro.
   const namekDodoria=S.map==='namek'&&id==='dodoria'&&S.bossIdx===1&&!S.endless;
   const tierraNappa=S.map==='tierra'&&id==='nappa'&&S.bossIdx===2&&!S.endless;
-  const arena=tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const arena=esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6368,6 +6383,13 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
   for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const x=tx*T-cx,y=ty*T-cy;
 
+    if(I.budokaiMaJunior){
+      // La plataforma, sus cuatro escaleras y el graderío son del escenario Budokai; sin isla ni agua.
+      // El primer anillo de espectadores marca por fuera el límite circular compartido con las demás arenas.
+      const mx=tx-ax,my=ty-ay,r=Math.hypot(mx+.5,my+.5);
+      if(r>ISLR&&r<ISLR+2)ctx.drawImage(groundTile(TILES.budoStand,mx,my),x,y);else W.tile(mx,my,x,y,wf);
+      continue
+    }
     if(inI(tx,ty)){const mx=tx-ax,my=ty-ay,r=Math.hypot(tx+0.5-ax,ty+0.5-ay);
 
       if(I.tierraNappa)W.tile(mx,my,x,y,wf);else if(r<3.2||W.special(mx,my))ctx.drawImage(groundTile(TILES.stone,tx,ty),x,y);else W.tile(mx,my,x,y,wf);
@@ -7305,6 +7327,7 @@ function render(time){
 
   if(P.moves.aura){const st=MV.aura.st(P.moves.aura.lv),r=Math.round(st.rad*stats().area*(P.moves.aura.evo?1.3:1));ring(X(P.x),Y(P.y-4),r+((time*10|0)%2),P.moves.aura.evo?'#ff2a2a':'#ff6a3a',1);ring(X(P.x),Y(P.y-4),r-3,'rgba(255,120,60,.5)',1)}
 
+  if(S.boss?.brazo23?.agarre)BRAZO_MAJUNIOR.guia(ctx,S.boss,cam.x,cam.y);
   // sort sprites
 
   if(S.boss?.frenteYermo?.onda)NAPPA_YERMO.dibujar(ctx,S.boss,cam.x,cam.y,ACC_CFG.photosens);
@@ -7426,7 +7449,7 @@ function render(time){
 
     const sc=e.spr.big?1:e.boss?2:1,x=e.x-cam.x,y=e.y-cam.y;shadow(x,y,e.spr.w*sc*0.6);
 
-    if(e.aura){const fl=auraFlames(e.aura)[(time*10|0)%3];ctx.globalAlpha=0.75;ctx.drawImage(fl,Math.round(x-fl.width/2),Math.round(y-fl.height+2));ctx.globalAlpha=1}
+    if(e.aura&&(!e.brazo23||!BRAZO_MAJUNIOR.gestoSinAura(e))){const fl=auraFlames(e.aura)[(time*10|0)%3];ctx.globalAlpha=0.75;ctx.drawImage(fl,Math.round(x-fl.width/2),Math.round(y-fl.height+2));ctx.globalAlpha=1}
 
     if(e.spr.pk)drawPkEnemy(e,x,y);else drawSprite(e.spr,x,y+(e.boss?0:0),e.anim,e.x>P.x,e.flash>0,sc);
 
@@ -7673,15 +7696,15 @@ function hud(time){
     text(S.balls+'/7',rx+12,rewardY+16,'#fcbe6f',6,'left');
     const map=S.isl?S.isl.name:MAPS[S.map].name,avail=Math.floor((rewardW-43)/6);if(avail>=5)text(hudCut(map.toUpperCase(),avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}
   let topY=rewardY+rewardH+3;
-  // Solo las llegadas específicas de Dodoria y Nappa: reutilizan la caja existente y deja el terreno libre desde el primer cuadro.
-  const entradaEnBarra=!!(S.banner?.boss&&(S.isl?.namekDodoria||S.isl?.tierraNappa));
+  // Las llegadas específicas reutilizan la barra para no tapar el combate.
+  const entradaEnBarra=!!(S.banner?.boss&&(S.isl?.namekDodoria||S.isl?.tierraNappa||S.isl?.budokaiMaJunior));
 
   // Jefe: nombre y barra grande con rastro de daño
   if(S.boss&&!S.boss.dead){const w=Math.min(300,HW-40)&~1,x=Math.round(HW/2-w/2),y=topY,f=S.boss.hp/S.boss.maxhp;
     if(HUDST.bossE!==S.boss){HUDST.bossE=S.boss;HUDST.boss=f}HUDST.boss=HUDST.boss>f?Math.max(f,HUDST.boss-0.004):f;
     hudPanel(x,y,w,25,'#dc2626','#1f0a14');
     const nombre=ET[S.boss.type].n.toUpperCase(),lugar=S.isl?.tierraNappa?(w>=200?'TIERRA · YERMO':'YERMO'):(w>=272?'NAMEK · NAVE DE FREEZER':'NAMEK');
-    const titulo=entradaEnBarra?nombre+' · '+lugar:'★ '+nombre+' ★';
+    const titulo=S.isl?.budokaiMaJunior?(entradaEnBarra?(w>=200?'MA JUNIOR · 23.º TENKAICHI':'MA JUNIOR · TORNEO'):'★ MA JUNIOR ★'):entradaEnBarra?nombre+' · '+lugar:'★ '+nombre+' ★';
     text(titulo,HW/2,y+4,'#fecaca',entradaEnBarra&&w<136?7:8);
     hudBar(x+6,y+14,w-12,6,f,'#ef4444','#fca5a5','#991b1b',HUDST.boss,20);topY=y+29}
 
@@ -7717,7 +7740,7 @@ function hud(time){
     let ly=y-21;
     const shown=ACC_CFG.soloTecnica?P.sel:(P.lastSig??P.sel);if(L[shown]){const W=MV[L[shown]];const label=(ACC_CFG.soloTecnica?'':'AUTO · ')+W.name.toUpperCase();hudPill(hudCut(label,Math.floor((HW-18)/7)),ly,'#ffe4a0','#916339',HW/2,7);ly-=17}
     if(S.t<12&&!TACTIL){const hint='WASD MOVER · 1-'+n+(ACC_CFG.soloTecnica?' ATAQUE':' PRIORIDAD')+' · ESC PAUSA';if(hint.length*8+12<HW)hudPill(hint,ly,'#c7d2fe','#3b4a9c',HW/2);ly-=18}
-    if(!(S.boss&&!S.boss.dead)&&S.bossIdx<BOSS_T.length){const left=BOSS_T[S.bossIdx]-S.t;if(left<8&&!tight){const t='SE ACERCA '+ET[MAPS[S.map].bosses[S.bossIdx]].n.toUpperCase()+' '+Math.ceil(left),big=t.length*16+12<HW;hudPill(t,ly-(big?8:0),calm?'#fca5a5':(time*4|0)%2?'#fca5a5':'#ffffff','#dc2626',HW/2,big?16:8);ly-=big?30:18}}
+    if(!(S.boss&&!S.boss.dead)&&S.bossIdx<BOSS_T.length){const left=BOSS_T[S.bossIdx]-S.t;if(left<8&&!tight){const t='SE ACERCA '+nombreDeEtapa(S.map,MAPS[S.map].bosses[S.bossIdx],S.bossIdx+1,S.endless).toUpperCase()+' '+Math.ceil(left),big=t.length*16+12<HW;hudPill(t,ly-(big?8:0),calm?'#fca5a5':(time*4|0)%2?'#fca5a5':'#ffffff','#dc2626',HW/2,big?16:8);ly-=big?30:18}}
     if(P.newSig){const id=L[P.newSig.i];if(id&&(calm||(P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
 
   // Cartela limitada a los bordes: dos líneas antes que ocultar una palabra clave o cruzar al jugador.
@@ -8370,7 +8393,7 @@ function buildMapCards(){if(mapCardsBuilt)return;mapCardsBuilt=true;const box=$(
 
     const c=mk(88,55);c.className='map';MAPK=id;cam.x=-44+(id==='arena'?-140:0);cam.y=-28+(id==='arena'?-150:id==='time'?-60:0);if(id==='futuro'){cam.x=-130;cam.y=-60}if(id==='vegetasei'){cam.x=-120;cam.y=-120}if(M.cam){cam.x=M.cam[0];cam.y=M.cam[1]}drawWorld(0);c.getContext('2d').drawImage(view,0,0,88,55,0,0,88,55);
 
-    b.appendChild(c)}b.insertAdjacentHTML('beforeend',`<h3>${M.name}</h3><p>${M.sub}</p><span class="bosses">${M.bosses.slice(0,BOSS_T.length).map(x=>ET[x].n).join(' · ')}</span>`);
+    b.appendChild(c)}b.insertAdjacentHTML('beforeend',`<h3>${M.name}</h3><p>${M.sub}</p><span class="bosses">${M.bosses.slice(0,BOSS_T.length).map((x,i)=>nombreDeEtapa(id,x,i+1,false)).join(' · ')}</span>`);
 
     b.dataset.map=id;b.insertAdjacentHTML('beforeend','<span class="stats clr"></span>');
 

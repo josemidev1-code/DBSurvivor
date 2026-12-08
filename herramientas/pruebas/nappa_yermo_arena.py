@@ -20,6 +20,10 @@ def ensayo(b):
     if(Boolean(I.tierraNappa)!==(m==='tierra'&&k===1))throw Error('Marca fuera de su encuentro: '+m+' '+k);
     out.push([m,k+1,s.boss.type,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,s.banner.sub,!!I.namekDodoria])}return out}""")
     antes=[r for r in rows if r[:2]!=['tierra',2]]
+    # La prueba de Ma Junior ya verifica la identidad y los otros 119 hitos contra la base del port.
+    pos=next(i for i,f in enumerate(antes) if f[:2]==['budokai',1])
+    assert antes[pos]==['budokai',1,'piccoloB','budokai','23.º TENKAICHI BUDOKAI','budokai',False,'23.º TENKAICHI BUDOKAI · derrota al jefe y elige una mejora',False]
+    antes[pos]=['budokai',1,'piccoloB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora',False]
     assert len(antes)==119 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
     fila=next(r for r in rows if r[:2]==['tierra',2])
     assert fila[2:7]==['nappa','tierra','TIERRA · YERMO','spire',False] and 'TORNEO' not in fila[7]

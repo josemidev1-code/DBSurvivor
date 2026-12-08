@@ -21,6 +21,11 @@ def ensayo(b):
     out.push([m,k+1,s.boss.type,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,s.banner.sub])}return out}""")
     assert next(r for r in rows if r[:2]==['tierra',2])[2:6]==['nappa','tierra','TIERRA · YERMO','spire']
     antes=[r for r in rows if r[:2] not in (['namek',1],['tierra',2])]
+    # En la huella histórica, normalizar solo la excepción posterior ya comprobada por su prueba de 120 hitos.
+    pos=next(i for i,f in enumerate(antes) if f[:2]==['budokai',1])
+    torneo=antes[pos]
+    assert torneo==['budokai',1,'piccoloB','budokai','23.º TENKAICHI BUDOKAI','budokai',False,'23.º TENKAICHI BUDOKAI · derrota al jefe y elige una mejora']
+    antes[pos]=['budokai',1,'piccoloB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora']
     assert len(antes)==118 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
     fila=next(r for r in rows if r[:2]==['namek',1])
     assert fila[2:7]==['dodoria','namek','NAMEK · NAVE DE FREEZER','fship',False] and 'KAME HOUSE' not in fila[7]
