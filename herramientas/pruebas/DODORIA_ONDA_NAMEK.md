@@ -1,0 +1,15 @@
+# Dodoria · onda contra el suelo
+
+**Alcance.** Solo el primer jefe de Namek cuando el director crea la arena con `namekDodoria === true`, `from === 'namek'`, `map === 'namek'`, índice 1 y campaña finita. No se asigna a un Dodoria de otro mapa, un terreno genérico, una élite ni al jefe habitual de la tercera arena. El módulo de combate no selecciona arenas ni cambia las recompensas.
+
+**Antes.** En la rama pública `fe72ee687`, el director generaba realmente a Dodoria a 3:00 y le daba Kame House. En la sonda de 18 s, semilla 317, usó una embestida genérica y sus bolas desde +1,97 s; comenzó el rayo genérico a +5 s. Se observaron seis bolas y dos avisos del rayo. El código de proyectil etiquetado «eraser» no se ejecutó: no tenía temporizador de disparo. Se adelantó el reloj al hito y se protegió al jugador en esta medición, no fue una partida completa.
+
+**Nuevo.** Dodoria alza ambas manos y lanza una única onda contra la última posición vista. Se marca un círculo de 22 px; el centro no sigue a Krilin cuando se aparta. La carga dura 1,08 s y el viaje 0,23 s. Solo el impacto contra el suelo es dañino y se resuelve una vez; no dañan el rastro aéreo ni los trozos de tierra. No se prepara si no cabe una esquiva. Recuperación vulnerable de 0,60 s y recarga de 4,20 s; sin abanico de bolas, rayo compartido, sacudida adicional ni destello de pantalla. Se conserva el contacto normal del jefe.
+
+**Fuente.** La [ficha oficial de Dodoria](https://en.dragon-ball-official.com/news/01_3406.html), relato 256, muestra una onda lanzada con ambas palmas hacia el terreno tras perder de vista a los fugitivos. La arena junto a la nave, la geometría, los colores y los tiempos son adaptaciones: no se afirma que allí ocurriera exactamente la escena. El dibujo de la onda y los fragmentos se programó en canvas; las poses proceden del atlas ya versionado `e_dodoria/0`, pack 411 DODORIA (FilipeSpriter). No se copiaron imágenes de la obra ni se agregaron sprites o poses.
+
+**Pruebas, desde la raíz** (define `BROWSER_BIN` con el ejecutable de Chromium):
+- `python herramientas/pruebas/dodoria_onda_base.py`: motor del SHA público original, primer Dodoria y control de otra embestida.
+- `node herramientas/pruebas/dodoria_onda_radio.cjs`: 15/30/60/120 Hz, 22 px dentro y 22,01 fuera, disparo único, KO, interrupción e invulnerabilidad.
+- `python herramientas/pruebas/dodoria_onda_navegador.py`: director real en 24 escenarios y 5 hitos por escenario. Si la arena aún no incluye la marca, el módulo queda inactivo; `--mapa /ruta/al/script.js` permite combinar otra revisión de la arena en memoria sin alterar el checkout. `--gif carpeta` captura la entrada sin recolocar a los luchadores; `VISTA=320x568` usa vertical. Además: cinco pares quieto/esquiva (posición real y cuatro bordes controlados). Se desactivan las técnicas automáticas para observar la onda.
+- En la combinación con la arena `2cc455b8`, solo 1/120 hitos activó esta firma. Krilin quieto perdió aproximadamente 17 PV; al apartarse, 0 de esta onda en las cinco posiciones, en ambas pantallas. No se comprobó aquí la dificultad de una partida natural completa.

@@ -4760,6 +4760,9 @@ function bossBeam(e,dt){const B=BBEAM[e.type];if(!B)return false;e.bT=(e.bT===un
 
 function bossAI(e,dt){
 
+  if(DODORIA_NAMEK.es(e,S)){DODORIA_NAMEK.tick(e,dt,P,S.isl,ISLR*T-10,solidHit,solidMove,d=>{
+    if(P.iframe>0||state!=='play')return false;const antes=P.hp;hitPlayer(d,true);return P.hp<antes
+  },()=>sfx('boom'));return true}
   if(HERMANOS_MURASAKI.es(e,S.isl)){HERMANOS_MURASAKI.tick(e,dt,P,S.isl,enemies,solidHit,solidMove,ISLR*T-10,dmg=>{
     if(P.iframe>0||state!=='play')return false;const hp=P.hp;hitPlayer(dmg,true);return P.hp<hp
   });return true}
@@ -5255,7 +5258,7 @@ function update(dt){
 
     if(!e.boss&&!e.duelo&&e.choreo?.key!=='fintaCui'){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
 
-    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4&&!HERMANOS_MURASAKI.es(e,S.isl)){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
+    e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4&&!e.ondaNamek?.tiro&&!HERMANOS_MURASAKI.es(e,S.isl)){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
 
     if(e.shootT&&!deTorneo&&!KAME_ENEMIGOS.available(e)){e.shootT-=dt;if(e.shootT<=0){e.shootT=ET[e.type].shoot;if(d>=MELEE_AJ.sinDisparo&&d<170&&eshots.length<ROL_AJ.maxBalas)enemyPerformAttack(e,d,dx,dy)}}
 
@@ -5496,13 +5499,13 @@ function text(s,x,y,col,size=8,align='center'){s=s.normalize('NFD').replace(/[\u
 
   ctx.fillStyle=OUTL;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+b);ctx.fillStyle=col;ctx.fillText(s,x,y)}
 
-function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
+function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.ondaNamek?.tiro?e.ondaNamek.tiro.izq:e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
 
   const eb=e.boss&&o.Cast?ebeams.find(b=>b.e===e&&b.t<b.dur):null;
 
   const guion=e.choreo||e.fuse!==undefined?KAME_ENEMIGOS.pose(e):null;
   const posePublicada=guion?KAME_ENEMIGOS.poseBase(o,guion):null;
-  const mando=e.hermanos&&HERMANOS_MURASAKI.gesto(e);
+  const mando=e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
   if(mando&&!(e.flash>0)&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
   else if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
   else if(e.powT>0&&o.Pow){A=o.Pow;i=(e.anim*1.4|0)%A.R.length}
@@ -6316,7 +6319,10 @@ function isTheme(){return ['volcan','vegetasei','infierno'].includes(MAPK)?'lava
 
 function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay=Math.round(P.y/T)*T;
 
-  const jardin=window.JardinMurasaki;const arena=jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const jardin=window.JardinMurasaki;
+  // El primer Dodoria de Namek usa la arena namekiana existente. Ginyu comparte el decorado, no esta marca de encuentro.
+  const namekDodoria=S.map==='namek'&&id==='dodoria'&&S.bossIdx===1&&!S.endless;
+  const arena=namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6353,7 +6359,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
       continue}
 
-    if(inI(tx,ty-1)){ctx.fillStyle=th==='lava'?'#3a1a10':th==='sea'?'#1a5a8a':'#20183a';ctx.fillRect(x,y,T,T);ctx.fillStyle='#5a3e26';ctx.fillRect(x+2,y,T-4,5+((tx*3)&3));continue}
+    if(inI(tx,ty-1)){ctx.fillStyle=th==='lava'?'#3a1a10':I.namekDodoria?'#286861':th==='sea'?'#1a5a8a':'#20183a';ctx.fillRect(x,y,T,T);ctx.fillStyle='#5a3e26';ctx.fillRect(x+2,y,T-4,5+((tx*3)&3));continue}
 
     if(th==='lava')ctx.drawImage((TILES.lava2||TILES.lava)[(wf+((tx+ty)&1))%4],x,y);
 
@@ -6361,7 +6367,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
     else if(th==='sky')ctx.drawImage(TILES.cloudsky[(wf+((tx+ty*2)&3))%4],x,y);
 
-    else ctx.drawImage(TILES.sea[(wf+((tx+ty)&1))%4],x,y)}
+    else ctx.drawImage((I.namekDodoria?TILES.water:TILES.sea)[(wf+((tx+ty)&1))%4],x,y)}
 
   for(let ty=ty0-3;ty<=ty1+1;ty++)for(let tx=tx0-3;tx<=tx1+1;tx++){const d=islandDecor(tx,ty);if(d)drawLivingDecor(d,tx*T-cx-d.width/2+8,ty*T-cy-d.height/2+8,time)}}
 
@@ -7270,6 +7276,7 @@ function render(time){
 
   // sort sprites
 
+  if(S.boss?.ondaNamek?.tiro)DODORIA_NAMEK.dibujar(ctx,S.boss,cam.x,cam.y,ACC_CFG.photosens);
   const list=enemies.slice();if(S.isl?.jardinMurasaki&&S.boss?.hermanos?.turno){HERMANOS_MURASAKI.guia(ctx,S.boss,cam.x,cam.y);HERMANOS_MURASAKI.miembros(S.boss,list)}list.push(P);list.sort((a,b)=>a.y-b.y);
 
   for(const e of list){
@@ -7634,12 +7641,15 @@ function hud(time){
     text(S.balls+'/7',rx+12,rewardY+16,'#fcbe6f',6,'left');
     const map=S.isl?S.isl.name:MAPS[S.map].name,avail=Math.floor((rewardW-43)/6);if(avail>=5)text(hudCut(map.toUpperCase(),avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}
   let topY=rewardY+rewardH+3;
+  // Solo la presentación de Dodoria en Namek: reutiliza la caja existente y deja el terreno libre desde el primer cuadro.
+  const entradaEnBarra=!!(S.banner?.boss&&S.isl?.namekDodoria);
 
   // Jefe: nombre y barra grande con rastro de daño
   if(S.boss&&!S.boss.dead){const w=Math.min(300,HW-40)&~1,x=Math.round(HW/2-w/2),y=topY,f=S.boss.hp/S.boss.maxhp;
     if(HUDST.bossE!==S.boss){HUDST.bossE=S.boss;HUDST.boss=f}HUDST.boss=HUDST.boss>f?Math.max(f,HUDST.boss-0.004):f;
     hudPanel(x,y,w,25,'#dc2626','#1f0a14');
-    text('★ '+ET[S.boss.type].n.toUpperCase()+' ★',HW/2,y+4,'#fecaca',8);
+    const titulo=entradaEnBarra?(w>=272?'DODORIA · NAMEK · NAVE DE FREEZER':'DODORIA · NAMEK'):'★ '+ET[S.boss.type].n.toUpperCase()+' ★';
+    text(titulo,HW/2,y+4,'#fecaca',entradaEnBarra&&w<136?7:8);
     hudBar(x+6,y+14,w-12,6,f,'#ef4444','#fca5a5','#991b1b',HUDST.boss,20);topY=y+29}
 
   // Eventos
@@ -7678,7 +7688,7 @@ function hud(time){
     if(P.newSig){const id=L[P.newSig.i];if(id&&(calm||(P.newSig.t*4|0)%2||P.newSig.t<2.2)){const t='¡NUEVO ATAQUE: '+MV[id].name.toUpperCase()+'!',t2b=TACTIL?'TOCALO ABAJO PARA USARLO':'PULSA '+(P.newSig.i+1)+' PARA USARLO',bw=Math.max(t.length,t2b.length)*8+16,bx=Math.round(HW/2-bw/2);hudPanel(bx,ly-14,bw,26,'#ffd23f');text(t,HW/2,ly-11,'#ffd23f',8);text(t2b,HW/2,ly,'#ffffff',8)}}}
 
   // Cartela limitada a los bordes: dos líneas antes que ocultar una palabra clave o cruzar al jugador.
-  if(S.banner){const b=S.banner,col=b.boss?'#ffab92':b.trans?'#7fe7dc':'#ffe19a';
+  if(S.banner&&!entradaEnBarra){const b=S.banner,col=b.boss?'#ffab92':b.trans?'#7fe7dc':'#ffe19a';
     const size=tight?7:8,cap=Math.max(8,Math.floor((HW-18)/size)),lines=hudLines(b.text,cap,2);
     const sub=b.sub?hudLines(b.sub,Math.max(12,Math.floor((HW-18)/6)),2):[];
     const width=Math.min(HW-8,Math.max(...lines.map(s=>s.length*size),...sub.map(s=>s.length*6))+12);
