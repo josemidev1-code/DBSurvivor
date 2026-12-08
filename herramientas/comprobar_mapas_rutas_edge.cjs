@@ -27,6 +27,7 @@ async function run(){
  assert.equal(maps.length,24);assert.equal(new Set(maps).size,24);assert.equal(maps[0],'kame');assert.equal(maps[1],'paoz');
  assert.deepEqual(await ev("Object.keys(RUTAS_MAPA.weather).sort()"),[...maps].sort());
  const rows=[];if(out)fs.mkdirSync(out,{recursive:true});
+ if(process.argv.includes('--namek')){const cap=out&&(async n=>{const {data}=await call('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,n+'.png'),Buffer.from(data,'base64'))});const ver=await require('./pruebas/namek_aldea_edge.cjs')(ev,cap);assert.deepEqual(errors,[]);console.log(JSON.stringify(ver));return}
  for(const id of maps){
   const row=await ev(`(()=>{const id=${JSON.stringify(id)},w=__world.WORLD[id];document.querySelector('[data-map="'+id+'"]').click();AS.P.iframe=1e6;AS.P.need=1e7;__step();__step();
     const counts={},keys=new Map(Object.entries(__world.DECOR).map(([k,v])=>[v,k]));let wet=0,solid=0;

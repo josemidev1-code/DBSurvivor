@@ -24,6 +24,7 @@ async function run(){
   await ready();await ev("document.querySelector('#start').click();AS.start('goku','kame')");
   for(let i=0;i<100;i++){if(await ev("typeof __loop==='function'&&Boolean(AS.enemySprite('raditz').pk?.Beam)"))break;await wait(100)}
   assert(await ev("typeof __loop==='function'&&Boolean(AS.enemySprite('raditz').pk?.Beam)"),'No cargó el pack o el bucle real');
+  await require('./pruebas/cui_namek_edge.cjs')(ev,wait,call);if(process.argv.includes('--solo-cui'))return;
   const out=path.join(__dirname,'_revisar/enemigos/combate');
   const media=process.argv.includes('--capturas');if(media)fs.mkdirSync(out,{recursive:true});
   for(const [id,clip,expected] of [['saiba','Acido',1],['saibaB','Acido',1],['saibaX','Sacrificio',0],['soldier','Disparo',1],['soldierE','Rafaga',2],['raditz','Domingo',2],['raditzE','Domingo',2],['raditzssjE','Domingo',2]]){

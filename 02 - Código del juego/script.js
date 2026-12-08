@@ -4446,6 +4446,7 @@ function spawn(type,x,y){
 
   {const D=DIFF[S.diff||0];e.hp*=D.hp;e.dmg*=D.dmg;if(!d.boss)e.spd*=Math.min(1.25,1+(D.hp-1)*0.05)}
 
+  if(type==='cuiE'&&S.map==='namek'&&!S.isl)e.fintaNamek=true;
   e.maxhp=e.hp;e.sc=d.boss?2:1;solidPlace(e,e.r);enemies.push(e);return e}
 
 function pickType(t){
@@ -5249,7 +5250,7 @@ function update(dt){
 
     if(!skip){vx+=e.kx;vy+=e.ky;const hit=solidMove(e,vx*dt,vy*dt,e.r);if(hit){e.avoidT=0.45;e.avoid=e.avoid||(((e.x*13+e.y*7)|0)&1?1:-1)}}else solidResolve(e,e.r);e.kx*=0.86;e.ky*=0.86;
 
-    if(!e.boss&&!e.duelo){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
+    if(!e.boss&&!e.duelo&&e.choreo?.key!=='fintaCui'){let pushed=0;near(e.x,e.y,10,o=>{if(o===e)return;const ox=e.x-o.x,oy=e.y-o.y,dd=ox*ox+oy*oy;if(dd<100&&dd>0.001){const f=(10-Math.sqrt(dd))*0.25,l=Math.sqrt(dd);e.x+=ox/l*f;e.y+=oy/l*f;pushed=1}});if(pushed)solidResolve(e,e.r)}
 
     e.stT=(e.stT||0)+dt;if(e.stT>0.7){const moved=e.stX===undefined?99:Math.hypot(e.x-e.stX,e.y-e.stY);e.stuck=moved<1.5&&d>24?(e.stuck||0)+e.stT:0;e.stX=e.x;e.stY=e.y;e.stT=0;if(e.stuck>1.4){solidPlace(e,e.r,1);e.avoidT=0.8;e.avoid=-(e.avoid||1);e.stuck=0}}
 
@@ -5492,7 +5493,7 @@ function text(s,x,y,col,size=8,align='center'){s=s.normalize('NFD').replace(/[\u
 
   ctx.fillStyle=OUTL;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+b);ctx.fillStyle=col;ctx.fillText(s,x,y)}
 
-function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.choreo?e.choreo.ux<0:e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
+function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;const o=e.spr.pk,t=e.anim/6,left=e.choreo?KAME_ENEMIGOS.izquierda(e.choreo):e.atk?.ux!=null?e.atk.ux<0:e.x>P.x,d=Math.hypot(P.x-e.x,P.y-e.y),T=ET[e.type]||{};let A=o.Walk&&(o.Walk.R.length>1||(d>48&&!e.stun))?o.Walk:o.Idle,i=0,bob=0;
 
   const eb=e.boss&&o.Cast?ebeams.find(b=>b.e===e&&b.t<b.dur):null;
 
@@ -6506,6 +6507,8 @@ const SOLID_DEF={
 
 };
 
+// La cúpula bloquea por el zócalo, no por el techo o los respiraderos.
+SOLID_DEF.casaNamekAldea=[12,4,4,2];
 const SOLID_BY=new Map(),solidMemo=new Map(),solidNearM=new Map();let solidMap='',solidIX=0,solidIY=0,solidIsland=0;
 
 function solidInit(){if(SOLID_BY.size)return;for(const k in SOLID_DEF)if(SOLID_DEF[k]&&DECOR[k])SOLID_BY.set(DECOR[k],SOLID_DEF[k])}
