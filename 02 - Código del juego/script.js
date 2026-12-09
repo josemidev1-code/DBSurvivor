@@ -3295,7 +3295,8 @@ function fireSig(W,st,dmg,ps){
 
     if(W.heal&&hit){const mx=stats().maxhp;P.hp=Math.min(mx,P.hp+mx*0.03*Math.min(hit,8)*W.heal*4);fx(P.x,P.y-12,'green',18,0.5)}
 
-    fxRg.push({x:P.x,y:P.y-10,t:0,dur:0.45,rad,col:W.col});if(window.PFX)PFX.nova(P.x,P.y-10,rad,W.col,W===MV.hakai?'hakai':W===MV.finalexp||W===MV.jibaku?'final':W===MV.taiyoken?'taiyoken':'');if(st.stun)S.flash=Math.max(S.flash,0.25);cam.shake=Math.max(cam.shake||0,5);attackRelease(W,d>0?0:Math.PI,0.3);sfx('charge')}}
+    const novaMate011=W===MV.barrier&&S.hid==='a17'&&P.form===0&&(ACC_CFG.photosens||MEDIA_REDUCIDA.matches);
+    fxRg.push({x:P.x,y:P.y-(novaMate011?6:10),t:0,dur:0.45,rad,col:W.col,novaMate011});if(window.PFX&&!novaMate011)PFX.nova(P.x,P.y-10,rad,W.col,W===MV.hakai?'hakai':W===MV.finalexp||W===MV.jibaku?'final':W===MV.taiyoken?'taiyoken':'');if(st.stun)S.flash=Math.max(S.flash,0.25);cam.shake=Math.max(cam.shake||0,5);attackRelease(W,d>0?0:Math.PI,0.3);sfx('charge')}}
 
 function sigIcon(id,size=32){
 
@@ -7567,6 +7568,7 @@ function render(time){
   for(const f of fxSl){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);ctx.globalAlpha=1-k;for(let j=0;j<3;j++){ctx.fillStyle=j?f.col[0]:'#ffffff';const rr=f.r*(0.55+0.15*j+0.3*k);for(let b=-f.arc/2;b<=f.arc/2;b+=0.06){const c=f.a+b,w=1+((f.arc/2-Math.abs(b))*3|0);ctx.fillRect(Math.round(x+Math.cos(c)*rr),Math.round(y+Math.sin(c)*rr*0.7),w>2?2:1,w>1?2:1)}}ctx.globalAlpha=1}
 
   for(const f of fxRg){const k=f.t/f.dur,x=X(f.x),y=Y(f.y);
+    if(f.novaMate011){ctx.save();ctx.globalAlpha=.82;ring(x,y,Math.round(f.rad),'#568f91',1);ctx.restore();continue}
     if(f.z237){const z=f.z237,hx=z.x-cam.x,hy=z.y-cam.y,a=Math.atan2(z.s,z.c),r=Math.max(2,Math.round(f.rad*(f.quiet?1:Math.min(1,.24+k*1.6))));
       ctx.save();ctx.translate(hx,hy);ctx.rotate(a);ctx.beginPath();ctx.rect(0,-512,768,1024);ctx.clip();ctx.rotate(-a);ctx.translate(-hx,-hy);
       ctx.globalAlpha=(1-k)*(f.quiet?.45:.85);ring(x,y,r,f.col[1],2);ring(x,y,Math.max(1,r-2),f.col[2],1);if(!f.quiet&&k<.45)ring(x,y,Math.max(1,Math.round(r*.56)),f.col[0],2);ctx.restore();continue}
