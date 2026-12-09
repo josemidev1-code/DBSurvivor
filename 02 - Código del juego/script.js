@@ -7696,6 +7696,8 @@ const TACTIL=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 
 // ---------- HUD: azul marino y naranja como el gi, detalles dorados; todo en rectángulos para que el píxel quede nítido ----------
 const HUDST={hp:1,boss:1,bossE:null,cd:{},flash:{}},HUD_FACE={};
+// Solo Goku base: la misma ranura del HUD se compone sobre el canvas final, sin reducir 42×49 a 22×22 antes de ampliarlo.
+const caraPantalla={original:null,mostrar:false,x:0,y:0,w:0,h:0};
 function hudR(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 // Marco del HUD con el mismo estilo que las ventanas (bisel claro arriba, oscuro abajo, remaches): 13 nov.
 const HUD_MIX={};function hudMix(c,t,f){const k=c+t+f;if(HUD_MIX[k])return HUD_MIX[k];if(!/^#[0-9a-f]{6}$/i.test(c))return c;const n=parseInt(c.slice(1),16),T=t?255:0,m=v=>Math.round(v*(1-f)+T*f);return HUD_MIX[k]=`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
@@ -7716,6 +7718,7 @@ function hudCut(t,max){if(t.length<=max)return t;t=t.replace(/\s*\(.*?\)\s*/g,' 
 function hudLines(value,width,limit){const words=String(value).trim().split(/\s+/),out=[];let line='';for(const w of words){if(line&&(line+' '+w).length>width){out.push(line);line=''}if(w.length>width){if(line){out.push(line);line=''}for(let i=0;i<w.length;i+=width){const frag=w.slice(i,i+width);if(frag.length===width)out.push(frag);else line=frag}}else line+=(line?' ':'')+w}if(line)out.push(line);if(out.length>limit){out.length=limit;out[limit-1]=out[limit-1].slice(0,width-1)+'…'}return out}
 function hudFace(hid,form){const k=hid+':'+form;if(k in HUD_FACE)return HUD_FACE[k];HUD_FACE[k]=null;
   try{const src=portrait(hid,form);if(src){const im=new Image();im.onload=()=>{if(hid==='goku'&&PORTRAIT.goku?.[form]===src){
+    if(form===0)caraPantalla.original=im; // mantener también la toma entera para pantallas de alta densidad
     // Recorte nativo: conservar pelo, ojos y barbilla sin remuestrear el sprite dos veces.
     const iw=im.naturalWidth,ih=im.naturalHeight,n=Math.min(iw,ih),c=mk(n,n),g=c.getContext('2d');
     const sx=(iw-n)>>1,sy=Math.round((ih-n)*.56);g.imageSmoothingEnabled=false;
@@ -7739,7 +7742,14 @@ function hud(time){
   const x=4,y=12,gap=3,heroW=tight?Math.floor((HW-11)*.53):Math.min(153,Math.floor((HW-12)*.35)),heroH=28;
   const H=HEROES[S.hid],hp=Math.ceil(Math.max(0,P.hp))+'/'+ps.maxhp,lvl='N'+P.lvl,face=!tight&&heroW>=111;
   hudPanel(x,y,heroW,heroH,'#5b8398','#0a1a2c');
-  if(face){const fc=hudFace(S.hid,P.form);if(fc){ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(fc,x+4,y+3,22,22);ctx.restore()}}
+  if(face){const fc=hudFace(S.hid,P.form);if(fc){
+    if(hk===1&&S.hid==='goku'&&P.form===0&&caraPantalla.original){
+      const retrato=caraPantalla.original;
+      const px=hk*SC*DPR/2,lado=22*px,escala=lado/Math.max(retrato.naturalWidth,retrato.naturalHeight);
+      const w=Math.round(retrato.naturalWidth*escala),h=Math.round(retrato.naturalHeight*escala);
+      caraPantalla.mostrar=true;caraPantalla.x=(x+4)*px+((lado-w)>>1);caraPantalla.y=(y+3)*px+((lado-h)>>1);caraPantalla.w=w;caraPantalla.h=h
+    }else{ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(fc,x+4,y+3,22,22);ctx.restore()}
+  }}
   const bx=x+(face?29:5),bw=x+heroW-5-bx,room=Math.max(2,Math.floor((bw-lvl.length*6-4)/6));
   text(hudCut(H.name.toUpperCase(),room),bx,y+4,'#f5f7fb',6,'left');text(lvl,bx+bw,y+4,'#b5f7eb',6,'right');
   const low=fHp<.25,mid=fHp<.5;
@@ -7825,7 +7835,8 @@ function hud(time){
   if(joy.on){ring(Math.round(joy.ox),Math.round(joy.oy),18,'rgba(255,255,255,.5)',2);const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy),k=d>18?18/d:1;circ(Math.round(joy.ox+dx*k),Math.round(joy.oy+dy*k),6,'rgba(255,255,255,.6)')}
 }
 
-function present(){if(!view.width||!view.height)return;sctx.imageSmoothingEnabled=false;sctx.drawImage(view,0,0,VW*2,VH*2,0,0,VW*SC*DPR,VH*SC*DPR)}
+function present(){if(!view.width||!view.height)return;sctx.imageSmoothingEnabled=false;sctx.drawImage(view,0,0,VW*2,VH*2,0,0,VW*SC*DPR,VH*SC*DPR);
+  if(caraPantalla.mostrar)sctx.drawImage(caraPantalla.original,caraPantalla.x,caraPantalla.y,caraPantalla.w,caraPantalla.h)}
 
 
 
@@ -8385,6 +8396,7 @@ const GOKU_BACK=[];const gokuBackSheet=new Image();gokuBackSheet.onload=()=>{con
 let last=performance.now(),demoT=0;
 
 function loop(now){
+  caraPantalla.mostrar=false; // sin huellas de otro fotograma al cambiar de forma, tamaño o menú
 
   const dt=Math.min(1/30,(now-last)/1000);last=now;
 
