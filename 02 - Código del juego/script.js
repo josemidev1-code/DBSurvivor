@@ -7491,7 +7491,8 @@ function render(time){
 
         lx=Math.round(x-LC.width/2),ly=Math.round(y-LC.height+1+bob),piv=LS?ly+LS.hip:0,
 
-        ri=fly?wf:SP?rotSpr(SP.up,tl):im,
+        vuelo027=fly&&S.hid==='freezer'&&P.form===3&&!P.dash&&!P.pend&&!P.combo&&!P.swing&&!(P.atkT>0)&&ANIM_SET.h.freezer[3].pack.includes('/027_'),
+        ri=vuelo027?(left?A0.L:A0.R)[scFrame(A0,time)]:fly?wf:SP?rotSpr(SP.up,tl):im,
 
         ofs=SP?SP.cx-im.width/2:0,ca=Math.cos(Math.round(tl/ROT_PASO)*ROT_PASO),sa=Math.sin(Math.round(tl/ROT_PASO)*ROT_PASO),hx=SP?lx+LS.cx:x,
 
