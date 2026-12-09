@@ -32,10 +32,21 @@ def quitar_cambio_mirador(cambios):
  f=next((x for x in cambios if x[0][:3]==['lookout',1,'garlicB']),None)
  assert f and fila_previa_mirador(f[1])==f[0],f
  cambios.remove(f)
+def fila_previa_kid(v):
+ # Conservar nombre, IA, salud, hito y todas las columnas ajenas a este traslado.
+ assert v[:3]==['budokai',5,'buu'];v=v[:];i=v.index('MUNDO KAIOSHIN')-1
+ assert v[i:i+3]==['kaioshin','MUNDO KAIOSHIN',None]
+ sub='MUNDO KAIOSHIN · derrota al jefe y elige una mejora';assert v.count(sub)==1
+ v[v.index(sub)]='PLANETA DE KAIO · derrota al jefe y elige una mejora';v[i:i+3]=['kaio','PLANETA DE KAIO','kaiohouse'];return v
+def quitar_cambio_kid(cambios):
+ f=next((x for x in cambios if x[0][:3]==['budokai',5,'buu']),None)
+ assert f and fila_previa_kid(f[1])==f[0],f
+ cambios.remove(f)
 def quitar_traslados_posteriores(cambios,etapas=(1,5)):
- quitar_cambio_bills(cambios,etapas);quitar_cambio_mirador(cambios)
-def pagina(b,dims,anterior=False,sonda=None):
+ quitar_cambio_bills(cambios,etapas);quitar_cambio_mirador(cambios);quitar_cambio_kid(cambios)
+def pagina(b,dims,anterior=False,sonda=None,mapa='bills',seguro=False):
  p=b.new_page(viewport=dict(width=dims[0],height=dims[1]),device_scale_factor=2,has_touch=True,is_mobile=True)
+ if seguro:p.add_init_script("localStorage.setItem('animesurvivor-accessibility-v1',JSON.stringify({photosens:true}))")
  err=[];p.on('pageerror',lambda e:err.append(str(e)))
  p.add_init_script("""let sd=321;Math.random=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296};window.Q=[];window.requestAnimationFrame=f=>Q.push(f);window.t=1000;Object.defineProperty(performance,'now',{value:()=>t});window.framesN=n=>{for(let i=0;i<n;i++){t+=1000/60;Q.splice(0).forEach(f=>f(t))}}""")
  src=subprocess.check_output(['git','-C',str(ROOT),'show',(BASE if anterior is True else anterior)+':'+SCRIPT]).decode() if anterior else (ROOT/SCRIPT).read_text()
@@ -43,8 +54,8 @@ def pagina(b,dims,anterior=False,sonda=None):
  if sonda:src=sonda(src)
  p.route('**/script.js*',lambda q:q.fulfill(status=200,content_type='application/javascript',body=src))
  p.goto((ROOT/'index.html').as_uri());p.wait_for_function('!!window.AS&&!!Q.length',polling=20)
- p.evaluate("document.querySelector('#start').click();document.querySelector('[data-k=play]').click();document.querySelector('[data-map=bills]').click()")
- p.wait_for_function("AS.S.map==='bills'&&AS.scHero('vegeta',0)?.ok&&AS.scHero('goku',0)?.ok",polling=20)
+ p.evaluate("document.querySelector('#start').click();document.querySelector('[data-k=play]').click()")
+ p.locator('[data-map="'+mapa+'"]').click();p.wait_for_function("m=>AS.S.map===m&&AS.scHero('vegeta',0)?.ok&&AS.scHero('goku',0)?.ok",arg=mapa,polling=20)
  return p,err
 ENTRAR="""()=>{AS.start('goku','bills');AS.P.x=8;AS.P.y=16;AS.place(AS.P,5);const from=[AS.P.x,AS.P.y];AS.S.t=179.99;AS.S.spawnT=999;AS.tick(.08);return from}"""
 FIS="""()=>{const A=AS,{W,D,h2,mojado}=__cl;
@@ -83,7 +94,7 @@ def main():
   p,e=pagina(b,(760,390),True);antes=p.evaluate(MATRIZ);assert not e;p.close()
   p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];quitar_traslados_posteriores(cambios,(5,));assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
   a,v=cambios[0];assert a[:3]==['bills',1,'vegetaSB'] and a[:6]==v[:6] and a[6:9]==['kame','KAME HOUSE','kamehouse'] and v[6:9]==['bills','PLANETA DE BILLS',None] and a[9:15]==v[9:15] and not a[15] and v[15] and a[-2]==v[-2]=='¡VEGETA!'
-  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':117,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
+  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':116,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
   for w,h in [(760,390),(320,568)]:
    p,e=pagina(b,(w,h));p.evaluate("window.entrar="+ENTRAR);p.evaluate("entrar();framesN(12)");c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.58)
    # Joystick real; no recolocar ni inmovilizar a Vegeta para la foto.

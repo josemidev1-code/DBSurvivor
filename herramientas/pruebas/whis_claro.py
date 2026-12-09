@@ -4,10 +4,10 @@ El reloj se adelanta y se ensaya el último golpe a un PV. No simula quince minu
 import json,os
 from playwright.sync_api import sync_playwright
 if __package__:
- from .bills_claro import pagina,quitar_cambio_mirador
+ from .bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid
  from .dyspo_recinto import MATRIZ
 else:
- from bills_claro import pagina,quitar_cambio_mirador
+ from bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid
  from dyspo_recinto import MATRIZ
 BASE='6eec99de18af7aac0a19dad9f9966e84b003091b'
 MATRIZ=MATRIZ.replace('s.banner.text,s.banner.sub','!!I.billsVegeta,!!I.billsWhis,!!b.final,b.hitoCampana,s.banner.text,s.banner.sub')
@@ -28,33 +28,36 @@ def sonda(src):
  needle='function putPickup(o){solidPlace(o,4);'
  assert src.count(needle)==1
  return src.replace(needle,needle+"if(o.bossReward)window.__cofre={x:o.x,y:o.y,px:P.x,py:P.y,solido:solidHit(o.x,o.y,4)};")
+def verificar_final(p,e,mapa,enemigo):
+ # Dos guardados de otras campañas y otra clave de app nunca deben modificarse.
+ p.evaluate("localStorage.setItem('test-ajeno','intacto');Object.assign(AS.loadSave().clear,{kaio:1,namek:2})")
+ antes=p.evaluate('JSON.parse(JSON.stringify(AS.loadSave()))');u=p.evaluate(ULTIMO);assert u['opciones']>=2 and not e
+ assert p.evaluate("m=>AS.loadSave().clear[m]===undefined && !AS.loadSave().st.wins",mapa)
+ p.locator('#ups button').first.click()
+ assert p.locator('#endTitle').inner_text()=='¡VICTORIA!' and p.evaluate("AS.state==='end'&&AS.S.won&&AS.S.bank.paid&&!AS.S.victoryAfterReward")
+ guard=p.evaluate("JSON.parse(localStorage.getItem('animesurvivor-save'))")
+ assert guard['clear']=={**antes['clear'],mapa:0} and guard['st']['wins']==1 and guard['st']['runs']==1 and guard['bes'][enemigo]==1 and guard['tickets']>antes['tickets'] and guard['zeni']>antes['zeni']
+ assert p.evaluate("localStorage.getItem('test-ajeno')")== 'intacto'
+ # Salir de la pantalla de victoria por la opción real de infinito: mismo mapa de origen y sin doble cobro.
+ p.get_by_role('button',name='MODO INFINITO').click();p.evaluate("for(let i=0;i<120&&AS.S.isl;i++)AS.tick(.1)")
+ assert p.evaluate("m=>AS.state==='play'&&AS.S.endless&&!AS.S.isl&&AS.S.map===m&&!AS.solid(AS.P.x,AS.P.y,5)",mapa)
+ continuo=p.evaluate("JSON.parse(localStorage.getItem('animesurvivor-save'))")
+ assert continuo=={**guard,'mprog':{**guard['mprog'],mapa:1}}
+ p.reload();p.wait_for_function('!!window.AS');assert p.evaluate('AS.loadSave().clear')==guard['clear'] and not e
+ return u
 def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   p,e=pagina(b,(760,390),BASE);old=p.evaluate(MATRIZ);assert not e;p.close()
   p,e=pagina(b,(760,390));new=p.evaluate(MATRIZ);assert len(old)==len(new)==120
-  delta=[(a,v) for a,v in zip(old,new) if a!=v];quitar_cambio_mirador(delta);assert len(delta)==1,delta
+  delta=[(a,v) for a,v in zip(old,new) if a!=v];quitar_cambio_mirador(delta);quitar_cambio_kid(delta);assert len(delta)==1,delta
   a,v=delta[0];assert a[:3]==['bills',5,'whisB'] and a[:6]==v[:6] and a[6:9]==['kaio','PLANETA DE KAIO','kaiohouse'] and v[6:9]==['bills','PLANETA DE BILLS',None]
   assert a[9:16]==v[9:16] and not a[16] and v[16] and a[17:20]==v[17:20]==[True,5,'¡WHIS!'] and a[-1]=='PLANETA DE KAIO · derrota al jefe y elige una mejora' and v[-1]=='PLANETA DE BILLS · derrota al jefe y elige una mejora'
-  p.evaluate('window.entrar='+ENTRAR);print('118 sin cambios y excepción posterior del Mirador comprobada; ',p.evaluate(CONTROLES),flush=True);assert not e;p.close()
+  p.evaluate('window.entrar='+ENTRAR);print('117 sin cambios y excepciones posteriores comprobadas; ',p.evaluate(CONTROLES),flush=True);assert not e;p.close()
   for w,h in [(320,568),(760,390)]:
    p,e=pagina(b,(w,h),sonda=sonda);p.wait_for_function("AS.scHero('e_whis',0)?.ok",polling=20);p.evaluate(ENTRAR)
    dib=p.evaluate(DIBUJAR)
-   # Dos guardados de otras campañas y otra clave de app nunca deben modificarse.
-   p.evaluate("localStorage.setItem('test-ajeno','intacto');Object.assign(AS.loadSave().clear,{kaio:1,namek:2})")
-   antes=p.evaluate('JSON.parse(JSON.stringify(AS.loadSave()))');u=p.evaluate(ULTIMO);assert u['opciones']>=2 and not e
-   assert p.evaluate("AS.loadSave().clear.bills===undefined && !AS.loadSave().st.wins")
-   p.locator('#ups button').first.click()
-   assert p.locator('#endTitle').inner_text()=='¡VICTORIA!' and p.evaluate("AS.state==='end'&&AS.S.won&&AS.S.bank.paid&&!AS.S.victoryAfterReward")
-   guard=p.evaluate("JSON.parse(localStorage.getItem('animesurvivor-save'))")
-   assert guard['clear']=={**antes['clear'],'bills':0} and guard['st']['wins']==1 and guard['st']['runs']==1 and guard['bes']['whisB']==1 and guard['tickets']>antes['tickets'] and guard['zeni']>antes['zeni']
-   assert p.evaluate("localStorage.getItem('test-ajeno')")== 'intacto'
-   # Salir de la pantalla de victoria por la opción real de infinito: mismo mapa de origen y sin doble cobro.
-   p.get_by_role('button',name='MODO INFINITO').click();p.evaluate("for(let i=0;i<120&&AS.S.isl;i++)AS.tick(.1)")
-   assert p.evaluate("AS.state==='play'&&AS.S.endless&&!AS.S.isl&&AS.S.map==='bills'&&!AS.solid(AS.P.x,AS.P.y,5)")
-   continuo=p.evaluate("JSON.parse(localStorage.getItem('animesurvivor-save'))")
-   assert continuo=={**guard,'mprog':{**guard['mprog'],'bills':1}}
-   p.reload();p.wait_for_function('!!window.AS');assert p.evaluate('AS.loadSave().clear')==guard['clear'] and not e
+   u=verificar_final(p,e,'bills','whisB')
    print(w,h,dib,'cofre >',u['opciones'],'opciones > victoria > infinito; progreso verificado al recargar',flush=True);p.close()
   b.close()
 if __name__=='__main__':main()

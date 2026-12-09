@@ -4,8 +4,8 @@ Usar BROWSER_BIN=/ruta/a/chromium python herramientas/pruebas/namek_dodoria_aren
 import hashlib,io,json,math,os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-if __package__:from .bills_claro import fila_previa_bills,fila_previa_mirador
-else:from bills_claro import fila_previa_bills,fila_previa_mirador
+if __package__:from .bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid
+else:from bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid
 BASE=Path(__file__).resolve().parents[2]
 # SHA256 de las otras 118 filas (la nueva excepción tierra/nappa se valida por separado) de la matriz REAL de fe72ee687: mapa, etapa, jefe, arena,
 # rótulo, monumento, bandera del jardín y texto del director. Nunca se calcula a partir del candidato.
@@ -35,6 +35,7 @@ def ensayo(b):
     assert antes[pos]==['poder',1,'dyspoB','poder','TORNEO DEL PODER',None,False,'TORNEO DEL PODER · derrota al jefe y elige una mejora']
     antes[pos]=['poder',1,'dyspoB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora']
     pos=next(i for i,f in enumerate(antes) if f[:2]==['lookout',1]);antes[pos]=fila_previa_mirador(antes[pos])
+    pos=next(i for i,f in enumerate(antes) if f[:2]==['budokai',5]);antes[pos]=fila_previa_kid(antes[pos])
     for etapa in (1,5):
      pos=next(i for i,f in enumerate(antes) if f[:2]==['bills',etapa]);antes[pos]=fila_previa_bills(antes[pos])
     assert len(antes)==118 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
