@@ -7392,6 +7392,7 @@ function render(time){
   if(S.boss?.ondaNamek?.tiro)DODORIA_NAMEK.dibujar(ctx,S.boss,cam.x,cam.y,ACC_CFG.photosens);
   const list=enemies.slice();if(S.isl?.jardinMurasaki&&S.boss?.hermanos?.turno){HERMANOS_MURASAKI.guia(ctx,S.boss,cam.x,cam.y);HERMANOS_MURASAKI.miembros(S.boss,list)}list.push(P);list.sort((a,b)=>a.y-b.y);
 
+  let avisoTambourine=null; // El arbitraje de duelos permite una sola preparación a la vez.
   for(const e of list){
 
     if(e.hermanoM){HERMANOS_MURASAKI.actor(ctx,e,cam.x,cam.y);continue}
@@ -7509,13 +7510,15 @@ function render(time){
 
     if(e.aura&&(!e.brazo23||!BRAZO_MAJUNIOR.gestoSinAura(e))){const fl=auraFlames(e.aura)[(time*10|0)%3];ctx.globalAlpha=0.75;ctx.drawImage(fl,Math.round(x-fl.width/2),Math.round(y-fl.height+2));ctx.globalAlpha=1}
 
-    if(e.spr.pk)drawPkEnemy(e,x,y);else drawSprite(e.spr,x,y+(e.boss?0:0),e.anim,e.x>P.x,e.flash>0,sc);
+    if(e.spr.pk){drawPkEnemy(e,x,y);if(e.duelo&&DUELOS_TORNEO.avisaCarril(e))avisoTambourine=e}else drawSprite(e.spr,x,y+(e.boss?0:0),e.anim,e.x>P.x,e.flash>0,sc);
 
     // vida sobre la cabeza de cada enemigo
 
     if(!e.crate&&e.maxhp>0){const el=ET[e.type].elite;if(e.boss||el||e.hp<e.maxhp){const top=Math.round(y-(e.spr.pk?(e.dh||e.h):e.h*sc)-4),bw=e.boss?30:el?16:10,bh=e.boss?1.5:1,bf=Math.max(0,e.hp/e.maxhp);ctx.fillStyle='#04060f';ctx.fillRect(Math.round(x-bw/2)-0.5,top-0.5,bw+1,bh+1);ctx.fillStyle='#2a1420';ctx.fillRect(Math.round(x-bw/2),top,bw,bh);ctx.fillStyle=e.boss?'#c83ad8':el?'#ffb020':'#ff4d5e';ctx.fillRect(Math.round(x-bw/2),top,bw*bf,bh)}}
 
     if(e.ball)drawDBall(x,y-e.h*sc-6+Math.round(Math.sin(time*6)),4)}
+
+  if(avisoTambourine)DUELOS_TORNEO.carrilFrontal(ctx,avisoTambourine,avisoTambourine.x-cam.x,avisoTambourine.y-cam.y);
 
   // Aviso de Gero por encima de la multitud: signo fijo durante la preparación, sin destellos.
   for(const e of enemies){

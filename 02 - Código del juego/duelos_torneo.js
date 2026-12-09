@@ -66,8 +66,7 @@ const DUELOS_TORNEO=(()=>{
    line(g,xx-v,yy-v,xx+v,yy+v,'#583728',2,[]);line(g,xx-v,yy+v,xx+v,yy-v,'#583728',2,[]);
    if(s.z>1){g.fillStyle='rgba(36,30,42,.35)';g.beginPath();g.ellipse(x,y,5,2,0,0,2*Math.PI);g.fill()}
   }else if(t<d.beamEnd){const ox=x+s.ox-e.x,oy=y+s.oy-e.y,ex=ox+s.ux*s.len,ey=oy+s.uy*s.len,nx=-s.uy,ny=s.ux;
-   if(t<d.impact){for(const side of [-d.r,d.r]){const xx=ox+nx*side,yy=oy+ny*side;
-     line(g,xx,yy,ex+nx*side,ey+ny*side,'#452e37',2,[3,7]);line(g,xx,yy,ex+nx*side,ey+ny*side,'#ffc460',1,[3,7])}
+   if(t<d.impact){
     const q=Math.min(3,1+Math.floor(t/.3));g.fillStyle='#56372e';g.fillRect(Math.round(ox-q),Math.round(oy-q),q*2+1,q*2+1);g.fillStyle='#ffd98b';g.fillRect(Math.round(ox-1),Math.round(oy-1),3,3);
    }else{
     for(const side of [-d.r,d.r])line(g,ox+nx*side,oy+ny*side,ex+nx*side,ey+ny*side,'#946034',1,[3,7]);
@@ -81,5 +80,13 @@ const DUELOS_TORNEO=(()=>{
   const mouth=id===TAM&&n===30,w=mouth?33:im.naturalWidth,h=im.naturalHeight,z=.52;
   g.save();g.translate(Math.round(x),Math.round(y-s.z));g.scale(s.face,1);g.drawImage(im,0,0,w,h,-Math.round((mouth?17:w/2)*z),-Math.round(h*z),Math.round(w*z),Math.round(h*z));g.restore();e.dh=Math.round(h*z)+s.z;return true
  }
- return {cfg,is,tick,velocity,pose,lane,draw};
+ // Solo las dos líneas de aviso cambian de capa. La boca y el rayo siguen dentro del dibujo del actor.
+ function avisaCarril(e){return e.type===TAM&&e.duelo&&e.duelo.t<cfg[TAM].impact}
+ function carrilFrontal(g,e,x,y){
+  const s=e.duelo,ox=x+s.ox-e.x,oy=y+s.oy-e.y,ex=ox+s.ux*s.len,ey=oy+s.uy*s.len,nx=-s.uy,ny=s.ux,r=cfg[TAM].r;
+  g.save();for(const side of [-r,r]){const xx=ox+nx*side,yy=oy+ny*side;
+   line(g,xx,yy,ex+nx*side,ey+ny*side,'#452e37',2,[3,7]);line(g,xx,yy,ex+nx*side,ey+ny*side,'#ffc460',1,[3,7])}
+  g.restore()
+ }
+ return {cfg,is,tick,velocity,pose,lane,draw,avisaCarril,carrilFrontal};
 })();
