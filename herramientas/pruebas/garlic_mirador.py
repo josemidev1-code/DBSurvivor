@@ -5,10 +5,10 @@ import json,os,subprocess,sys
 from playwright.sync_api import sync_playwright
 if __package__:
  from .majunior_torneo_arena import ROOT,pagina
- from .whis_claro import MATRIZ,quitar_cambio_kid
+ from .whis_claro import MATRIZ,quitar_cambio_kid,quitar_cambio_cell
 else:
  from majunior_torneo_arena import ROOT,pagina
- from whis_claro import MATRIZ,quitar_cambio_kid
+ from whis_claro import MATRIZ,quitar_cambio_kid,quitar_cambio_cell
 BASE='7e17efad901d7daad07634849f3ca8e676590492';SCRIPT='02 - Código del juego/script.js'
 MATRIZ=MATRIZ.replace('s.banner.text,s.banner.sub','!!I.miradorGarlic,s.banner.text,s.banner.sub')
 ENTRAR="""()=>{AS.start('goku','lookout');const P=AS.P;P.x=8;P.y=16;AS.place(P,5);const ini=[P.x,P.y];AS.S.t=179.99;AS.S.spawnT=999;AS.tick(.08);return ini}"""
@@ -51,10 +51,10 @@ def main():
    if tag=='antes':
     base=rows;menu=cartas;assert d['titulo']=='★ SUPER GARLIC JR. ★' and d['casa'] and not d['palacio'] and d['garlic'],d
    else:
-    cambios=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_cambio_kid(cambios);assert len(base)==len(rows)==120 and len(cambios)==1,cambios
+    cambios=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_cambio_kid(cambios);quitar_cambio_cell(cambios);assert len(base)==len(rows)==120 and len(cambios)==1,cambios
     a,v=cambios[0];assert a[:3]==['lookout',1,'garlicB'] and a[:6]==v[:6] and a[6:9]==['kame','KAME HOUSE','kamehouse'] and v[6:9]==['lookout','PALACIO DE KAMI','kamipalace'] and a[9:-3]==v[9:-3] and a[-3:]==[False,'¡SUPER GARLIC JR.!','KAME HOUSE · derrota al jefe y elige una mejora'] and v[-3:]==[True,'¡GARLIC JR.!','PALACIO DE KAMI · derrota al jefe y elige una mejora']
     assert [k for k in menu if menu[k]!=cartas[k]]==['lookout'] and menu['lookout'].startswith('SUPER GARLIC JR. · ') and cartas['lookout']==menu['lookout'].removeprefix('SUPER ')
-    print('118 idénticos; excepción posterior de Kid Buu comprobada;',p.evaluate(FIS),flush=True)
+    print('120 cotejados; excepciones posteriores de Kid Buu y Cell comprobadas;',p.evaluate(FIS),flush=True)
    print(tag,d,flush=True);assert not e;p.close()
   for w,h in [(320,568),(760,390)]:
    for dp in [1,2]:
@@ -64,7 +64,7 @@ def main():
     c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.58);pos=p.evaluate('[AS.P.x,AS.P.y]')
     c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'id':1,'x':cx,'y':cy}]})
     c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'id':1,'x':cx-7,'y':cy-48}]})
-    p.evaluate('frame(69)');c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.evaluate('frame(110)')
+    p.evaluate('frame(69)');c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.evaluate('frame(110);for(let n=0;n<8&&AS.S.banner?.boss;n++)frame(1)')
     assert p.evaluate('AS.P.y')<pos[1]-24 and p.evaluate('AS.state==="play"&&!AS.S.banner?.boss'),(w,dp,pos,p.evaluate('[AS.P.x,AS.P.y,AS.state,AS.S.banner?.t,AS.P.hp,AS.S.t]'))
     if len(sys.argv)>1 and dp==2:
      p.screenshot(path=sys.argv[1]+'-'+str(w)+'.png',scale='css')

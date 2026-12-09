@@ -6,11 +6,11 @@ from playwright.sync_api import sync_playwright
 if __package__:
  from .garlic_mirador import MATRIZ
  from .whis_claro import verificar_final,sonda
- from .bills_claro import pagina
+ from .bills_claro import pagina,quitar_cambio_cell
 else:
  from garlic_mirador import MATRIZ
  from whis_claro import verificar_final,sonda
- from bills_claro import pagina
+ from bills_claro import pagina,quitar_cambio_cell
 BASE='7d3f083e3c4cd09f2f0e128e445282c9356f9a84'
 MATRIZ=MATRIZ.replace('s.banner.text,s.banner.sub','!!I.kaioshinKid,s.banner.text,s.banner.sub')
 ENTRAR="""()=>{AS.start('goku','budokai');AS.S.t=899.99;AS.S.bossIdx=4;AS.S.spawnT=999;AS.tick(.08);if(AS.S.boss?.type!=='buu'||!AS.S.boss.final||AS.S.boss.hitoCampana!==5)throw Error('No es Kid Buu final');return AS.S.isl}"""
@@ -37,9 +37,9 @@ def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   p,e=pagina(b,(760,390),BASE,mapa='budokai');old=p.evaluate(MATRIZ);assert not e;p.close()
-  p,e=pagina(b,(760,390),sonda=inspeccion,mapa='budokai');new=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(old,new) if a!=v];assert len(old)==len(new)==120 and len(diff)==1,diff
+  p,e=pagina(b,(760,390),sonda=inspeccion,mapa='budokai');new=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(old,new) if a!=v];quitar_cambio_cell(diff);assert len(old)==len(new)==120 and len(diff)==1,diff
   a,v=diff[0];assert a[:3]==['budokai',5,'buu'] and a[:6]==v[:6] and a[6:9]==['kaio','PLANETA DE KAIO','kaiohouse'] and v[6:9]==['kaioshin','MUNDO KAIOSHIN',None] and a[9:-3]==v[9:-3] and a[-3:]==[False,'¡KID BUU!','PLANETA DE KAIO · derrota al jefe y elige una mejora'] and v[-3:]==[True,'¡KID BUU!','MUNDO KAIOSHIN · derrota al jefe y elige una mejora']
-  p.evaluate('window.entrar='+ENTRAR);print('119/120 hitos idénticos;',p.evaluate(FISICA),flush=True);assert not e;p.close()
+  p.evaluate('window.entrar='+ENTRAR);print('120 cotejados; excepción posterior de Cell comprobada;',p.evaluate(FISICA),flush=True);assert not e;p.close()
   for w,h in [(320,568),(760,390)]:
    for seguro in [False,True]:
     p,e=pagina(b,(w,h),mapa='budokai',sonda=inspeccion,seguro=seguro);p.wait_for_function("AS.scHero('buu',4)?.ok",polling=20);p.evaluate(ENTRAR);assert p.evaluate('kai.seguro')==seguro

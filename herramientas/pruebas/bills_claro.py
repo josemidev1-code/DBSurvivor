@@ -42,8 +42,18 @@ def quitar_cambio_kid(cambios):
  f=next((x for x in cambios if x[0][:3]==['budokai',5,'buu']),None)
  assert f and fila_previa_kid(f[1])==f[0],f
  cambios.remove(f)
+def fila_previa_cell(v):
+ # Contrato antiguo exacto para este único hito; los demás datos del combate no se normalizan.
+ assert v[:3]==['arena',3,'cell'];v=v[:];i=v.index('JUEGOS DE CELL')-1
+ assert v[i:i+3]==['arena','JUEGOS DE CELL',None]
+ sub='JUEGOS DE CELL · derrota al jefe y elige una mejora';assert v.count(sub)==1
+ v[v.index(sub)]='NAMEK · NAVE DE FREEZER · derrota al jefe y elige una mejora';v[i:i+3]=['namek','NAMEK · NAVE DE FREEZER','fship'];return v
+def quitar_cambio_cell(cambios):
+ f=next((x for x in cambios if x[0][:3]==['arena',3,'cell']),None)
+ assert f and fila_previa_cell(f[1])==f[0],f
+ cambios.remove(f)
 def quitar_traslados_posteriores(cambios,etapas=(1,5)):
- quitar_cambio_bills(cambios,etapas);quitar_cambio_mirador(cambios);quitar_cambio_kid(cambios)
+ quitar_cambio_bills(cambios,etapas);quitar_cambio_mirador(cambios);quitar_cambio_kid(cambios);quitar_cambio_cell(cambios)
 def pagina(b,dims,anterior=False,sonda=None,mapa='bills',seguro=False):
  p=b.new_page(viewport=dict(width=dims[0],height=dims[1]),device_scale_factor=2,has_touch=True,is_mobile=True)
  if seguro:p.add_init_script("localStorage.setItem('animesurvivor-accessibility-v1',JSON.stringify({photosens:true}))")
@@ -94,7 +104,7 @@ def main():
   p,e=pagina(b,(760,390),True);antes=p.evaluate(MATRIZ);assert not e;p.close()
   p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];quitar_traslados_posteriores(cambios,(5,));assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
   a,v=cambios[0];assert a[:3]==['bills',1,'vegetaSB'] and a[:6]==v[:6] and a[6:9]==['kame','KAME HOUSE','kamehouse'] and v[6:9]==['bills','PLANETA DE BILLS',None] and a[9:15]==v[9:15] and not a[15] and v[15] and a[-2]==v[-2]=='¡VEGETA!'
-  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':116,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
+  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'hitos_cotejados':120,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
   for w,h in [(760,390),(320,568)]:
    p,e=pagina(b,(w,h));p.evaluate("window.entrar="+ENTRAR);p.evaluate("entrar();framesN(12)");c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.58)
    # Joystick real; no recolocar ni inmovilizar a Vegeta para la foto.

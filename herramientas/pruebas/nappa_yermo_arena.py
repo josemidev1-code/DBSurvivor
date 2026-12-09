@@ -4,8 +4,8 @@ Usar BROWSER_BIN=/ruta/a/chromium python herramientas/pruebas/nappa_yermo_arena.
 import hashlib,io,json,math,os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-if __package__:from .bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid
-else:from bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid
+if __package__:from .bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid,fila_previa_cell
+else:from bills_claro import fila_previa_bills,fila_previa_mirador,fila_previa_kid,fila_previa_cell
 BASE=Path(__file__).resolve().parents[2]
 # SHA256 de las otras 119 filas de la matriz real de 304c0180 (mismo motor que 47327865): mapa, etapa, jefe, arena,
 # rótulo, monumento, banderas de jardín/Namek y texto del director. Nunca se calcula a partir del candidato.
@@ -34,6 +34,7 @@ def ensayo(b):
     antes[pos]=['poder',1,'dyspoB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora',False]
     pos=next(i for i,f in enumerate(antes) if f[:2]==['lookout',1]);antes[pos]=fila_previa_mirador(antes[pos])
     pos=next(i for i,f in enumerate(antes) if f[:2]==['budokai',5]);antes[pos]=fila_previa_kid(antes[pos])
+    pos=next(i for i,f in enumerate(antes) if f[:2]==['arena',3]);antes[pos]=fila_previa_cell(antes[pos])
     for etapa in (1,5):
      pos=next(i for i,f in enumerate(antes) if f[:2]==['bills',etapa]);antes[pos]=fila_previa_bills(antes[pos])
     assert len(antes)==119 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA

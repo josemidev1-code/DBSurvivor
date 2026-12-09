@@ -4,10 +4,10 @@ El reloj se adelanta y se ensaya el último golpe a un PV. No simula quince minu
 import json,os
 from playwright.sync_api import sync_playwright
 if __package__:
- from .bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid
+ from .bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid,quitar_cambio_cell
  from .dyspo_recinto import MATRIZ
 else:
- from bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid
+ from bills_claro import pagina,quitar_cambio_mirador,quitar_cambio_kid,quitar_cambio_cell
  from dyspo_recinto import MATRIZ
 BASE='6eec99de18af7aac0a19dad9f9966e84b003091b'
 MATRIZ=MATRIZ.replace('s.banner.text,s.banner.sub','!!I.billsVegeta,!!I.billsWhis,!!b.final,b.hitoCampana,s.banner.text,s.banner.sub')
@@ -50,10 +50,10 @@ def main():
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   p,e=pagina(b,(760,390),BASE);old=p.evaluate(MATRIZ);assert not e;p.close()
   p,e=pagina(b,(760,390));new=p.evaluate(MATRIZ);assert len(old)==len(new)==120
-  delta=[(a,v) for a,v in zip(old,new) if a!=v];quitar_cambio_mirador(delta);quitar_cambio_kid(delta);assert len(delta)==1,delta
+  delta=[(a,v) for a,v in zip(old,new) if a!=v];quitar_cambio_mirador(delta);quitar_cambio_kid(delta);quitar_cambio_cell(delta);assert len(delta)==1,delta
   a,v=delta[0];assert a[:3]==['bills',5,'whisB'] and a[:6]==v[:6] and a[6:9]==['kaio','PLANETA DE KAIO','kaiohouse'] and v[6:9]==['bills','PLANETA DE BILLS',None]
   assert a[9:16]==v[9:16] and not a[16] and v[16] and a[17:20]==v[17:20]==[True,5,'¡WHIS!'] and a[-1]=='PLANETA DE KAIO · derrota al jefe y elige una mejora' and v[-1]=='PLANETA DE BILLS · derrota al jefe y elige una mejora'
-  p.evaluate('window.entrar='+ENTRAR);print('117 sin cambios y excepciones posteriores comprobadas; ',p.evaluate(CONTROLES),flush=True);assert not e;p.close()
+  p.evaluate('window.entrar='+ENTRAR);print('120 cotejados con las excepciones posteriores comprobadas; ',p.evaluate(CONTROLES),flush=True);assert not e;p.close()
   for w,h in [(320,568),(760,390)]:
    p,e=pagina(b,(w,h),sonda=sonda);p.wait_for_function("AS.scHero('e_whis',0)?.ok",polling=20);p.evaluate(ENTRAR)
    dib=p.evaluate(DIBUJAR)

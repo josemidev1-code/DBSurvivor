@@ -2070,7 +2070,15 @@ function isLava(tx,ty){const k=tx*100003+ty;let v=lavaMemo.get(k);if(v===undefin
 
 const isRoad=(tx,ty)=>{const m=((tx%26)+26)%26,n=((ty%22)+22)%22;return m<3||n<3};
 
-const onRing=(tx,ty)=>Math.abs(tx)<=11&&Math.abs(ty)<=11;
+const RADIO_CASILLAS_RING=11;
+const onRing=(tx,ty)=>Math.abs(tx)<=RADIO_CASILLAS_RING&&Math.abs(ty)<=RADIO_CASILLAS_RING;
+// El centro del cuadrado es el centro de la casilla (0,0), no su esquina superior izquierda.
+const MEDIO_RING=(RADIO_CASILLAS_RING+.5)*T;
+function fueraRingCell(x,y,r,I){return Math.max(Math.abs(x-I.x-T/2),Math.abs(y-I.y-T/2))>MEDIO_RING-r}
+function devolverAlRingCell(o,r,I){
+ const x=I.x+T/2,y=I.y+T/2,m=MEDIO_RING-r,ox=o.x,oy=o.y;
+ o.x=clamp(ox,x-m,x+m);o.y=clamp(oy,y-m,y+m);return +(o.x!==ox||o.y!==oy)
+}
 
 (function buildMoreTiles(){
 
@@ -6370,6 +6378,7 @@ const BOSS_ARENAS=[{map:'kame',name:'KAME HOUSE',landmark:'kamehouse'},
 
 function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=Math.hypot(mx+0.5,my+0.5);
 
+ if(I.ringCellPerfecto)return onRing(mx,my)?null:WORLD.arena.decor(mx,my,h2(mx,my,3));
  if(I.poderDyspo)return window.RecintoDyspo.decor(mx,my,DECOR);
  if(I.jardinMurasaki)return window.JardinMurasaki.decor(mx,my,DECOR);
  if(I.tierraNappa){
@@ -6420,13 +6429,16 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const billsVegeta=S.map==='bills'&&id==='vegetaSB'&&S.bossIdx===1&&!S.endless;
   const billsWhis=S.map==='bills'&&id==='whisB'&&S.bossIdx===5&&!S.endless;
   const kaioshinKid=S.map==='budokai'&&id==='buu'&&S.bossIdx===5&&!S.endless;
-  const arena=kaioshinKid?{map:'kaioshin',name:MAPS.kaioshin.name,kaioshinKid:true,pistaRadio:ISLR*T-5}:esGarlicMirador(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[3],miradorGarlic:true}:(billsVegeta||billsWhis)?{map:'bills',name:MAPS.bills.name,[billsVegeta?'billsVegeta':'billsWhis']:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const ringCellPerfecto=S.map==='arena'&&id==='cell'&&S.bossIdx===3&&!S.endless;
+  const arena=ringCellPerfecto?{map:'arena',name:MAPS.arena.name,ringCellPerfecto:true}:kaioshinKid?{map:'kaioshin',name:MAPS.kaioshin.name,kaioshinKid:true,pistaRadio:ISLR*T-5}:esGarlicMirador(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[3],miradorGarlic:true}:(billsVegeta||billsWhis)?{map:'bills',name:MAPS.bills.name,[billsVegeta?'billsVegeta':'billsWhis']:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
-  P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
+  // Entrar hacia la esquina SE deja ver el borde sin invadir el círculo de aparición (90 px).
+  P.x=ax+(ringCellPerfecto?80:0);P.y=ay+(ringCellPerfecto?84:40);cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
 function islandTick(){const I=S.isl;if(!I)return;
 
-  const d=Math.hypot(P.x-I.x,P.y-I.y),R=ISLR*T-10;if(d>R){P.x=I.x+(P.x-I.x)/d*R;P.y=I.y+(P.y-I.y)/d*R}
+  if(I.ringCellPerfecto)devolverAlRingCell(P,5,I);
+  else{const d=Math.hypot(P.x-I.x,P.y-I.y),R=ISLR*T-10;if(d>R){P.x=I.x+(P.x-I.x)/d*R;P.y=I.y+(P.y-I.y)/d*R}}
 
   if(!S.boss&&!I.end)I.end=S.t+2.5;
 
@@ -6453,6 +6465,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
   for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const x=tx*T-cx,y=ty*T-cy;
 
+    if(I.ringCellPerfecto){W.tile(tx-ax,ty-ay,x,y,wf);continue}
     if(I.budokaiMaJunior){
       // La plataforma, sus cuatro escaleras y el graderío son del escenario Budokai; sin isla ni agua.
       // El primer anillo de espectadores marca por fuera el límite circular compartido con las demás arenas.
@@ -6674,8 +6687,8 @@ function hitsFoot(q,x,y,r){const dx=x-q.x,dy=y-q.y;
   if(q.round){const a=Math.max(0,Math.abs(dx)-(q.rx-q.round)),b=Math.max(0,Math.abs(dy)-(q.ry-q.round)),c=q.round+r;return a*a+b*b<c*c}
   const rx=q.rx+r,ry=q.ry+r;return dx*dx/(rx*rx)+dy*dy/(ry*ry)<1}
 // Solo los encuentros que declaran pistaRadio limitan también el impulso y el botín al borde visible.
-function solidHit(x,y,r=0){if(S?.isl?.pistaRadio&&window.RecintoDyspo.fuera(x,y,r,S.isl))return true;solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++)if(hitsFoot(a[i],x,y,r))return true;return false}
-function solidResolve(o,r=0){solidSync();let hit=S?.isl?.pistaRadio?window.RecintoDyspo.devolver(o,r,S.isl):0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));
+function solidHit(x,y,r=0){if(S?.isl?.ringCellPerfecto&&fueraRingCell(x,y,r,S.isl))return true;if(S?.isl?.pistaRadio&&window.RecintoDyspo.fuera(x,y,r,S.isl))return true;solidSync();const a=solidNear(Math.floor(x/T),Math.floor(y/T));for(let i=0;i<a.length;i++)if(hitsFoot(a[i],x,y,r))return true;return false}
+function solidResolve(o,r=0){solidSync();let hit=S?.isl?.ringCellPerfecto?devolverAlRingCell(o,r,S.isl):S?.isl?.pistaRadio?window.RecintoDyspo.devolver(o,r,S.isl):0;for(let pass=0;pass<3;pass++){let moved=0;const a=solidNear(Math.floor(o.x/T),Math.floor(o.y/T));
   for(let i=0;i<a.length;i++){const q=a[i],dx=o.x-q.x,dy=o.y-q.y;
     if(q.round){const c=q.round+r,ex=Math.max(0,Math.abs(dx)-(q.rx-q.round)),ey=Math.max(0,Math.abs(dy)-(q.ry-q.round)),n2=ex*ex+ey*ey;if(n2>=c*c)continue;
       if(n2>1e-8){const k=(c+.01)/Math.sqrt(n2)-1;o.x+=(dx<0?-1:1)*ex*k;o.y+=(dy<0?-1:1)*ey*k}
