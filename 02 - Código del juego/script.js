@@ -3291,7 +3291,7 @@ function fireSig(W,st,dmg,ps){
 
     // barrera: invulnerable un rato; absorción: cura según los enemigos tocados
 
-    if(W.shield){P.iframe=Math.max(P.iframe,W.shield);P.shieldT=W.shield}
+    if(W.shield){P.iframe=Math.max(P.iframe,W.shield);P.shieldT=W.shield;if(S.hid==='a17')P.barreraPropia011=W===MV.barrier}
 
     if(W.heal&&hit){const mx=stats().maxhp;P.hp=Math.min(mx,P.hp+mx*0.03*Math.min(hit,8)*W.heal*4);fx(P.x,P.y-12,'green',18,0.5)}
 
@@ -7413,7 +7413,8 @@ function render(time){
 
         if(P.form>=2&&Math.random()<0.35){ctx.fillStyle='#bfe6ff';let lx=x+rnd(-10,10),ly=y-rnd(4,24);for(let i=0;i<5;i++){ctx.fillRect(Math.round(lx),Math.round(ly),1,2);lx+=rnd(-2,2)|0;ly+=2}}}
 
-      if(P.iframe>0&&((time*20|0)%2)){ctx.restore();continue;}
+      const barreraMate011=S.hid==='a17'&&P.form===0&&P.barreraPropia011&&P.shieldT>0&&(ACC_CFG.photosens||MEDIA_REDUCIDA.matches);
+      if(!barreraMate011&&P.iframe>0&&((time*20|0)%2)){ctx.restore();continue;}
 
       const HF=heroFrames(S.hid,P.form);let fr,flip=P.face<0;
 
@@ -7492,7 +7493,7 @@ function render(time){
 
           for(let k=TR.length-1;k>=1;k--){ctx.globalAlpha=0.34-k*0.08;ctx.drawImage(ri,Math.round(rx+(TR[k][0]-P.x)*2),Math.round(ry+(TR[k][1]-P.y)*2))}ctx.globalAlpha=1}
 
-        if(P.shieldT>0){ctx.globalAlpha=0.35+0.25*Math.sin(time*20);ctx.strokeStyle='#bfe6ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(Math.round(x),Math.round(y-im.height/2),Math.max(im.width,im.height)*0.62,0,TAU);ctx.stroke();ctx.globalAlpha=1}
+        if(P.shieldT>0){ctx.globalAlpha=barreraMate011?0.76:0.35+0.25*Math.sin(time*20);ctx.strokeStyle=barreraMate011?'#7aa7a8':'#bfe6ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(Math.round(x),Math.round(y-im.height/2),Math.max(im.width,im.height)*0.62,0,TAU);ctx.stroke();ctx.globalAlpha=1}
 
         if(P.kaioT>0){const fl=auraFlames('red')[(time*14|0)%3];ctx.globalAlpha=0.85;ctx.drawImage(fl,Math.round(x-fl.width/2),Math.round(y-fl.height+3));ctx.globalAlpha=1}
 
