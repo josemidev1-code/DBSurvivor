@@ -20,6 +20,20 @@ def quitar_cambio_bills(cambios,etapas=(1,5)):
   fila=next((x for x in cambios if x[0][:2]==['bills',etapa]),None)
   assert fila and fila_previa_bills(fila[1])==fila[0],fila
   cambios.remove(fila)
+def fila_previa_mirador(v):
+ # Reconstituir solo los campos observados de esta excepción; todas las otras columnas se cotejan con la referencia.
+ assert v[:3]==['lookout',1,'garlicB'];v=v[:];i=v.index('PALACIO DE KAMI')-1
+ assert v[i:i+3]==['lookout','PALACIO DE KAMI','kamipalace']
+ sub='PALACIO DE KAMI · derrota al jefe y elige una mejora';assert v.count(sub)==1
+ v[v.index(sub)]='KAME HOUSE · derrota al jefe y elige una mejora';v[i:i+3]=['kame','KAME HOUSE','kamehouse']
+ if '¡GARLIC JR.!' in v:v[v.index('¡GARLIC JR.!')]='¡SUPER GARLIC JR.!'
+ return v
+def quitar_cambio_mirador(cambios):
+ f=next((x for x in cambios if x[0][:3]==['lookout',1,'garlicB']),None)
+ assert f and fila_previa_mirador(f[1])==f[0],f
+ cambios.remove(f)
+def quitar_traslados_posteriores(cambios,etapas=(1,5)):
+ quitar_cambio_bills(cambios,etapas);quitar_cambio_mirador(cambios)
 def pagina(b,dims,anterior=False,sonda=None):
  p=b.new_page(viewport=dict(width=dims[0],height=dims[1]),device_scale_factor=2,has_touch=True,is_mobile=True)
  err=[];p.on('pageerror',lambda e:err.append(str(e)))
@@ -67,9 +81,9 @@ def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   p,e=pagina(b,(760,390),True);antes=p.evaluate(MATRIZ);assert not e;p.close()
-  p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];quitar_cambio_bills(cambios,(5,));assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
+  p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];quitar_traslados_posteriores(cambios,(5,));assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
   a,v=cambios[0];assert a[:3]==['bills',1,'vegetaSB'] and a[:6]==v[:6] and a[6:9]==['kame','KAME HOUSE','kamehouse'] and v[6:9]==['bills','PLANETA DE BILLS',None] and a[9:15]==v[9:15] and not a[15] and v[15] and a[-2]==v[-2]=='¡VEGETA!'
-  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':118,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
+  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':117,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
   for w,h in [(760,390),(320,568)]:
    p,e=pagina(b,(w,h));p.evaluate("window.entrar="+ENTRAR);p.evaluate("entrar();framesN(12)");c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.58)
    # Joystick real; no recolocar ni inmovilizar a Vegeta para la foto.

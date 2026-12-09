@@ -4,20 +4,20 @@ La comparación lee exclusivamente script.js del commit público base; no ejecut
 import io,json,math,os,subprocess,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-if __package__:from .bills_claro import quitar_cambio_bills
-else:from bills_claro import quitar_cambio_bills
+if __package__:from .bills_claro import quitar_traslados_posteriores
+else:from bills_claro import quitar_traslados_posteriores
 ROOT=Path(__file__).resolve().parents[2]
 BASE='f208b9da376b76787775808ba5cf856efe54ca43'
 MATRIZ="""()=>{let out=[];for(const m of AS.maps())for(let k=0;k<5;k++){AS.start('goku',m);const s=AS.S;s.t=[180,360,540,720,900][k]-.01;s.bossIdx=k;s.spawnT=999;AS.tick(.08);const I=s.isl;out.push([m,k+1,s.boss.type,I.from,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,!!I.namekDodoria,!!I.budokaiMaJunior,s.banner.text,s.banner.sub])}return out}"""
 INIT="""window.__q=[];window.requestAnimationFrame=f=>__q.push(f);window.t=performance.now();window.step=()=>{t+=1000/60;__q.splice(0).forEach(f=>f(t))};window.frame=n=>{for(let k=0;k<n;k++)step()};"""
-def pagina(b,dims,dpr=1,old=None):
+def pagina(b,dims,dpr=1,old=None,mapa='budokai',actor='piccolo'):
  p=b.new_page(viewport=dict(width=dims[0],height=dims[1]),device_scale_factor=dpr,has_touch=True,is_mobile=True)
  err=[];p.on('pageerror',lambda e:err.append(str(e)));p.add_init_script(INIT)
  if old:p.route('**/script.js*',lambda q:q.fulfill(status=200,content_type='application/javascript',body=old))
  p.goto((ROOT/'index.html').as_uri());p.wait_for_function('!!window.AS&&!!__q.length')
  p.evaluate("document.querySelector('#start').click();document.querySelector('[data-k=play]').click()")
  fichas=p.locator('[data-map]').evaluate_all("aa=>Object.fromEntries(aa.map(x=>[x.dataset.map,x.querySelector('.bosses').textContent]))")
- p.evaluate("document.querySelector('[data-map=budokai]').click()");p.wait_for_function("AS.S.map==='budokai'&&AS.scHero('piccolo',0)?.ok")
+ p.locator('[data-map="'+mapa+'"]').click();p.wait_for_function("([m,a])=>AS.S.map===m&&AS.scHero(a,0)?.ok",arg=[mapa,actor])
  return p,err,fichas
 FISICA="""()=>{const A=AS;
  for(const [m,id,k,end,map] of [['budokai','piccoloB',1,true,'kame'],['kaio','piccoloB',1,false,'kame'],['budokai','vegetaB',1,false,'kame'],['budokai','piccoloB',2,false,'budokai'],['kaio','piccoloB',3,false,'namek']]){
@@ -54,13 +54,14 @@ def main():
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   old=subprocess.check_output(['git','-C',str(ROOT),'show',BASE+':02 - Código del juego/script.js'])
   original,err,antes=pagina(b,(760,390),2,old);base=original.evaluate(MATRIZ);info=pinta(original,True);assert not err;original.close()
-  p,err,ahora=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_cambio_bills(cambios);assert len(base)==len(rows)==120 and len(cambios)==3,cambios
+  p,err,ahora=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_traslados_posteriores(cambios);assert len(base)==len(rows)==120 and len(cambios)==3,cambios
   torneo=next((a,v) for a,v in cambios if a[:2]==['poder',1]);a,v=torneo
   assert a[2:7]==['dyspoB','poder','kame','KAME HOUSE','kamehouse'] and v[2:7]==['dyspoB','poder','poder','TORNEO DEL PODER',None] and a[7:-1]==v[7:-1] and v[-1]=='TORNEO DEL PODER · derrota al jefe y elige una mejora';cambios.remove(torneo)
   lago=next((a,v) for a,v in cambios if a[:2]==['namek',2]);assert lago[0][2:7]==['zarbon','namek','budokai','TORNEO DE ARTES MARCIALES','budokai'] and lago[1][2:7]==['zarbon','namek','namek','NAMEK · ORILLA DEL LAGO',None];cambios.remove(lago)
   ant,nue=cambios[0];assert ant[:6]==['budokai',1,'piccoloB','budokai','kame','KAME HOUSE'] and nue[:10]==['budokai',1,'piccoloB','budokai','budokai','23.º TENKAICHI BUDOKAI','budokai',False,False,True] and nue[10]=='¡MA JUNIOR!'
-  assert len(antes)==24 and [k for k in antes if antes[k]!=ahora[k]]==['budokai'] and ahora['budokai'].startswith('MA JUNIOR · ') and antes['budokai'].startswith('PICCOLO DAIMAKU · ')
-  print(json.dumps({'base':info,'sin_cambios':116,'fichas_intactas':23,'antes':ant,'ahora':nue,'prueba':p.evaluate(FISICA)},ensure_ascii=False),flush=True);assert not err;p.close()
+  assert antes['lookout'].startswith('SUPER GARLIC JR. · ') and ahora['lookout']==antes['lookout'].removeprefix('SUPER ')
+  assert len(antes)==24 and {k for k in antes if antes[k]!=ahora[k]}=={'budokai','lookout'} and ahora['budokai'].startswith('MA JUNIOR · ') and antes['budokai'].startswith('PICCOLO DAIMAKU · ')
+  print(json.dumps({'base':info,'sin_cambios':116,'fichas_intactas':22,'antes':ant,'ahora':nue,'prueba':p.evaluate(FISICA)},ensure_ascii=False),flush=True);assert not err;p.close()
   for dim in [(760,390),(320,568)]:
    for dpr in [1,2]:
     p,err,_=pagina(b,dim,dpr);print(dim,dpr,pinta(p,False),flush=True)

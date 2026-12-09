@@ -4,8 +4,8 @@ El argumento es el prefijo (no directorio) de dos PNG opcionales.
 from pathlib import Path
 import math,os,json,subprocess,sys
 from playwright.sync_api import sync_playwright
-if __package__:from .bills_claro import quitar_cambio_bills
-else:from bills_claro import quitar_cambio_bills
+if __package__:from .bills_claro import quitar_traslados_posteriores
+else:from bills_claro import quitar_traslados_posteriores
 ROOT=Path(__file__).resolve().parents[2]; SCRIPT='02 - Código del juego/script.js'; BASE='fea128745f2832e51bad1b814d2ac69f3df3d66f'
 MATRIZ="""()=>{let out=[];for(const m of AS.maps())for(let k=0;k<5;k++){AS.start('goku',m);const s=AS.S;s.t=[180,360,540,720,900][k]-.01;s.bossIdx=k;s.spawnT=999;AS.tick(.08);const I=s.isl;out.push([m,k+1,s.boss.type,I.from,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,!!I.namekDodoria,!!I.namekZarbon,s.banner.text,s.banner.sub])}return out}"""
 INIT="""window.__q=[];window.requestAnimationFrame=f=>__q.push(f);window.t=performance.now();window.step=()=>{t+=1000/60;__q.splice(0).forEach(f=>f(t))};window.frame=n=>{for(let k=0;k<n;k++)step()};"""
@@ -48,7 +48,7 @@ def manual(p,x,y):
 def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
-  original,e=pagina(b,(760,390),2,True);base=original.evaluate(MATRIZ);assert not e;original.close();p,e=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_cambio_bills(diff);assert len(base)==len(rows)==120 and len(diff)==2,diff
+  original,e=pagina(b,(760,390),2,True);base=original.evaluate(MATRIZ);assert not e;original.close();p,e=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_traslados_posteriores(diff);assert len(base)==len(rows)==120 and len(diff)==2,diff
   torneo=next((a,v) for a,v in diff if a[:2]==['poder',1]);a,v=torneo
   assert a[2:7]==['dyspoB','poder','kame','KAME HOUSE','kamehouse'] and v[2:7]==['dyspoB','poder','poder','TORNEO DEL PODER',None] and a[7:-1]==v[7:-1] and v[-1]=='TORNEO DEL PODER · derrota al jefe y elige una mejora';diff.remove(torneo)
   ant,nue=diff[0];assert ant[:6]==['namek',2,'zarbon','namek','budokai','TORNEO DE ARTES MARCIALES'] and nue[:10]==['namek',2,'zarbon','namek','namek','NAMEK · ORILLA DEL LAGO',None,False,False,True];p.evaluate('window.entrar='+ENTRA);print(json.dumps({'sinCambios':117,'anterior':ant,'actual':nue,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True)

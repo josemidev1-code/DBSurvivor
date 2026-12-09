@@ -6399,7 +6399,9 @@ function isTheme(){return ['volcan','vegetasei','infierno'].includes(MAPK)?'lava
 
 // El mismo id también existe fuera del torneo. No cambies ET.piccoloB ni su atlas.
 function esMaJunior(m,id,etapa,infinito){return m==='budokai'&&id==='piccoloB'&&etapa===1&&!infinito}
-function nombreDeEtapa(m,id,etapa,infinito){return esMaJunior(m,id,etapa,infinito)?'MA JUNIOR':ET[id].n}
+// El pack de esta aparición es el Garlic Jr. pequeño; el catálogo global también se usa en otros contextos.
+function esGarlicMirador(m,id,etapa,infinito){return m==='lookout'&&id==='garlicB'&&etapa===1&&!infinito}
+function nombreDeEtapa(m,id,etapa,infinito){return esGarlicMirador(m,id,etapa,infinito)?'GARLIC JR.':esMaJunior(m,id,etapa,infinito)?'MA JUNIOR':ET[id].n}
 
 function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay=Math.round(P.y/T)*T;
 
@@ -6411,7 +6413,7 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const poderDyspo=window.RecintoDyspo.encuentro(S.map,id,S.bossIdx,S.endless);
   const billsVegeta=S.map==='bills'&&id==='vegetaSB'&&S.bossIdx===1&&!S.endless;
   const billsWhis=S.map==='bills'&&id==='whisB'&&S.bossIdx===5&&!S.endless;
-  const arena=(billsVegeta||billsWhis)?{map:'bills',name:MAPS.bills.name,[billsVegeta?'billsVegeta':'billsWhis']:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const arena=esGarlicMirador(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[3],miradorGarlic:true}:(billsVegeta||billsWhis)?{map:'bills',name:MAPS.bills.name,[billsVegeta?'billsVegeta':'billsWhis']:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -7801,7 +7803,7 @@ function hud(time){
   if(S.boss&&!S.boss.dead){const w=Math.min(300,HW-40)&~1,x=Math.round(HW/2-w/2),y=topY,f=S.boss.hp/S.boss.maxhp;
     if(HUDST.bossE!==S.boss){HUDST.bossE=S.boss;HUDST.boss=f}HUDST.boss=HUDST.boss>f?Math.max(f,HUDST.boss-0.004):f;
     hudPanel(x,y,w,25,'#dc2626','#1f0a14');
-    const nombre=ET[S.boss.type].n.toUpperCase(),lugar=S.isl?.tierraNappa?(w>=200?'TIERRA · YERMO':'YERMO'):(w>=272?'NAMEK · NAVE DE FREEZER':'NAMEK');
+    const nombre=S.isl?.miradorGarlic?'GARLIC JR.':ET[S.boss.type].n.toUpperCase(),lugar=S.isl?.tierraNappa?(w>=200?'TIERRA · YERMO':'YERMO'):(w>=272?'NAMEK · NAVE DE FREEZER':'NAMEK');
     const titulo=S.isl?.budokaiMaJunior?(entradaEnBarra?(w>=200?'MA JUNIOR · 23.º TENKAICHI':'MA JUNIOR · TORNEO'):'★ MA JUNIOR ★'):entradaEnBarra?nombre+' · '+lugar:'★ '+nombre+' ★';
     text(titulo,HW/2,y+4,'#fecaca',entradaEnBarra&&w<136?7:8);
     hudBar(x+6,y+14,w-12,6,f,'#ef4444','#fca5a5','#991b1b',HUDST.boss,20);topY=y+29}
