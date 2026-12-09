@@ -4368,16 +4368,16 @@ function fire(id,m,st,ps){
 
      attackRelease(W,aimAt(ts[0]));sfx('shot');break}
 
-   case 'beam':{const gokuKame=id==='kame'&&(S.hid==='goku'||(S.hid==='goten'&&P.form===0)),t=nearest(ox,oy,st.len);
+   case 'beam':{const kameFrontal=id==='kame'&&(!!FO||S.hid==='goku'||(S.hid==='goten'&&P.form===0)),t=nearest(ox,oy,st.len);
      const guessed=aimAt(t),dx=t?t.x-P.x:0;
      // El origen visual puede quedar más adelantado que un rival a quemarropa.
-     const a=gokuKame&&t&&dx*Math.cos(guessed)<0?Math.atan2(t.y-6-(P.y-13),dx):guessed;shout(id,ev);
+     const a=kameFrontal&&t&&dx*Math.cos(guessed)<0?Math.atan2(t.y-6-(P.y-13),dx):guessed;shout(id,ev);
 
      const evm=ev?1.5:1;
 
      const ch=st.charge||0.25,dur=st.dur*(ev?1.3:1);
 
-     {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};
+     {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};if(kameFrontal)bm.kameFrontal=true;
      // Gohan SSJ2: sostiene primero un haz corto y estrecho; luego alcanza toda la línea.
      if(id==='fskame'&&S.hid==='gohan'&&P.form===2&&ANIM_SET.h.gohan[2].pack.includes('/038_'))bm.empuje038={len:bm.len,wid:bm.wid};
      if(id==='granolasnipe'&&S.hid==='granola'&&P.form===0&&t&&!t.crate){bm.lectura454={objetivo:t,tiempo:0,listo:false}}
@@ -5368,9 +5368,9 @@ function update(dt){
     if(b.t>=0){b.tick-=dt;if(b.tick<=0){b.tick=0.1;const ca=Math.cos(b.a),sa=Math.sin(b.a);
 
       for(const e of enemies){if(e.dead)continue;const ex=e.x-b.x,ey=e.y-6-b.y,along=ex*ca+ey*sa;
-        const gokuKame=b.hero&&b.mv==='kame'&&(S.hid==='goku'||(S.hid==='goten'&&P.form===0)),fromHero=(e.x-P.x)*ca+(e.y-6-(P.y-13))*sa;
+        const kameFrontal=b.hero&&b.mv==='kame'&&b.kameFrontal,fromHero=(e.x-P.x)*ca+(e.y-6-(P.y-13))*sa;
         // A quemarropa el tramo entre Goku y sus manos también está al frente, nunca a su espalda.
-        if(along>b.len||(along<0&&!(gokuKame&&fromHero>0)))continue;
+        if(along>b.len||(along<0&&!(kameFrontal&&fromHero>0)))continue;
 
         const perp=Math.abs(-ex*sa+ey*ca);if(perp<b.wid/2+e.r){const m=b.lectura454,bono=m?.listo&&!m.gastado&&m.objetivo===e;if(bono)m.gastado=true;hurt(e,b.dmg*(bono?1.2:1),ca*40,sa*40)}}}}}
 
