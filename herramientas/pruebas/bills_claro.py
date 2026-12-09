@@ -6,24 +6,27 @@ import json,os,subprocess,sys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2];SCRIPT='02 - Código del juego/script.js';BASE='928321fd68034965eff549e9daa8f53904f40ee4'
 def fila_previa_bills(nueva):
- # Al comprobar una huella histórica, deshacer solo el traslado del primer Vegeta ya comprobado.
- assert nueva[:3]==['bills',1,'vegetaSB']
+ # Solo se restauran las dos filas del director que cambiaron; nunca se ignoran diferencias residuales.
+ anteriores={('bills',1,'vegetaSB'):['kame','KAME HOUSE','kamehouse'],('bills',5,'whisB'):['kaio','PLANETA DE KAIO','kaiohouse']}
+ previa=anteriores[tuple(nueva[:3])]
  idx=nueva.index('PLANETA DE BILLS')-1;v=nueva[:]
  assert v[idx:idx+3]==['bills','PLANETA DE BILLS',None]
  sub='PLANETA DE BILLS · derrota al jefe y elige una mejora';assert v.count(sub)==1
- v[v.index(sub)]='KAME HOUSE · derrota al jefe y elige una mejora'
- v[idx:idx+3]=['kame','KAME HOUSE','kamehouse'];return v
-def quitar_cambio_bills(cambios):
+ v[v.index(sub)]=previa[1]+' · derrota al jefe y elige una mejora'
+ v[idx:idx+3]=previa;return v
+def quitar_cambio_bills(cambios,etapas=(1,5)):
  # Las matrices de los hitos antiguos no contenían la marca nueva. Comprobar todos sus demás campos.
- fila=next((x for x in cambios if x[0][:2]==['bills',1]),None)
- assert fila and fila_previa_bills(fila[1])==fila[0],fila
- cambios.remove(fila)
-def pagina(b,dims,anterior=False):
+ for etapa in etapas:
+  fila=next((x for x in cambios if x[0][:2]==['bills',etapa]),None)
+  assert fila and fila_previa_bills(fila[1])==fila[0],fila
+  cambios.remove(fila)
+def pagina(b,dims,anterior=False,sonda=None):
  p=b.new_page(viewport=dict(width=dims[0],height=dims[1]),device_scale_factor=2,has_touch=True,is_mobile=True)
  err=[];p.on('pageerror',lambda e:err.append(str(e)))
  p.add_init_script("""let sd=321;Math.random=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296};window.Q=[];window.requestAnimationFrame=f=>Q.push(f);window.t=1000;Object.defineProperty(performance,'now',{value:()=>t});window.framesN=n=>{for(let i=0;i<n;i++){t+=1000/60;Q.splice(0).forEach(f=>f(t))}}""")
- src=subprocess.check_output(['git','-C',str(ROOT),'show',BASE+':'+SCRIPT]).decode() if anterior else (ROOT/SCRIPT).read_text()
+ src=subprocess.check_output(['git','-C',str(ROOT),'show',(BASE if anterior is True else anterior)+':'+SCRIPT]).decode() if anterior else (ROOT/SCRIPT).read_text()
  src=src.replace('window.AS={auditKits','window.__cl={ctx,W:WORLD.bills,D:DECOR,h2,mojado:onWaterAt,cam,VW,VH};window.AS={auditKits')
+ if sonda:src=sonda(src)
  p.route('**/script.js*',lambda q:q.fulfill(status=200,content_type='application/javascript',body=src))
  p.goto((ROOT/'index.html').as_uri());p.wait_for_function('!!window.AS&&!!Q.length',polling=20)
  p.evaluate("document.querySelector('#start').click();document.querySelector('[data-k=play]').click();document.querySelector('[data-map=bills]').click()")
@@ -31,7 +34,7 @@ def pagina(b,dims,anterior=False):
  return p,err
 ENTRAR="""()=>{AS.start('goku','bills');AS.P.x=8;AS.P.y=16;AS.place(AS.P,5);const from=[AS.P.x,AS.P.y];AS.S.t=179.99;AS.S.spawnT=999;AS.tick(.08);return from}"""
 FIS="""()=>{const A=AS,{W,D,h2,mojado}=__cl;
- for(const [map,id,k,end,arena] of [['bills','vegetaSB',1,true,'kame'],['bills','vegetaSB',2,false,'budokai'],['paoz','vegetaSB',1,false,'kame'],['bills','whisB',1,false,'kame'],['bills','whisB',5,false,'kaio']]){A.start('goku',map);A.S.endless=end;A.S.bossIdx=k;A.spawnBoss(id,k===5);if(A.S.isl.billsVegeta||A.S.isl.map!==arena)throw Error('Excepción demasiado amplia')}
+ for(const [map,id,k,end,arena] of [['bills','vegetaSB',1,true,'kame'],['bills','vegetaSB',2,false,'budokai'],['paoz','vegetaSB',1,false,'kame'],['bills','whisB',1,false,'kame'],['bills','whisB',5,false,'bills']]){A.start('goku',map);A.S.endless=end;A.S.bossIdx=k;A.spawnBoss(id,k===5);if(A.S.isl.billsVegeta||A.S.isl.map!==arena)throw Error('Excepción demasiado amplia')}
  function seco(x,y,r){if(A.solid(x,y,r)||mojado(x,y))return false;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(mojado(x+r*Math.cos(a),y+r*Math.sin(a)))return false}return true}
  const sectores=new Set;for(let k=0;k<80;k++){entrar();let I=A.S.isl,B=A.S.boss;if(!seco(A.P.x,A.P.y,5)||!seco(B.x,B.y,B.r)||Math.hypot(B.x-I.x,B.y-I.y)>I.pistaRadio-B.r||Math.hypot(B.x-A.P.x,B.y-A.P.y)<B.r+5)throw Error('Aparición solapada o mojada '+k);sectores.add(Math.floor(((Math.atan2(B.y-A.P.y,B.x-A.P.x)+2*Math.PI)%(2*Math.PI))/(Math.PI/4)))}
  if(sectores.size!==8)throw Error('Direcciones de aparición incompletas');const origen=entrar(),I=A.S.isl,B=A.S.boss;A.P.need=1e7;A.P.iframe=1e4;
@@ -64,9 +67,9 @@ def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
   p,e=pagina(b,(760,390),True);antes=p.evaluate(MATRIZ);assert not e;p.close()
-  p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
+  p,e=pagina(b,(760,390));ahora=p.evaluate(MATRIZ);cambios=[(a,v) for a,v in zip(antes,ahora) if a!=v];quitar_cambio_bills(cambios,(5,));assert len(antes)==len(ahora)==120 and len(cambios)==1,cambios
   a,v=cambios[0];assert a[:3]==['bills',1,'vegetaSB'] and a[:6]==v[:6] and a[6:9]==['kame','KAME HOUSE','kamehouse'] and v[6:9]==['bills','PLANETA DE BILLS',None] and a[9:15]==v[9:15] and not a[15] and v[15] and a[-2]==v[-2]=='¡VEGETA!'
-  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'otros':119,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
+  p.evaluate("window.entrar="+ENTRAR);print(json.dumps({'identicos_a_928321fd':118,'quinto_Whis_acotado':True,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
   for w,h in [(760,390),(320,568)]:
    p,e=pagina(b,(w,h));p.evaluate("window.entrar="+ENTRAR);p.evaluate("entrar();framesN(12)");c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.58)
    # Joystick real; no recolocar ni inmovilizar a Vegeta para la foto.

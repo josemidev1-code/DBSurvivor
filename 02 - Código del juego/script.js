@@ -6327,7 +6327,7 @@ const WORLD={
 
 })();
 
-function onWaterAt(x,y){const W=WORLD[MAPK];if(S?.isl?.billsVegeta)return W.wet(CLARO_BILLS.x+Math.floor((x-S.isl.x)/T),CLARO_BILLS.y+Math.floor((y-S.isl.y)/T));if(S?.isl?.namekZarbon)return orillaZarbonMojada(x,y,S.isl);if(S&&S.isl)return !!S.isl.jardinMurasaki&&window.JardinMurasaki.mojado(x-S.isl.x,y-S.isl.y);return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
+function onWaterAt(x,y){const W=WORLD[MAPK];if(usaClaroBills(S?.isl))return W.wet(CLARO_BILLS.x+Math.floor((x-S.isl.x)/T),CLARO_BILLS.y+Math.floor((y-S.isl.y)/T));if(S?.isl?.namekZarbon)return orillaZarbonMojada(x,y,S.isl);if(S&&S.isl)return !!S.isl.jardinMurasaki&&window.JardinMurasaki.mojado(x-S.isl.x,y-S.isl.y);return !!(W&&W.wet&&W.wet(Math.floor(x/T),Math.floor(y/T)))}
 
 // ---------- boss island: each boss fight teleports you to a floating arena themed after the stage ----------
 
@@ -6337,6 +6337,7 @@ const ISLR=11;
 const LAGO_ZARBON={x:43,y:-69};
 // Centro de la zona despejada que ya existe al SO de la pirámide. Coordenadas en casillas del mapa original.
 const CLARO_BILLS={x:-3,y:-6};
+function usaClaroBills(I){return !!(I?.billsVegeta||I?.billsWhis)}
 function orillaZarbonMojada(x,y,I){return isWater(LAGO_ZARBON.x+Math.floor((x-I.x)/T),LAGO_ZARBON.y+Math.floor((y-I.y)/T))}
 function orillaZarbonSalida(e,a){
  const I=S.isl,d=e.r+5; // Margen para el primer paso del jefe en el mismo tick del director.
@@ -6375,7 +6376,7 @@ function islandDecor(tx,ty){const I=S.isl,ax=I.x/T,ay=I.y/T,mx=tx-ax,my=ty-ay,r=
    if(Math.abs(mx)===7&&Math.abs(my)===6)return DECOR.flag;
    return null
  }
- if(I.billsVegeta){const x=mx+CLARO_BILLS.x,y=my+CLARO_BILLS.y,w=WORLD.bills;return w.special(x,y)?null:w.decor(x,y,h2(x,y,3))}
+ if(usaClaroBills(I)){const x=mx+CLARO_BILLS.x,y=my+CLARO_BILLS.y,w=WORLD.bills;return w.special(x,y)?null:w.decor(x,y,h2(x,y,3))}
  if(I.namekZarbon){const x=mx+LAGO_ZARBON.x,y=my+LAGO_ZARBON.y;return isWater(x,y)?null:WORLD.namek.decor(x,y,h2(x,y,3))}
  if(r>ISLR)return null;if(mx===0&&my===-6)return DECOR[I.landmark];
 
@@ -6402,7 +6403,8 @@ function islandStart(id){if(S.isl)return;const ax=Math.round((P.x+48000)/T)*T,ay
   const tierraNappa=S.map==='tierra'&&id==='nappa'&&S.bossIdx===2&&!S.endless;
   const poderDyspo=window.RecintoDyspo.encuentro(S.map,id,S.bossIdx,S.endless);
   const billsVegeta=S.map==='bills'&&id==='vegetaSB'&&S.bossIdx===1&&!S.endless;
-  const arena=billsVegeta?{map:'bills',name:MAPS.bills.name,billsVegeta:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
+  const billsWhis=S.map==='bills'&&id==='whisB'&&S.bossIdx===5&&!S.endless;
+  const arena=(billsVegeta||billsWhis)?{map:'bills',name:MAPS.bills.name,[billsVegeta?'billsVegeta':'billsWhis']:true,pistaRadio:ISLR*T-5}:poderDyspo?{map:'poder',name:MAPS.poder.name,poderDyspo:true,pistaRadio:ISLR*T-5}:esMaJunior(S.map,id,S.bossIdx,S.endless)?{...BOSS_ARENAS[1],name:'23.º TENKAICHI BUDOKAI',budokaiMaJunior:true}:tierraNappa?{map:'tierra',name:MAPS.tierra.name,landmark:'spire',tierraNappa:true}:namekZarbon?{map:'namek',name:'NAMEK · ORILLA DEL LAGO',namekZarbon:true}:namekDodoria?{...BOSS_ARENAS[2],namekDodoria:true}:jardin&&jardin.encuentro(S.map,id,S.bossIdx,S.endless)?jardin.arena:BOSS_ARENAS[Math.max(0,S.bossIdx-1)%BOSS_ARENAS.length];S.isl={x:ax,y:ay,bx:P.x,by:P.y,end:0,from:MAPK,...arena};MAPK=arena.map;solidReset();S.ev=null;for(let i=0;i<14;i++)burst(P.x,P.y-8,1,['#ffffff','#bfe6ff','#ffd23f']);
 
   P.x=ax;P.y=ay+40;cam.x=P.x-VW/2;cam.y=P.y-VH/2;S.flash=0.6;enemies=enemies.filter(e=>e.boss);eshots.length=0;ebeams.length=0;projs.length=0;beams.length=0;bombs.length=0;P.cast=P.pend=P.combo=P.dash=P.swing=null;sfx('boom')}
 
@@ -6430,7 +6432,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
   const tx0=Math.floor(cx/T)-1,ty0=Math.floor(cy/T)-1,tx1=Math.floor((cx+VW)/T)+1,ty1=Math.floor((cy+VH)/T)+1,ax=I.x/T,ay=I.y/T;
 
-  const recorte=I.billsVegeta?CLARO_BILLS:I.namekZarbon?LAGO_ZARBON:null;
+  const recorte=usaClaroBills(I)?CLARO_BILLS:I.namekZarbon?LAGO_ZARBON:null;
   const inI=(tx,ty)=>Math.hypot(tx+0.5-ax,ty+0.5-ay)<=ISLR;
 
   for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const x=tx*T-cx,y=ty*T-cy;
@@ -6467,7 +6469,7 @@ function drawIsland(time){const I=S.isl,W=WORLD[MAPK],cx=Math.floor(cam.x),cy=Ma
 
   if(recorte){
     // Se oscurece solo el exterior del duelo. No convertir la costa en una pared ni añadir baldosas.
-    ctx.save();ctx.fillStyle=I.billsVegeta?'rgba(25,51,48,.48)':'rgba(25,51,48,.25)';ctx.beginPath();ctx.rect(-2,-2,VW+4,VH+4);ctx.arc(I.x-cx,I.y-cy,I.pistaRadio||ISLR*T-10,0,TAU,true);ctx.fill('evenodd');ctx.restore()
+    ctx.save();ctx.fillStyle=usaClaroBills(I)?'rgba(25,51,48,.48)':'rgba(25,51,48,.25)';ctx.beginPath();ctx.rect(-2,-2,VW+4,VH+4);ctx.arc(I.x-cx,I.y-cy,I.pistaRadio||ISLR*T-10,0,TAU,true);ctx.fill('evenodd');ctx.restore()
   }
   for(let ty=ty0-3;ty<=ty1+1;ty++)for(let tx=tx0-3;tx<=tx1+1;tx++){const d=islandDecor(tx,ty);if(d)drawLivingDecor(d,tx*T-cx-d.width/2+8,ty*T-cy-d.height/2+8,time)}}
 

@@ -34,7 +34,8 @@ def ensayo(b):
     pos=next(i for i,f in enumerate(antes) if f[:2]==['poder',1])
     assert antes[pos]==['poder',1,'dyspoB','poder','TORNEO DEL PODER',None,False,'TORNEO DEL PODER · derrota al jefe y elige una mejora']
     antes[pos]=['poder',1,'dyspoB','kame','KAME HOUSE','kamehouse',False,'KAME HOUSE · derrota al jefe y elige una mejora']
-    pos=next(i for i,f in enumerate(antes) if f[:2]==['bills',1]);antes[pos]=fila_previa_bills(antes[pos])
+    for etapa in (1,5):
+     pos=next(i for i,f in enumerate(antes) if f[:2]==['bills',etapa]);antes[pos]=fila_previa_bills(antes[pos])
     assert len(antes)==118 and hashlib.sha256(json.dumps(antes,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==REFERENCIA
     fila=next(r for r in rows if r[:2]==['namek',1])
     assert fila[2:7]==['dodoria','namek','NAMEK · NAVE DE FREEZER','fship',False] and 'KAME HOUSE' not in fila[7]
