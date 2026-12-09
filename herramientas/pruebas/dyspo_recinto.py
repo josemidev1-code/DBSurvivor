@@ -4,6 +4,8 @@ El director elige el jefe; solo se adelanta el reloj. El retorno con jefe a 1 PV
 from pathlib import Path
 import math,os,json,subprocess,sys
 from playwright.sync_api import sync_playwright
+if __package__:from .bills_claro import quitar_cambio_bills
+else:from bills_claro import quitar_cambio_bills
 ROOT=Path(__file__).resolve().parents[2]; SCRIPT='02 - Código del juego/script.js'; BASE='d69a78a50ae897e81f57b0c91cb099f84675db1c'
 MATRIZ="""()=>{let out=[];for(const m of AS.maps())for(let k=0;k<5;k++){AS.start('goku',m);const s=AS.S;s.t=[180,360,540,720,900][k]-.01;s.bossIdx=k;s.spawnT=999;AS.tick(.08);const I=s.isl,b=s.boss;out.push([m,k+1,b.type,b.ai,b.maxhp,I.from,I.map,I.name,I.landmark||null,!!I.jardinMurasaki,!!I.namekDodoria,!!I.tierraNappa,!!I.budokaiMaJunior,!!I.namekZarbon,!!I.poderDyspo,s.banner.text,s.banner.sub])}return out}"""
 INIT="""window.__q=[];window.requestAnimationFrame=f=>__q.push(f);window.t=performance.now();window.step=()=>{t+=1000/60;__q.splice(0).forEach(f=>f(t))};window.frame=n=>{for(let k=0;k<n;k++)step()};"""
@@ -44,8 +46,8 @@ LUMA="""()=>{let I=AS.S.isl,{ctx,view,cam}=__fot,dx=I.x-Math.floor(cam.x),dy=I.y
 def main():
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.getenv('BROWSER_BIN') or None,args=['--no-sandbox','--allow-file-access-from-files'])
-  original,e=pagina(b,(760,390),2,True);base=original.evaluate(MATRIZ);assert not e;original.close();p,e=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(base,rows) if a!=v];assert len(base)==len(rows)==120 and len(diff)==1,diff
-  ant,nue=diff[0];assert ant[:3]==['poder',1,'dyspoB'] and ant[6:9]==['kame','KAME HOUSE','kamehouse'] and nue[:6]==ant[:6] and nue[6:9]==['poder','TORNEO DEL PODER',None] and nue[14] and nue[15]==ant[15]=='¡DYSPO!';p.evaluate('window.entrar='+ENTRA);print(json.dumps({'sinCambios':119,'anterior':ant,'actual':nue,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
+  original,e=pagina(b,(760,390),2,True);base=original.evaluate(MATRIZ);assert not e;original.close();p,e=pagina(b,(760,390),2);rows=p.evaluate(MATRIZ);diff=[(a,v) for a,v in zip(base,rows) if a!=v];quitar_cambio_bills(diff);assert len(base)==len(rows)==120 and len(diff)==1,diff
+  ant,nue=diff[0];assert ant[:3]==['poder',1,'dyspoB'] and ant[6:9]==['kame','KAME HOUSE','kamehouse'] and nue[:6]==ant[:6] and nue[6:9]==['poder','TORNEO DEL PODER',None] and nue[14] and nue[15]==ant[15]=='¡DYSPO!';p.evaluate('window.entrar='+ENTRA);print(json.dumps({'sinCambios':118,'anterior':ant,'actual':nue,'prueba':p.evaluate(FIS)},ensure_ascii=False),flush=True);assert not e;p.close()
   for w,h in [(760,390),(320,568)]:
    p,e=pagina(b,(w,h),2);p.evaluate('window.entrar='+ENTRA);p.evaluate("let seed=2801;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};entrar();frame(15)");c=p.context.new_cdp_session(p);cx=int(w*.19);cy=int(h*.63)
    def touch(k,x=0,y=0):c.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':([] if k=='touchEnd' else [{'id':1,'x':x,'y':y}])})
