@@ -5112,6 +5112,16 @@ function optInfo(op){
 
   const cv=icon('capsulaDorada',32);return{cv,nm:'Bolsa de Zeni',lv:'+50 ZENI',ds:'Monedas de oro para la tienda de mejoras.',cls:''}}
 
+// En la elección de nivel no se debe tabular hasta los controles de la partida en pausa.
+$('#levelup').addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||state!=='levelup'||$('#luBuild').hidden)return;
+  const panel=e.currentTarget,items=[...panel.querySelectorAll('#ups button,#luReroll')].filter(b=>!b.hidden&&!b.disabled);
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){
+    e.preventDefault();(e.shiftKey?last:first).focus();
+  }
+});
 function openLevelUp(title,cambio){
 
   const box=$('#ups');box.innerHTML='';$('#luTitle').textContent=S.mastery?'¡FUSIÓN Y LEGADO DEL JEFE!':title||'¡Nivel '+P.lvl+'!';
