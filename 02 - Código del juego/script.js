@@ -3487,7 +3487,7 @@ const CARDS={
 
  zenkai:{name:'Poder Zenkai',ds:'+15% daño y velocidad si tienes poca vida'},
 
- aura_burst:{name:'Aura Destructora',ds:'Tu aura quema continuamente a los rivales pegados'},
+ aura_burst:{name:'Aura Destructora',ds:'Daña a enemigos cercanos por pulsos. No afecta a jefes.'},
 
 };
 
@@ -4064,6 +4064,13 @@ const need=l=>Math.floor(4+l*3.5+l*l*0.28);
 
 function addMove(id){if(!P.moves[id]){P.moves[id]={lv:1,t:0.4,evo:false};P.order.push(id)}else P.moves[id].lv++}
 
+const PASO_AURA=0.3;
+function potenciaAura(n,poder){return n*16*(1+0.12*poder)}
+function fichaPulsoAura(n,poder){
+  const num=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3});
+  const pulso=lv=>num(potenciaAura(lv,poder)*PASO_AURA);
+  return 'Daño base a enemigos cercanos: '+pulso(n)+' → '+pulso(n+1)+' por pulso ('+num(PASO_AURA)+' s).<br>No afecta a jefes.';
+}
 function stats(){
 
   const H=HEROES[S.hid],c=P.cards,f=P.form,M=S.meta;
@@ -4106,7 +4113,7 @@ function stats(){
 
     knockback:1+0.30*(c.knockback||0),
 
-    auraDmg:(c.aura_burst||0)*16*(1+0.12*(c.power||0))}}
+    auraDmg:potenciaAura(c.aura_burst||0,c.power||0)}}
 
 
 
@@ -5100,7 +5107,7 @@ function optInfo(op){
 
   if(op.t==='evo'){const W=MV[op.id],cv=sigIcon(op.id,32);return{cv,nm:W.evo,lv:'EVOLUCIÓN',ds:'Evoluciona '+W.name+': mucho más daño y tamaño.',cls:'evo'}}
 
-  if(op.t==='card'){const C=CARDS[op.id],lv=(P.cards[op.id]||0)+1,cv=icon(op.id,32);return{cv,nm:C.name,lv:(lv-1)+' → '+lv+' / 5',ds:C.ds+(sigOpen().some(id=>!P.dominio&&dominioFicha(id)?.[0]===op.id)&&lv===1?' · Cumple el requisito de dominio.':''),cls:''}}
+  if(op.t==='card'){const C=CARDS[op.id],lv=(P.cards[op.id]||0)+1,cv=icon(op.id,32);return{cv,nm:C.name,lv:(lv-1)+' → '+lv+' / 5',ds:(op.id==='aura_burst'?fichaPulsoAura(lv-1,P.cards.power||0):C.ds)+(sigOpen().some(id=>!P.dominio&&dominioFicha(id)?.[0]===op.id)&&lv===1?' · Cumple el requisito de dominio.':''),cls:''}}
 
   if(op.t==='sig'||op.t==='sigup'){const W=MV[op.id],cv=sigIcon(op.id,32),KD={beam:'Onda de energía gigante',big:'Esfera de energía que estalla',shot:'Ráfaga de bolas de ki',melee:'Golpes cuerpo a cuerpo',sword:'Corte en arco',nova:'Onda de choque',disc:'Disco cortante',bomb:'Esfera gigante celestial'};
 
@@ -5409,7 +5416,7 @@ function update(dt){
 
   const curSt=stats();
 
-  if(curSt.auraDmg>0&&state==='play'){P.auraTick=(P.auraTick||0)-dt;if(P.auraTick<=0){P.auraTick=0.3;near(P.x,P.y-8,30,e=>{if(!e.boss)hurt(e,curSt.auraDmg*0.3);parts.push({x:e.x+rnd(-4,4),y:e.y-8+rnd(-4,4),vx:0,vy:-10,t:0.2,c:'#f97316',s:2})})}}
+  if(curSt.auraDmg>0&&state==='play'){P.auraTick=(P.auraTick||0)-dt;if(P.auraTick<=0){P.auraTick=PASO_AURA;near(P.x,P.y-8,30,e=>{if(!e.boss)hurt(e,curSt.auraDmg*PASO_AURA);parts.push({x:e.x+rnd(-4,4),y:e.y-8+rnd(-4,4),vx:0,vy:-10,t:0.2,c:'#f97316',s:2})})}}
 
   if(P.relics?.bastongoku&&state==='play'){P.staffT=(P.staffT||3.5)-dt;if(P.staffT<=0){P.staffT=3.5;sfx('hit');cam.shake=Math.max(cam.shake,2.5);for(let a=0;a<TAU;a+=0.3)parts.push({x:P.x+Math.cos(a)*28,y:P.y-8+Math.sin(a)*28,vx:Math.cos(a)*70,vy:Math.sin(a)*70,t:0.3,c:'#dc2626',s:2.5});near(P.x,P.y-8,48,e=>{const dx=e.x-P.x,dy=e.y-P.y,dd=Math.hypot(dx,dy)||1;hurt(e,curSt.dmg*0.8,dx/dd*180,dy/dd*180)})}}
 
