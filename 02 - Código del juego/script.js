@@ -7782,7 +7782,9 @@ function hud(time){
   else{const rx=rewardX+5; text(hudCut('KO '+S.kills+'  Z '+S.zeni,Math.floor((rewardW-10)/6)),rx,rewardY+4,'#ffe0a6',6,'left');
     const ball=DBIMG[1];if(ball?.complete&&ball.naturalWidth)ctx.drawImage(ball,rx,rewardY+14,9,9);
     text(S.balls+'/7',rx+12,rewardY+16,'#fcbe6f',6,'left');
-    const map=S.isl?S.isl.name:MAPS[S.map].name,avail=Math.floor((rewardW-43)/6);if(avail>=5)text(hudCut(map.toUpperCase(),avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}
+    const map=(S.isl?S.isl.name:MAPS[S.map].name).toUpperCase(),avail=Math.floor((rewardW-43)/6);
+    if(avail>=5){const corto=compact&&map.length>avail&&(map==='PLANETA DE BILLS'?'BILLS':map==='PLANETA DE KAIO'?'KAIO':'');
+      text(corto||hudCut(map,avail),rewardX+rewardW-5,rewardY+16,'#b6cadd',6,'right')}}
   let topY=rewardY+rewardH+3;
   // Las llegadas específicas reutilizan la barra para no tapar el combate.
   const entradaEnBarra=!!(S.banner?.boss&&(S.isl?.namekDodoria||S.isl?.tierraNappa||S.isl?.budokaiMaJunior));
