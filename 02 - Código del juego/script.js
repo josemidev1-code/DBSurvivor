@@ -4302,9 +4302,9 @@ function explode(x,y,rad,dmg,cols,direccion){
 
   parts.push({ring:1,x,y,t:0.35,T:0.35,r:rad,c:cols[1]});if(!pfx)burst(x,y,18,cols);cam.shake=Math.max(cam.shake,3);sfx('boom')}
 
-function roce(v){if(P.iframe>0||state!=='play')return;P.hp-=v;P.hitT=Math.max(P.hitT,0.05);if(P.hp<=0){P.hp=0.5;hitPlayer(1)}}
+function roce(v,origen){if(P.iframe>0||state!=='play')return;P.hp-=v;P.hitT=Math.max(P.hitT,0.05);if(P.hp<=0){P.hp=0.5;hitPlayer(1,false,origen)}}
 
-function hitPlayer(d,big){
+function hitPlayer(d,big,origen){
 
   if(P.iframe>0||state!=='play')return;const st=stats();d=Math.max(1,d-st.armor);
 
@@ -4316,7 +4316,7 @@ function hitPlayer(d,big){
 
   if(P.hp<=0){if(S.revives>0){S.revives--;P.hp=stats().maxhp;P.iframe=2.5;S.flash=0.4;S.banner={t:2,text:'¡SEMILLA SENZU!',sub:'Vuelves a la carga'};fx(P.x,P.y-10,'green',24,0.6);for(const e of enemies)if(!e.boss&&Math.hypot(e.x-P.x,e.y-P.y)<90)hurt(e,9999);sfx('trans');return}
 
-    P.hp=0;P.dead=0.001;P.moving=false;P.cast=null;P.pend=null;state='dying';sfx('boom')}}
+    S.ultimoGolpe=origen&&origen===S.boss?nombreDeEtapa(S.map,origen.type,S.bossIdx,S.endless):ET[origen?.type]?.n||null;P.hp=0;P.dead=0.001;P.moving=false;P.cast=null;P.pend=null;state='dying';sfx('boom')}}
 
 
 
@@ -5208,13 +5208,13 @@ function rolAI(e,d,dx,dy,dt){const r=rolE(e),A=ROL_AJ;if(r==='jefe'||r==='kami')
 
   if(a){a.t-=dt;
 
-    if(a.f==='aviso'){if(a.t<=0){a.f='golpe';a.t=A.golpe;a.k=!a.k;if(d<A.alcance+e.r)hitPlayer(e.dmg,false)}return null}
+    if(a.f==='aviso'){if(a.t<=0){a.f='golpe';a.t=A.golpe;a.k=!a.k;if(d<A.alcance+e.r)hitPlayer(e.dmg,false,e)}return null}
 
     if(a.f==='golpe'){if(a.t<=0){if(--a.n>0){a.f='aviso';a.t=A.encadena}else{e.atk=null;e.atkCd=A.cdGolpe}}return null}
 
     if(a.f==='carga'){if(a.t<=0){a.f='embiste';a.t=A.cargaDur}return null}
 
-    if(!a.hit&&d<e.r+8){a.hit=1;hitPlayer(e.dmg,false)}
+    if(!a.hit&&d<e.r+8){a.hit=1;hitPlayer(e.dmg,false,e)}
 
     if(a.t<=0){e.atk=null;e.atkCd=A.cdCarga;return null}return[a.ux*A.cargaVel,a.uy*A.cargaVel]}
 
@@ -5309,11 +5309,11 @@ function update(dt){
 
         if(e.fuse<=0){e.dead=true;if(!ACC_CFG.photosens){fx(e.x,e.y-6,'fire',22,0.5);burst(e.x,e.y-6,12,['#ffd23f','#ff8a2a']);cam.shake=Math.max(cam.shake,3)}smoke(e.x,e.y-6,ACC_CFG.photosens?3:6);sfx('boom');
 
-          if(Math.hypot(P.x-e.x,P.y-e.y)<KAME_ENEMIGOS.RADIUS)hitPlayer(e.dmg,true);near(e.x,e.y,KAME_ENEMIGOS.RADIUS,o=>{if(o!==e&&!o.boss&&Math.hypot(o.x-e.x,o.y-e.y)<KAME_ENEMIGOS.RADIUS)hurt(o,40)})}}
+          if(Math.hypot(P.x-e.x,P.y-e.y)<KAME_ENEMIGOS.RADIUS)hitPlayer(e.dmg,true,e);near(e.x,e.y,KAME_ENEMIGOS.RADIUS,o=>{if(o!==e&&!o.boss&&Math.hypot(o.x-e.x,o.y-e.y)<KAME_ENEMIGOS.RADIUS)hurt(o,40)})}}
 
       continue}
 
-    if(!deTorneo&&d<e.r+6&&!HERMANOS_MURASAKI.es(e,S.isl)){if(e.boss)hitPlayer(e.dmg,true);else roce(e.dmg*ROL_AJ.roce*dt)}
+    if(!deTorneo&&d<e.r+6&&!HERMANOS_MURASAKI.es(e,S.isl)){if(e.boss)hitPlayer(e.dmg,true,e);else roce(e.dmg*ROL_AJ.roce*dt,e)}
 
     if(!e.boss&&d>far){const a=rnd(TAU),r=Math.hypot(VW,VH)/2+20;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r;solidPlace(e,e.r)}}
 
@@ -8868,6 +8868,8 @@ function endGame(won){
    +`<div class="endMast"><img src="${portrait(S.hid,P.form)}" alt=""><div><p><b>${HEROES[S.hid].name}</b> · ${HEROES[S.hid].forms[P.form]} · MAESTRÍA ${r1}${r1>r0?' <em>¡SUBE!</em>':''}</p><u><i style="width:${Math.round(mf*100)}%"></i></u><small>${r1>=30?'Maestría máxima':(mx-ma)+' / '+(mb-ma)+' para el rango '+(r1+1)}</small></div></div>`
    +`${S.unl&&S.diff+1<DIFF.length?`<p class="stat">¡Desbloqueada la dificultad <b>${DIFF[S.diff+1].n}</b> en ${MAPS[S.map].name}!</p>`:''}${S.diff?`<p class="stat">Dificultad ${DIFF[S.diff].n}: premios x${DIFF[S.diff].rw}</p>`:''}${r1>r0?`<p class="stat">¡${HEROES[S.hid].name} sube a <b>RANGO ${r1}</b>! +${mrw} tickets</p>`:''}${misReady()?`<p class="stat">Tienes <b>${misReady()}</b> misiones listas para cobrar en ENTRENAMIENTO</p>`:''}`
    +`<div class="endMoves">${tecs.map(([id,nm,lv])=>`<span><img src="${sigIcon(id,32).toDataURL()}" alt="">${nm}<b>NV ${lv}</b></span>`).join('')}</div>`;
+
+  if(!won&&S.ultimoGolpe){const nota=document.createElement('p');nota.className='stat';nota.textContent='Último golpe: '+S.ultimoGolpe;$('#endStats').prepend(nota)}
 
   const btns=$('#endBtns');btns.innerHTML='';
 
