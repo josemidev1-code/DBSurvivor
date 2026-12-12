@@ -3164,11 +3164,29 @@ function attackClip(pk,pose,variant=0,technique=null){
   return pk.Cast||pk.Idle;
 }
 // Reproducción de una pasada, ponderada por las duraciones elegidas en los sprites/Piskel.
+// P.anim cuenta nueve unidades por segundo a velocidad normal.
+// Paso se importa sin tot. También se usa para sincronizar las pisadas.
+function fasePaso(clip,anim){
+  const total=clip.tot||clip.du.reduce((a,b)=>a+b,0);
+  return attackFrame(clip,((anim/9*60)%total)/total);
+}
+function suavizarAltura(actual,meta,dt){
+  return actual+(meta-actual)*(1-Math.pow(0.75,60*dt));
+}
 function attackFrame(A,progress){
-  const du=A.du||A.R.map(()=>1),total=du.reduce((n,d)=>n+d,0);
+  const du=A.du||A.R.map(()=>1),total=A.tot||du.reduce((n,d)=>n+d,0);
   let t=clamp(progress,0,1)*total;
   for(let i=0;i<du.length;i++){t-=du[i];if(t<0)return i}
-  return A.R.length-1;
+  return du.length-1;
+}
+// En una técnica de proyectil el último cuadro corresponde al disparo.
+// Las poses intermedias se reparten por duración durante la preparación.
+function cuadroCarga(A,progreso){
+  const ultimo=A.du.length-1;
+  if(ultimo<=1)return 0;
+  const total=A.tot||A.du.reduce((a,b)=>a+b,0);
+  const carga=total-A.du[ultimo];
+  return Math.min(ultimo-1,attackFrame(A,clamp(progreso,0,1)*carga/total));
 }
 function attackRelease(W,a,duration=0.24){
   P.atkPose=attackPose(W);P.atkId=Object.keys(MV).find(id=>MV[id]===W)||null;P.atkV=0;P.atkT=P.atkD=duration;P.atkA=a;
@@ -3280,7 +3298,7 @@ function fireSig(W,st,dmg,ps){
 
     if(far&&W.tp){for(let i=0;i<10;i++)parts.push({x:P.x+rnd(-6,6),y:P.y-rnd(0,30),vx:rnd(-24,24),vy:-rnd(10,34),t:0.35,c:W.col[0],s:2});P.x=tx;P.y=ty;solidPlace(P,5,1)}
 
-    else if(far)P.dash={x:tx,y:ty,t:0.12,c:W.col[0]};
+    else if(far)P.dash={x:tx,y:ty,t:0.12,duration:0.12,c:W.col[0]};
 
     P.combo={id:Object.keys(MV).find(id=>MV[id]===W),v:(P.comboSerial=(P.comboSerial||0)+1)-1,n:st.hits,i:0,t:0.08,d,dmg,rad:st.rad*ps.area,kb:st.kb,col:W.col,kick:W.pose==='kick',dragon:W.dragon};
     // Protección del combo (provisional, 27 nov.): como mucho la mitad de la recarga real y sin renovarla si aún queda.
@@ -3291,7 +3309,7 @@ function fireSig(W,st,dmg,ps){
 
   if(W.kind==='sword'){let dd=Math.hypot(t.x-P.x,t.y-P.y);const rad=st.rad*ps.area;
 
-    if(dd>rad*0.8){const a0=Math.atan2(t.y-P.y,t.x-P.x),k=(dd-rad*0.6)/dd;P.dash={x:P.x+(t.x-P.x)*k,y:P.y+(t.y-P.y)*k,t:0.1,c:W.col[0]}}
+    if(dd>rad*0.8){const a0=Math.atan2(t.y-P.y,t.x-P.x),k=(dd-rad*0.6)/dd;P.dash={x:P.x+(t.x-P.x)*k,y:P.y+(t.y-P.y)*k,t:0.1,duration:0.1,c:W.col[0]}}
 
     P.swing={id:Object.keys(MV).find(id=>MV[id]===W),t:0.12,tg:t,rad,arc:st.arc,dmg,col:W.col};attackRelease(W,Math.atan2(t.y-P.y,t.x-P.x),0.37);return}
 
@@ -4310,13 +4328,13 @@ function explode(x,y,rad,dmg,cols,direccion){
 
   parts.push({ring:1,x,y,t:0.35,T:0.35,r:rad,c:cols[1]});if(!pfx)burst(x,y,18,cols);cam.shake=Math.max(cam.shake,3);sfx('boom')}
 
-function roce(v,origen){if(P.iframe>0||state!=='play')return;P.hp-=v;P.hitT=Math.max(P.hitT,0.05);if(P.hp<=0){P.hp=0.5;hitPlayer(1,false,origen)}}
+function roce(v,origen){if(P.iframe>0||state!=='play')return;P.hp-=v;if(!(P.hitT>=0.05))P.hitT=P.hitDuration=0.05;if(P.hp<=0){P.hp=0.5;hitPlayer(1,false,origen)}}
 
 function hitPlayer(d,big,origen){
 
   if(P.iframe>0||state!=='play')return;const st=stats();d=Math.max(1,d-st.armor);
 
-  P.hp-=d;P.iframe=big?1.0:0.6;P.hitT=0.2;cam.shake=Math.max(cam.shake,3);sfx('hurt');
+  P.hp-=d;P.iframe=big?1.0:0.6;P.hitT=P.hitDuration=0.2;cam.shake=Math.max(cam.shake,3);sfx('hurt');
 
   // al recibir un golpe, los enemigos pegados salen despedidos y dejan un hueco para escapar
 
@@ -5253,6 +5271,7 @@ function update(dt){
 
   const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
 
+  if(!P.moving&&ml>0.05){P.anim=0;P.lastSt=-1}
   P.moving=ml>0.05;P.mvx=mx;P.mvy=my;if(!P.moving&&P.atkT>0&&P.atkFace)P.face=P.atkFace;else{P.atkFace=0;if(mx<-0.1)P.face=-1;else if(mx>0.1)P.face=1}
 
   if(P.cast){P.cast.t-=dt;if(P.cast.t<=0)P.cast=null}
@@ -5261,9 +5280,13 @@ function update(dt){
 
   if(P.moving){if(Math.abs(mx)>Math.abs(my)*1.1)P.dir='side';else P.dir=my<0?'up':'down'}
 
-  solidMove(P,mx*ps.spd*dt*slow,my*ps.spd*dt*slow,5);islandTick();solidResolve(P,5);crateTick(dt);if(P.moving)P.anim+=dt*9;
+  solidMove(P,mx*ps.spd*dt*slow,my*ps.spd*dt*slow,5);islandTick();solidResolve(P,5);crateTick(dt);if(P.moving)P.anim+=dt*9*slow*Math.min(1,ml);
+  // Solo avanza con la simulación. A 60 Hz conserva el suavizado original.
+  const conPasos=window.ANDAR_FRAMES?.[S.hid+'/'+P.form]?.du.length>1;
+  const vuelo=P.moving&&!conPasos&&!P.cast&&!P.pend&&!P.dash&&!(P.hitT>0||P.atkT>0);
+  P.hov=suavizarAltura(P.hov||0,vuelo?3+Math.sin(S.t*6):0,dt);
 
-  {const st=(P.anim*1.2|0)%WALK_N;if(P.moving&&window.ANDAR_FRAMES?.[S.hid+'/'+P.form]&&!P.cast&&!P.dash&&st!==P.lastSt&&(st===2||st===6))for(let i=0;i<3;i++)parts.push({x:P.x+rnd(-5,5),y:P.y-rnd(0,2),vx:-(P.face||1)*rnd(6,22)+rnd(-8,8),vy:-rnd(4,16),t:0.28,c:i?'#e6dcc2':'#c8b896',s:1});P.lastSt=st}
+  {const pasos=window.ANDAR_FRAMES?.[S.hid+'/'+P.form],st=pasos?fasePaso(pasos,P.anim):0;if(P.moving&&window.ANDAR_FRAMES?.[S.hid+'/'+P.form]&&!P.cast&&!P.dash&&st!==P.lastSt&&(st===2||st===6))for(let i=0;i<3;i++)parts.push({x:P.x+rnd(-5,5),y:P.y-rnd(0,2),vx:-(P.face||1)*rnd(6,22)+rnd(-8,8),vy:-rnd(4,16),t:0.28,c:i?'#e6dcc2':'#c8b896',s:1});P.lastSt=st}
 
   P.iframe-=dt;P.hitT-=dt;P.atkT=(P.atkT||0)-dt;if(P.mcd)for(let i=0;i<3;i++)P.mcd[i]-=dt;if(P.shout&&(P.shout.t-=dt)<=0)P.shout=null;
 
@@ -5565,7 +5588,7 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
   const mando=e.brazo23?BRAZO_MAJUNIOR.pose(e):e.frenteYermo?NAPPA_YERMO.pose(e):e.ondaNamek?DODORIA_NAMEK.pose(e):e.hermanos&&HERMANOS_MURASAKI.gesto(e);
   if(mando&&(e.brazo23?.agarre||!(e.flash>0))&&o[mando[0]]){A=o[mando[0]];i=Math.min(mando[1],A.R.length-1)}
   else if(posePublicada){A=posePublicada[0];i=posePublicada[1]}
-  else if(e.powT>0&&o.Pow){A=o.Pow;i=(e.anim*1.4|0)%A.R.length}
+  else if(e.powT>0&&o.Pow){A=o.Pow;i=scFrame(A,t)}
 
   else if(eb){A=o.Beam||o.Cast;i=eb.t<0?0:Math.min(1,A.R.length-1)}
 
@@ -5576,12 +5599,12 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
     }else if(phase==='golpe'){
       A=varAnim(o,attack.k&&o.Kick?'Kick':'Attack',variant)||o.Attack;
       const progress=clamp(1-attack.t/ROL_AJ.golpe,0,1);
-      i=Math.min(A.R.length-1,Math.floor(progress*A.R.length));
+      i=attackFrame(A,progress);
     }else if(phase==='carga'){A=o.Pow||o.Attack;i=0}
     else{A=o.Dash||o.Walk||o.Attack;i=scFrame(A,t)}
   }
 
-  else if(e.flash>0&&o.Hurt){A=o.Hurt;i=1}
+  else if(e.flash>0&&o.Hurt){A=o.Hurt;i=attackFrame(A,1-e.flash/0.08)}
 
   else if(e.boss&&d<e.r+18&&o.Attack){A=o.Attack;i=scFrame(A,t)}
 
@@ -5589,9 +5612,11 @@ function drawPkEnemy(e,x,y){if(e.duelo&&DUELOS_TORNEO.draw(ctx,e,x,y))return;con
 
   else if(A.R.length>1)i=scFrame(A,t);else bob=Math.round(Math.sin(t*6+e.x*0.07)*1);
 
-  const EC=T.hero?walkCfg(T.hero[0],T.hero[1]):{},EB=o[(EC.base||[])[0]]||o.Idle,WQ=A===o.Walk&&o.Idle?(o.Paso&&o.Paso.R.length>1?(left?o.Paso.L:o.Paso.R):(left?o.Walk.L:o.Walk.R)):null,im=WQ?WQ[Math.abs((e.anim*1.2+e.x*0.05)|0)%WQ.length]:(left?A.L:A.R)[i]||A.R[0],z=e.boss?0.62:(T.z||0.5),w=im.width*z,hh=im.height*z;e.dh=hh;if(guion)KAME_ENEMIGOS.guide(ctx,e,x,y,e.choreo?.key==='fintaCui'&&e.choreo.t<.62?{w:VW,h:VH,hud:SC*DPR>2?.5:1,p:P,rivales:enemies}:null);ctx.drawImage(im,Math.round(x-w/2),Math.round(y-hh+bob),w,hh);
+  // La posición horizontal no debe acelerar ni invertir el ciclo.
+  const paso=A===o.Walk&&o.Paso?.R.length>1?o.Paso:null,
+    im=paso?(left?paso.L:paso.R)[scFrame(paso,t)]:(left?A.L:A.R)[i]||A.R[0],z=e.boss?0.62:(T.z||0.5),w=im.width*z,hh=im.height*z;e.dh=hh;if(guion)KAME_ENEMIGOS.guide(ctx,e,x,y,e.choreo?.key==='fintaCui'&&e.choreo.t<.62?{w:VW,h:VH,hud:SC*DPR>2?.5:1,p:P,rivales:enemies}:null);ctx.drawImage(im,Math.round(x-w/2),Math.round(y-hh+bob),w,hh);
 
-  if(e.flash>0&&!e.brazo23?.agarre&&!ACC_CFG.photosens){ctx.globalAlpha=0.55;const wi=e.spr.pkw||(e.spr.pkw={});const key=A===o.Hurt?'h'+left:'x';if(!wi[key])wi[key]=tintC(im,'#ffffff');ctx.drawImage(wi[key],Math.round(x-w/2),Math.round(y-hh+bob),w,hh);ctx.globalAlpha=1}
+  if(e.flash>0&&!e.brazo23?.agarre&&!ACC_CFG.photosens){ctx.globalAlpha=0.55;const wi=e.spr.pkw||(e.spr.pkw=new WeakMap());if(!wi.has(im))wi.set(im,tintC(im,'#ffffff'));ctx.drawImage(wi.get(im),Math.round(x-w/2),Math.round(y-hh+bob),w,hh);ctx.globalAlpha=1}
 
   // aviso de ataque: «!» parpadeando sobre la cabeza y, al cargar una embestida, la línea por donde va a pasar
 
@@ -7479,14 +7504,14 @@ function render(time){
         pose=P.atkPose||(P.atkK===2?'kick':P.atkK?'cast':'atk'),
         atk=!P.cast&&!(P.hitT>0)&&ak&&attackClip(pk,pose,P.atkV,P.atkId),
         A=P.dead?(pk.Faint||pk.Hurt):P.hitT>0?pk.Hurt:pd?attackClip(pk,pd.pose,0,pd.id):P.cast?attackClip(pk,P.cast.pose||'beam',0,P.cast.id):P.dash?(pk.Dash||pk.Walk):atk||((pw&&pk.Pow)?pk.Pow:P.moving?pk.Walk:pk.Idle),
-        i=P.dead?Math.min(A.R.length-1,Math.floor(P.dead*3)):P.hitT>0?Math.min(1,A.R.length-1):pd?attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5)):P.cast?(chg?0:A.R.length-1):P.dash?scFrame(A,time):atk?(['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):scFrame(A,time),
+        i=P.dead?attackFrame(A,P.dead/1.8):P.hitT>0?attackFrame(A,1-P.hitT/(P.hitDuration||0.2)):pd?(['cast','beam','up'].includes(pd.pose)?cuadroCarga(A,1-pd.t/pd.T):attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5))):P.cast?(chg?(bm?cuadroCarga(A,1+bm.t/bm.T):0):A.R.length-1):P.dash?attackFrame(A,1-P.dash.t/P.dash.duration):atk?(['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):scFrame(A,S.t),
         im=(left?A.L:A.R)[Math.max(0,Math.min(A.R.length-1,i|0))],fly=P.moving&&!P.cast&&!(P.hitT>0)&&A===pk.Walk,
 
         // vuelo bajo al moverse: la pose de impulso se despega 3 px de la sombra y flota (0, 1, 2, 1 px) a 8 pasos por segundo;
 
         // sube y baja poco a poco al arrancar y al pararse, y la sombra se queda en el suelo
 
-        A0=pk.Idle,bob=-Math.round(P.hov=(P.hov||0)+((fly&&!pk.Paso?3+Math.sin(time*6):0)-(P.hov||0))*0.25),
+        A0=pk.Idle,bob=-Math.round(P.hov||0),
 
         // al apuntar arriba o abajo gira solo el tronco desde la cintura (hasta 40°) y las piernas siguen en el suelo;
 
@@ -7502,7 +7527,8 @@ function render(time){
 
         WC=walkCfg(S.hid,P.form),BA=pk[(WC.base||[])[0]]||A0,BI=Math.min((WC.base||[])[1]||0,BA.R.length-1),
 
-        WK=P.moving&&!P.dead&&!(P.hitT>0)?(pk.Paso&&pk.Paso.R.length>1?(left?pk.Paso.L:pk.Paso.R):(left?pk.Walk.L:pk.Walk.R)):null,wf=WK?WK[(P.anim*1.2|0)%WK.length]:null,
+        WK=fly&&pk.Paso?.R.length>1?pk.Paso:pk.Walk,
+        wf=fly?(left?WK.L:WK.R)[fasePaso(WK,P.anim)]:null,
 
         shootW=false,
 
@@ -7511,7 +7537,7 @@ function render(time){
         lx=Math.round(x-LC.width/2),ly=Math.round(y-LC.height+1+bob),piv=LS?ly+LS.hip:0,
 
         vuelo027=fly&&S.hid==='freezer'&&P.form===3&&!P.dash&&!P.pend&&!P.combo&&!P.swing&&!(P.atkT>0)&&ANIM_SET.h.freezer[3].pack.includes('/027_'),
-        ri=vuelo027?(left?A0.L:A0.R)[scFrame(A0,time)]:fly?wf:SP?rotSpr(SP.up,tl):im,
+        ri=vuelo027?(left?A0.L:A0.R)[scFrame(A0,S.t)]:fly?wf:SP?rotSpr(SP.up,tl):im,
 
         ofs=SP?SP.cx-im.width/2:0,ca=Math.cos(Math.round(tl/ROT_PASO)*ROT_PASO),sa=Math.sin(Math.round(tl/ROT_PASO)*ROT_PASO),hx=SP?lx+LS.cx:x,
 

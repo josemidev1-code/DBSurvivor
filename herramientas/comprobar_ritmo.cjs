@@ -1,0 +1,56 @@
+// node herramientas/comprobar_ritmo.cjs [--detalle]
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const leer=n=>fs.readFileSync(path.join(__dirname,'../02 - Código del juego',n),'utf8');
+const src=leer('script.js');
+const c=vm.createContext({window:{},SPRITES_DATA:[],clamp:(x,a,b)=>Math.max(a,Math.min(x,b))});
+function tramo(a,b){
+ const i=src.indexOf(a),j=src.indexOf(b,i);
+ assert(i>=0&&j>i,a);
+ vm.runInContext(src.slice(i,j),c);
+}
+vm.runInContext(leer('animaciones_juego.js')+';var ANIM_SET=window.ANIM_SET;',c);
+const originales=Object.values(c.ANIM_SET.h).flatMap(Object.values);
+tramo('const HAIR=[','function heroPal');
+tramo('const MV={','function sigList(');
+tramo('const SCPACK=','// v13:');
+tramo('// hand-picked animations','// big face of a form');
+tramo('function spriteHero(','\n');
+tramo('function attackPose(','function attackRelease(');
+tramo('function varAnim(','\n');
+const kits=c.auditKits(),{MV,SCPACK}=vm.runInContext('({MV,SCPACK})',c);
+let formas=0,propias=0,total=0,sin=0;
+for(const {id,tecnicas} of kits)for(const [f,key] of Object.entries(SCPACK.h[id])){
+ const pk=SCPACK.s[key];let n=0;formas++;
+ for(const {id:k} of tecnicas){
+  assert(MV[k],k);
+  const clip=c.attackClip(pk,c.attackPose(MV[k]),0,k);
+  assert(clip,id+'/'+f+'/'+k);total++;
+  const nombre=Object.keys(pk).find(a=>pk[a]===clip);
+  if(nombre==='Tecnica_'+k){propias++;n++}
+  if(process.argv.includes('--detalle'))console.log([id,f,k,nombre,clip[2].length].join('\t'));
+ }
+ if(!n)sin++;
+}
+console.log({jugables:kits.length,formas,total,propias,genericas:total-propias,sin});
+let revisadas=0;
+for(const {anims} of originales){
+ revisadas++;
+ for(const a of Object.values(anims)){
+  const total=a.du.reduce((x,y)=>x+y,0);let t=0;
+  a.du.forEach((d,i)=>{
+   assert.equal(c.attackFrame(a,(t+d/2)/total),i);
+   assert.equal(c.fasePaso(a,(t+d/2)*9/60),i);t+=d;
+  });
+  assert.equal(c.attackFrame(a,1),a.du.length-1);
+ }
+}
+for(const hz of [30,60,120,144]){
+ let h=0;for(let i=0;i<hz/6;i++)h=c.suavizarAltura(h,3,1/hz);
+ assert(Math.abs(h-3*(1-.75**10))<1e-8);
+ assert.equal(c.suavizarAltura(h,0,0),h);
+}
+console.log(revisadas,'formas comprobadas. Altura coherente a 30, 60, 120 y 144 Hz.');
+const carga={du:[1,3,2,6]};
+assert.deepEqual([0,.2,.6,.8,1].map(t=>c.cuadroCarga(carga,t)),[0,1,1,2,2]);
+assert.equal(c.cuadroCarga({du:[5,5]},1),0);
+assert.equal(c.cuadroCarga({du:[5]},1),0);

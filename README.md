@@ -36,7 +36,9 @@ Cada carpeta principal tiene un `LEEME.md` que explica qué hay dentro.
 | `01 - Guía y documentación/TAREAS_CODEX.md` | Prioridades para la siguiente IA |
 | `herramientas/GUIA_ANIMACIONES.md` | Cómo elegir y revisar animaciones |
 
-## Cómo está ahora (05/11/2026)
+## Cómo está ahora (12/12/2026)
+
+El reproductor usa los tiempos de los sprites al desplazarse y recibir daño. En los proyectiles con varias poses de carga reserva la última para el lanzamiento. Para consultar las poses por forma y técnica, ejecuta `node herramientas/comprobar_ritmo.cjs --detalle`.
 
 - **29 nov. (rama `codex/auditoria-spritefusion`, integrada en `main`):** auditoría de producción de animaciones desde la Dex, con 374 acciones sin asignar o quietas, revisión manual y presupuesto de 765 créditos de Sprite Fusion sin consumir. Ver `03 - Dex/produccion.html` y `01 - Guía y documentación/PLAN_ANIMACIONES_SPRITEFUSION.md`. No se tocó el motor ni los sprites.
 
@@ -82,6 +84,8 @@ Cada carpeta principal tiene un `LEEME.md` que explica qué hay dentro.
   `01 - Guía y documentación/00 - EMPIEZA AQUÍ - RELEVO CLAUDE.md`.
 
 ## Lo que falta (en este orden)
+
+- Revisar en partida los tiempos y completar las poses específicas de cada técnica.
 
 **Pendiente pedido por Josemi (2 nov., 20:33):**
 1. **Ataques personalizados para cada personaje**: hoy los nuevos usan las técnicas comunes de su familia (`FAMILIAS` en `herramientas/meter.py`); cada uno debe tener las suyas.

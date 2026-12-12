@@ -4678,3 +4678,20 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Programar el HUD B junto con las 4 ranuras; antes, propuesta de jefes para los 12 huecos con élite y opciones de música. Empezar por Goku: solo él desbloqueado al principio y revisar sus animaciones.
+
+## 2026-12-12 — Codex (sesión de reproducción)
+
+### Lo que pidió el usuario
+- Retomar la rama con muchos cambios y mejorar las animaciones de todo el plantel con GPT-6.3 Astra.
+
+### Lo que hice
+- Identifiqué codex/dbsurvivor-studio-pass, 51 commits por delante de main. Revisé el control de tiempos compartido.
+- Josemi precisó que busca poses nuevas y técnicas reconocibles de la serie en todos los personajes.
+- Ajusté el reloj de movimiento, la reacción a impactos, el destello según la imagen y la preparación de proyectiles. Añadí comprobar_ritmo.cjs con informe por técnica.
+- Se comprobaron los tiempos de 313 formas de origen y las asignaciones de 118 jugables (226 formas). Pasaron personajes, enemigos, coreografías y animaciones de ataque.
+
+### A medias / problemas
+- Sin dibujos ni técnicas nuevas. Chrome se cerró al arrancar en el entorno de pruebas. Falta revisión visual.
+
+### Siguiente paso recomendado
+- Revisar las poses con los sprites adjuntados por Josemi. Usar el informe --detalle para localizar las técnicas genéricas.
