@@ -48,6 +48,10 @@ Cada carpeta principal tiene un `LEEME.md` que explica qué hay dentro.
 
 ## Cómo está ahora (12/12/2026)
 
+Los 118 luchadores y sus 226 formas jugables usan el nuevo ritmo de vuelo, contacto, retirada y reacción al daño. Las diez formas del Goku principal cargan el Kamehameha desde la cadera. Hay 71 de 1.267 combinaciones de forma y técnica con animación específica. Las otras 1.196 usan animaciones compartidas por tipo de ataque.
+
+Los ensayos permiten ver [el Kamehameha de Goku](ensayos/Kamehameha.mp4), [diez ataques con PixelFX](ensayos/Tecnicas.mp4) y [los movimientos de todo el plantel](ensayos/Plantel.mp4). Son reproducciones aisladas de las poses y los efectos del juego. Los ensayos de la Dex que aparecen a continuación corresponden a la tanda anterior.
+
 Se han montado 32 secuencias de Goku, Vegeta, Gohan, Piccolo, Krilin, Trunks, Freezer y Cell en Piskel. En `03 - Dex/ensayos/Tecnicas.mp4` se ven cuatro ejemplos con PixelFX. El ensayo de Genkidama con el antebrazo articulado está fuera del juego.
 
 El reproductor usa los tiempos de los sprites al desplazarse y recibir daño. En los proyectiles con varias poses de carga reserva la última para el lanzamiento. Para consultar las poses por forma y técnica, ejecuta `node herramientas/comprobar_ritmo.cjs --detalle`.
@@ -97,7 +101,8 @@ El reproductor usa los tiempos de los sprites al desplazarse y recibir daño. En
 
 ## Lo que falta (en este orden)
 
-- Revisar en partida los tiempos y completar las poses específicas de cada técnica.
+- Revisar en partida el contacto de los golpes y el origen de los rayos a izquierda y derecha. Completar las técnicas de las 196 formas que aún usan solo secuencias comunes.
+- Revisar los 27 avisos de altura de vuelo y 10 de escala del catálogo completo con `python3 herramientas/medir_formas.py`. Algunas siluetas son horizontales o incluyen el aura.
 
 **Pendiente pedido por Josemi (2 nov., 20:33):**
 1. **Ataques personalizados para cada personaje**: hoy los nuevos usan las técnicas comunes de su familia (`FAMILIAS` en `herramientas/meter.py`); cada uno debe tener las suyas.

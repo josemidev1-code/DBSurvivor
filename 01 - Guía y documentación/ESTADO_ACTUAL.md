@@ -1,5 +1,7 @@
 # Estado actual — AnimeSurvivor
 
+**12 dic. 2026 — Plantel y Kamehameha.** Goku base usa el pack 044 y el retrato del 215. Las diez formas principales cargan desde atrás. El Makankosappo de Piccolo conserva sus poses y su efecto. Revisados también Vegeta de Yardrat, Glorio, Gohan del manga, Bardock alternativo SSJ, Goku Black alternativo, Whis y Ozaru. Las 226 formas jugables tienen mejoras comunes de ritmo y reacción. Se usan secuencias específicas en 71 de 1.267 combinaciones. Hay tres vídeos en `ensayos/`. Pasan 57 pruebas Python y 12 comprobaciones Node. Pendientes la revisión en partida y las secuencias específicas de las demás formas. Ver el desglose con `node herramientas/comprobar_ritmo.cjs --detalle`.
+
 **12 dic. 2026 — Poses con sprites adjuntos.** Revisadas 32 secuencias en 12 formas de ocho luchadores. Hay 46 combinaciones con secuencia propia de 1.267. En `03 - Dex/ensayos` están el vídeo de PixelFX y la propuesta del brazo de Goku (aún fuera del juego). El Goku redibujado se descartó porque era más delgado.
 
 **12 dic. 2026 — Montaje.** Disponible `herramientas/montaje_piskel.py` para ensayar secuencias PNG y Piskel con PixelFX. Uso en README. La exportación es independiente del juego.

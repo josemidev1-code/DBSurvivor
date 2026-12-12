@@ -4740,3 +4740,11 @@ ode --check.
 - Revisé la hoja de alertas de movimiento y tamaño con la guardia al lado. Reemplacé las caídas usadas para desplazarse de Whis, Ozaru, Bardock alternativo SSJ y Glorio. Revisé esas cuatro formas, Gohan del manga y Goku Black alternativo. Añadí 13 secuencias de técnica, comprobadas por reimportación de Piskel. Ajusté el zoom del brazo extendido de Bardock. Las poses de impulso conservan la silueta del vuelo.
 - Reduje el brillo de las cargas que ocultaban las manos y la frente en los nuevos ataques, manteniendo el efecto de Piccolo. Las propuestas de poses priorizan el mismo personaje y saga, piden una guardia reconocible y respetan la guardia elegida a mano cuando las selecciones coinciden.
 - Verifiqué la referencia de medición original de 171 formas (7a832c7b0) y la de 313 al comenzar (27849974f). Sustituí los recuentos antiguos por las listas de avisos revisados y añadí una prueba de los umbrales. Pasan 57 pruebas Python y 12 comprobaciones Node, entre ellas la validación de 7.303 fotogramas.
+- Dejé tres vídeos de prueba en `ensayos/` con las 226 formas jugables y dos comparativas de diez ataques cada una. La última empieza con Piccolo.
+
+### A medias / problemas
+- 71 de 1.267 combinaciones tienen secuencia específica. 196 formas solo utilizan los clips comunes. En el catálogo completo siguen 27 avisos de vuelo bajo y 10 de escala. Algunos se deben a la inclinación o al aura. No quedan restos separados en vuelo.
+- Los vídeos se renderizaron por separado con las funciones del juego. No pude lanzar Chrome para comprobar una partida en este entorno. Las pruebas para Edge en Windows no se ejecutaron.
+
+### Siguiente paso recomendado
+- Revisar los golpes en partida, sobre todo al cambiar de dirección. Continuar con los especiales de las formas restantes de Vegeta y las variantes de Goku. Tomar como referencia el gesto de carga, la mano de salida y la recuperación de Piccolo.
