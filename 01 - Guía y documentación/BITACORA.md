@@ -4734,3 +4734,5 @@ ode --check.
 
 ### Lo que hice
 - Consulté las fichas de Goku de Supersonic Warriors (The Spriters Resource) y la referencia de So Nano. Las imágenes del juego proceden del ZIP adjunto. Sustituí el pack 215 por el 044 para la animación completa de la forma base, conservando el retrato anterior. Revisé las diez formas de Goku y reimporté sus diez proyectos de Kamehameha. El pack 044 permite retraer las dos manos y lanzarlas juntas.
+- Ajusté el vuelo, los impactos del combo, el retroceso y la caída. El despegue, la estela y el aterrizaje siguen el reloj de simulación. La bola del Kamehameha aparece al recoger las manos y el destello de salida es menor. Se conserva la secuencia del Makankosappo.
+- Rendericé la carga y el lanzamiento de las diez formas del Goku principal y una prueba de guardia, vuelo, puño, patada, daño y aura con 226 formas jugables. Detecté polvo en el desplazamiento de Vegeta de Yardrat y un gesto de daño en su tercer puño.

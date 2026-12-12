@@ -30,7 +30,7 @@ Después: `python herramientas/montar_animaciones.py goku` y revisión visual. S
 | **Attack3** | 4 | 62x62 | [`goku_Attack3.piskel`](Attack3/goku_Attack3.piskel) | [`goku_Attack3.gif`](Attack3/goku_Attack3.gif) | [`goku_Attack3_sheet.png`](Attack3/goku_Attack3_sheet.png) |
 | **Beam** | 2 | 64x64 | [`goku_Beam.piskel`](Beam/goku_Beam.piskel) | [`goku_Beam.gif`](Beam/goku_Beam.gif) | [`goku_Beam_sheet.png`](Beam/goku_Beam_sheet.png) |
 | **Up** | 2 | 70x70 | [`goku_Up.piskel`](Up/goku_Up.piskel) | [`goku_Up.gif`](Up/goku_Up.gif) | [`goku_Up_sheet.png`](Up/goku_Up_sheet.png) |
-| **Dash** | 2 | 64x64 | [`goku_Dash.piskel`](Dash/goku_Dash.piskel) | [`goku_Dash.gif`](Dash/goku_Dash.gif) | [`goku_Dash_sheet.png`](Dash/goku_Dash_sheet.png) |
+| **Dash** | 1 | 62x62 | [`goku_Dash.piskel`](Dash/goku_Dash.piskel) | [`goku_Dash.gif`](Dash/goku_Dash.gif) | [`goku_Dash_sheet.png`](Dash/goku_Dash_sheet.png) |
 | **Tecnica_kame** | 7 | 64x64 | [`goku_Tecnica_kame.piskel`](Tecnica_kame/goku_Tecnica_kame.piskel) | [`goku_Tecnica_kame.gif`](Tecnica_kame/goku_Tecnica_kame.gif) | [`goku_Tecnica_kame_sheet.png`](Tecnica_kame/goku_Tecnica_kame_sheet.png) |
 | **Tecnica_genki** | 4 | 70x70 | [`goku_Tecnica_genki.piskel`](Tecnica_genki/goku_Tecnica_genki.piskel) | [`goku_Tecnica_genki.gif`](Tecnica_genki/goku_Tecnica_genki.gif) | [`goku_Tecnica_genki_sheet.png`](Tecnica_genki/goku_Tecnica_genki_sheet.png) |
 | **Tecnica_kiblast** | 3 | 66x66 | [`goku_Tecnica_kiblast.piskel`](Tecnica_kiblast/goku_Tecnica_kiblast.piskel) | [`goku_Tecnica_kiblast.gif`](Tecnica_kiblast/goku_Tecnica_kiblast.gif) | [`goku_Tecnica_kiblast_sheet.png`](Tecnica_kiblast/goku_Tecnica_kiblast_sheet.png) |

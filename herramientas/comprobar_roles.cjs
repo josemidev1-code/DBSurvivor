@@ -56,7 +56,7 @@ assert.equal(paso(en('sb'),20),null);assert.equal(paso(en('cell'),20),null);
   r.P.iframe=0.3;r.roce(5);assert.equal(r.P.hp,45,'el roce atraviesa la invulnerabilidad');
   r.P.iframe=0;r.roce(100);assert.equal(r.muerto,1,'el roce mortal no pasa por hitPlayer');}
 // El bucle de enemigos usa los tipos, el aturdimiento cancela su ataque y el contacto normal es roce
-for(const s of ['rolCancel(e);e.stun-=dt','const v=rolAI(e,d,dx,dy,dt)','roce(e.dmg*ROL_AJ.roce*dt)'])assert(src.includes(s),`script.js no contiene ${s}`);
+for(const s of ['rolCancel(e);e.stun-=dt','const v=rolAI(e,d,dx,dy,dt)','roce(e.dmg*ROL_AJ.roce*dt,e)'])assert(src.includes(s),`script.js no contiene ${s}`);
 // Tope de balas enemigas en pantalla (la lluvia de bolas era imposible de esquivar)
 assert(Number.isFinite(A.maxBalas)&&A.maxBalas>0,'falta ROL_AJ.maxBalas');
 assert(src.includes('eshots.length<ROL_AJ.maxBalas'),'los enemigos disparan sin tope de balas');

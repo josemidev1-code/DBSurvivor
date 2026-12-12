@@ -43,7 +43,10 @@ console.log('Combo: conserva variante y progreso entre impactos, aunque salte un
 // Un aura sin color en la paleta de auraFlames congela la pantalla al transformarse.
 const inicioAura=source.indexOf('function auraFlames'),paleta=source.slice(source.indexOf('const C={',inicioAura),source.indexOf('}[kind]',inicioAura));
 const coloresAura=new Set([...paleta.matchAll(/(\w+):\[/g)].map(m=>m[1]));
-const usadas=new Set([...source.matchAll(/\baura:\[([^\]]*)\]/g)].flatMap(m=>[...m[1].matchAll(/'(\w+)'/g)].map(c=>c[1])));
+// Limitar el análisis a las tablas de personajes. El modificador de área
+// también se llama aura, pero sus campos son etiquetas de mejoras.
+const personajes=source.slice(source.indexOf('const HDEF={'),source.indexOf('function heroPal'));
+const usadas=new Set([...personajes.matchAll(/\baura:\[([^\]]*)\]/g)].flatMap(m=>[...m[1].matchAll(/'(\w+)'/g)].map(c=>c[1])));
 assert(usadas.size>0,'No encuentro auras');
 for(const color of usadas)assert(coloresAura.has(color),`Aura sin color en auraFlames: ${color}`);
 console.log(`Auras: ${usadas.size} colores usados, todos en la paleta.`);

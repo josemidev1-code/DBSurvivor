@@ -23,7 +23,8 @@ class Plantillas(unittest.TestCase):
 
     def test_manuales_agrupa_por_pack(self):
         ids = [i for i, _ in pf.manuales()[GOKU]]
-        self.assertIn('goku/0', ids)
+        self.assertIn('gokuui/0', ids)
+        self.assertIn('goku/0', dict(pf.manuales()['07_Personajes_sin_saga_concreta/Goku/044_Goku']))
 
     @unittest.skipUnless(os.path.isdir(SPRITES), 'sin carpeta sprites/')
     def test_plantilla_otro_goku(self):

@@ -3203,8 +3203,56 @@ function puntoTecnica(clip,indice,lanzamiento){
   if(!puntos)return null;
   return puntos.length===clip.du.length?puntos[indice]:puntos[lanzamiento?puntos.length-1:0];
 }
+// En cada tira se mide la extensión real del brazo o la pierna.
+// Se ignoran el pelo y las partículas aisladas. Se calcula una vez por tira.
+function contactoClip(A,patada){
+  if(A.contacto!=null)return A.contacto;
+  let mejor=0,alcance=-1;
+  for(let i=1;i<A.R.length;i++){
+    const c=A.R[i],w=c.width,h=c.height,y0=Math.floor(h*(patada ? .24 : .28)),alto=Math.ceil(h*(patada ? .67 : .45));
+    const d=c.getContext('2d').getImageData(0,y0,w,alto).data;
+    for(let x=w-1;x>alcance;x--){
+      let pixels=0;
+      for(let y=0;y<alto;y++)if(d[(y*w+x)*4+3]>100&&++pixels>=2)break;
+      if(pixels>=2){alcance=x;mejor=i;break}
+    }
+  }
+  return A.contacto=mejor||Math.min(1,A.R.length-1);
+}
+function cuadroCombo(A,C,restante=C.aT){
+  const golpe=contactoClip(A,C.kick);
+  if(!C.i){
+    // Repartir el armado antes del primer impacto, sin adelantar el contacto.
+    const avance=1-C.t/(C.preparacion||C.t||1);
+    return Math.max(0,Math.min(golpe-1,Math.floor(avance*golpe)));
+  }
+  if(C.i===C.n){
+    // Los combos de un solo golpe pueden tener una recuperación larga.
+    const avance=1-restante/(C.salida||restante||1);
+    if(!(avance>.42))return golpe;
+    return Math.min(A.R.length-1,golpe+Math.floor((avance-.42)/.58*(A.R.length-golpe)));
+  }
+  if(C.t>C.step*.55)return golpe;
+  return golpe+1<A.R.length?golpe+1:0;
+}
+function retrocesoGolpe(restante,duracion){
+  if(!(restante>0&&duracion>=.1))return 0;
+  const f=clamp(1-restante/duracion,0,1);
+  // Retroceso rápido y recuperación amortiguada, solo en pantalla.
+  return Math.round(4*(f<.2?f*5:Math.pow((1-f)/.8,2)));
+}
+function alturaVuelo(t,velocidad){
+  // Impulso de salida, planeo y oscilación pequeña sobre la sombra.
+  const k=Math.min(1,t/.16);
+  return k*(3+velocidad+Math.sin(6*t)) + (t<.22?2*Math.sin(Math.PI*t/.22):0);
+}
+function escalaCargaKame(t,T){
+  // Primero se juntan las manos. El núcleo aparece al llegar a la cadera.
+  const f=clamp(1+t/T,0,1);
+  return .62*clamp((f-.28)/.18,0,1);
+}
 function attackRelease(W,a,duration=0.24){
-  P.atkPose=attackPose(W);P.atkId=Object.keys(MV).find(id=>MV[id]===W)||null;P.atkV=0;P.atkT=P.atkD=duration;P.atkA=a;
+  P.finCombo=null;P.atkPose=attackPose(W);P.atkId=Object.keys(MV).find(id=>MV[id]===W)||null;P.atkV=0;P.atkT=P.atkD=duration;P.atkA=a;
   P.atkK=P.atkPose==='kick'?2:P.atkPose==='atk'?0:1;
 }
 
@@ -3236,12 +3284,12 @@ function sigUpdate(dt,ps){
 
   if(P.combo&&!P.dash){const C=P.combo;
     if(!C.animStarted){
-      C.animStarted=true;P.atkId=C.id;P.atkPose=C.kick?'kick':'atk';
+      C.animStarted=true;P.finCombo=null;P.atkId=C.id;P.atkPose=C.kick?'kick':'atk';
       const pk=typeof scHero==='function'?scHero(S.hid,P.form):null,A=pk&&attackClip(pk,C.kick?'kick':'atk',C.v||0,C.id);
       const ticks=A?(A.du||A.R.map(()=>5)):null,total=ticks&&ticks.reduce((n,d)=>n+d,0);
       P.atkT=P.atkD=Math.max(C.n*0.09+0.1,total?total/60:0);
       // El primer impacto espera a que termine la preparación del clip; los siguientes respetan su duración.
-      if(total){C.t=Math.max(0.05,P.atkD*ticks[0]/total);C.step=Math.max(0.04,(P.atkD-C.t-0.04)/Math.max(1,C.n-1))}
+      if(total){C.preparacion=C.t=Math.max(0.05,P.atkD*ticks[0]/total);C.step=Math.max(0.04,(P.atkD-C.t-0.04)/Math.max(1,C.n-1))}
       P.atkK=C.kick?2:0;P.atkV=C.v||0;P.atkA=C.d>0?0:Math.PI;C.aD=P.atkD;C.aT=P.atkT=Math.max(0,P.atkD-dt);
     }else{// el combo manda en la animación: un disparo automático no le pisa la pose (lleva su propio reloj)
       C.aT-=dt;P.atkId=C.id;P.atkPose=C.kick?'kick':'atk';P.atkK=C.kick?2:0;P.atkV=C.v||0;P.atkA=C.d>0?0:Math.PI;P.atkD=C.aD;P.atkT=C.aT;
@@ -3259,7 +3307,7 @@ function sigUpdate(dt,ps){
 
       if(C.dragon&&last){fxRg.push({x:hx,y:hy-6,t:0,dur:0.5,rad:C.rad*1.6,col:C.col});cam.shake=Math.max(cam.shake||0,6)}
 
-      if(last)P.combo=null}}
+      if(last){C.salida=C.aT;P.finCombo=C;P.combo=null}}}
 
   if(P.swing&&!P.dash&&(P.swing.t-=dt)<=0){const G=P.swing,t=G.tg,a=Math.atan2(t.y-P.y,t.x-P.x);P.swing=null;
 
@@ -4349,7 +4397,7 @@ function hitPlayer(d,big,origen){
 
   if(P.iframe>0||state!=='play')return;const st=stats();d=Math.max(1,d-st.armor);
 
-  P.hp-=d;P.iframe=big?1.0:0.6;P.hitT=P.hitDuration=0.2;cam.shake=Math.max(cam.shake,3);sfx('hurt');
+  P.hp-=d;P.iframe=big?1.0:0.6;P.hitT=P.hitDuration=0.2;P.ladoGolpe=origen?.x<P.x?1:origen?.x>P.x?-1:-(P.face||1);cam.shake=Math.max(cam.shake,3);sfx('hurt');
 
   // al recibir un golpe, los enemigos pegados salen despedidos y dejan un hueco para escapar
 
@@ -4411,11 +4459,12 @@ function fire(id,m,st,ps){
      const ch=st.charge||0.25,dur=st.dur*(ev?1.3:1);
 
      {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};if(kameFrontal)bm.kameFrontal=true;
+     if(id==='kame'&&S.hid==='goku')bm.cargaCadera=true;
      // Gohan SSJ2: sostiene primero un haz corto y estrecho; luego alcanza toda la línea.
      if(id==='fskame'&&S.hid==='gohan'&&P.form===2&&ANIM_SET.h.gohan[2].pack.includes('/038_'))bm.empuje038={len:bm.len,wid:bm.wid};
      if(id==='granolasnipe'&&S.hid==='granola'&&P.form===0&&t&&!t.crate){bm.lectura454={objetivo:t,tiempo:0,listo:false}}
      // Kamehameha y sus variantes: carga, rayo e impacto de pixelfx (efectos_pixelfx.js); si no carga, el rayo de siempre
-     if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm)}beams.push(bm)}
+     if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm);if(bm.cargaCadera&&bm.pfx?.o)bm.pfx.o.palma038=true}beams.push(bm)}
 
      P.cast={a,t:ch+dur,pose:attackPose(W),id};sfx('charge');setTimeout(()=>sfx('beam'),ch*1000);break}
 
@@ -5301,15 +5350,16 @@ function update(dt){
 
   solidMove(P,mx*ps.spd*dt*slow,my*ps.spd*dt*slow,5);islandTick();solidResolve(P,5);crateTick(dt);if(P.moving)P.anim+=dt*9*slow*Math.min(1,ml);
   // Solo avanza con la simulación. A 60 Hz conserva el suavizado original.
-  const conPasos=window.ANDAR_FRAMES?.[S.hid+'/'+P.form]?.du.length>1;
+  const pasos=pasosCompatibles(S.hid,P.form),conPasos=pasos?.du.length>1;
   const vuelo=P.moving&&!conPasos&&!P.cast&&!P.pend&&!P.dash&&!(P.hitT>0||P.atkT>0);
-  P.hov=suavizarAltura(P.hov||0,vuelo?3+Math.sin(S.t*6):0,dt);
+  P.vueloT=vuelo?(P.vueloT||0)+dt:0;
+  P.hov=suavizarAltura(P.hov||0,vuelo?alturaVuelo(P.vueloT,Math.min(1,ml)):0,dt);
 
-  {const pasos=window.ANDAR_FRAMES?.[S.hid+'/'+P.form],st=pasos?fasePaso(pasos,P.anim):0;if(P.moving&&window.ANDAR_FRAMES?.[S.hid+'/'+P.form]&&!P.cast&&!P.dash&&st!==P.lastSt&&(st===2||st===6))for(let i=0;i<3;i++)parts.push({x:P.x+rnd(-5,5),y:P.y-rnd(0,2),vx:-(P.face||1)*rnd(6,22)+rnd(-8,8),vy:-rnd(4,16),t:0.28,c:i?'#e6dcc2':'#c8b896',s:1});P.lastSt=st}
+  {const st=pasos?fasePaso(pasos,P.anim):0;if(P.moving&&conPasos&&!P.cast&&!P.dash&&st!==P.lastSt&&(st===2||st===6))for(let i=0;i<3;i++)parts.push({x:P.x+rnd(-5,5),y:P.y-rnd(0,2),vx:-(P.face||1)*rnd(6,22)+rnd(-8,8),vy:-rnd(4,16),t:0.28,c:i?'#e6dcc2':'#c8b896',s:1});P.lastSt=st}
 
   P.iframe-=dt;P.hitT-=dt;P.atkT=(P.atkT||0)-dt;if(P.mcd)for(let i=0;i<3;i++)P.mcd[i]-=dt;if(P.shout&&(P.shout.t-=dt)<=0)P.shout=null;
 
-  if(P.moving&&window.ANDAR_FRAMES?.[S.hid+'/'+P.form]&&Math.random()<0.25)parts.push({x:P.x+rnd(-3,3),y:P.y-1,vx:-mx*10,vy:-rnd(2,8),t:0.3,c:MAPK==='namek'?'#a6d8a0':MAPK==='tierra'||MAPK==='kame'?'#e6cfa0':MAPK==='musculo'?'#ffffff':'#d8d4c0',s:1});
+  if(P.moving&&conPasos&&Math.random()<0.25)parts.push({x:P.x+rnd(-3,3),y:P.y-1,vx:-mx*10,vy:-rnd(2,8),t:0.3,c:MAPK==='namek'?'#a6d8a0':MAPK==='tierra'||MAPK==='kame'?'#e6cfa0':MAPK==='musculo'?'#ffffff':'#d8d4c0',s:1});
 
   if(ps.regen)P.hp=Math.min(ps.maxhp,P.hp+ps.regen*dt);
 
@@ -7193,6 +7243,16 @@ function heroTilt(left,mx,my){return 0;// Josemi, 4 nov.: al girar el tronco se 
 const PFX_RAYO=/./,PFX_ESTILO={galick:'galick',finalflash:'flash',masenko:'masenko',makanko:'espiral',hellflash:'flash',heatdome:'flash',gamma:'flash',doublesunday:'galick',milky:'galick',gomahwave:'galick',gloriowave:'galick'};
 function sensible038(){return ACC_CFG.photosens||MEDIA_REDUCIDA.matches}
 function drawBeam(b){
+  if(b.cargaCadera&&b.t<0){
+    const escala=escalaCargaKame(b.t,b.T);
+    if(!escala)return;
+    const x=b.x-cam.x,y=b.y-cam.y;
+    ctx.save();ctx.translate(x,y);ctx.scale(escala,escala);ctx.translate(-x,-y);
+    pintarRayo(b);ctx.restore();return;
+  }
+  pintarRayo(b);
+}
+function pintarRayo(b){
   if(b.empuje038&&sensible038()){
     const x=Math.round(b.x-cam.x),y=Math.round(b.y-cam.y);ctx.save();ctx.translate(x,y);ctx.rotate(b.a);
     if(b.t<0){const r=b.t<-.3?1:2;ctx.fillStyle='#6297b5';ctx.fillRect(-r,-r,r*2,r*2)}
@@ -7522,13 +7582,16 @@ function render(time){
         left=pd?Math.cos(pd.a)<0:P.cast?Math.cos(P.cast.a)<0:ak?Math.cos(P.atkA)<0:P.retorno?.left??(P.face<0),
         bm=P.cast?beams.find(q=>q.hero&&q.mv===P.cast.id):null,chg=P.cast&&(!bm||bm.t<0),
         pose=P.atkPose||(P.atkK===2?'kick':P.atkK?'cast':'atk'),
-        atk=!P.cast&&!(P.hitT>0)&&ak&&attackClip(pk,pose,P.atkV,P.atkId),
-        A=P.dead?(pk.Faint||pk.Hurt):P.hitT>0?pk.Hurt:pd?attackClip(pk,pd.pose,0,pd.id):P.cast?attackClip(pk,P.cast.pose||'beam',0,P.cast.id):P.dash?(pk.Dash||pk.Walk):atk||((pw&&pk.Pow)?pk.Pow:P.moving?pk.Walk:pk.Idle),
-        i=P.dead?attackFrame(A,P.dead/1.8):P.hitT>0?attackFrame(A,1-P.hitT/(P.hitDuration||0.2)):pd?(['cast','beam','up'].includes(pd.pose)?cuadroCarga(A,1-pd.t/pd.T):attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5))):P.cast?(chg?(bm?cuadroCarga(A,1+bm.t/bm.T):0):A.R.length-1):P.dash?attackFrame(A,1-P.dash.t/P.dash.duration):atk?(['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):P.retorno&&A===pk.Idle?0:scFrame(A,S.t),
+        serie=ak&&(P.combo?.animStarted?P.combo:P.finCombo),
+        combo=serie&&serie.id===P.atkId&&!P.dash&&serie,
+        variante=(P.atkV||0)+(combo?Math.max(0,combo.i-1):0),
+        atk=!P.cast&&!(P.hitT>0)&&ak&&attackClip(pk,pose,variante,P.atkId),
+        A=P.dead?(P.dead<.18?pk.Hurt:pk.Faint||pk.Hurt):P.hitT>0?pk.Hurt:pd?attackClip(pk,pd.pose,0,pd.id):P.cast?attackClip(pk,P.cast.pose||'beam',0,P.cast.id):P.dash?(pk.Dash||pk.Walk):atk||((pw&&pk.Pow)?pk.Pow:P.moving?pk.Walk:pk.Idle),
+        i=P.dead?attackFrame(A,P.dead<.18?P.dead/.18:pk.Faint?(P.dead-.18)/.5:1):P.hitT>0?attackFrame(A,1-P.hitT/(P.hitDuration||0.2)):pd?(['cast','beam','up'].includes(pd.pose)?cuadroCarga(A,1-pd.t/pd.T):attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5))):P.cast?(chg?(bm?cuadroCarga(A,1+bm.t/bm.T):0):A.R.length-1):P.dash?attackFrame(A,1-P.dash.t/P.dash.duration):atk?(combo?cuadroCombo(A,combo,P.atkT):['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):P.retorno&&A===pk.Idle?0:scFrame(A,S.t),
         vuelta=atk&&A===atk&&!P.dead&&!P.dash&&!pd&&poseDisparo(pk,A,pose,P.atkT,P.atkD),
         im=vuelta?(left?vuelta.L:vuelta.R)[0]:(left?A.L:A.R)[Math.max(0,Math.min(A.R.length-1,i|0))],fly=P.moving&&!P.cast&&!(P.hitT>0)&&A===pk.Walk,
 
-        // vuelo bajo al moverse: la pose de impulso se despega 3 px de la sombra y flota (0, 1, 2, 1 px) a 8 pasos por segundo;
+        // El reloj del vuelo se detiene al pausar y se reinicia al tomar impulso.
 
         // sube y baja poco a poco al arrancar y al pararse, y la sombra se queda en el suelo
 
@@ -7566,7 +7629,7 @@ function render(time){
 
         P.pivDY=SP?piv-y:null;P.pivDX=SP?hx-x:0;
 
-        {const TR=P.tr||(P.tr=[]);if(P.dash){if(!(time-TR.lt<0.045)){TR.lt=time;TR.unshift([P.x,P.y]);if(TR.length>4)TR.length=4}}else TR.length=0;
+        {const TR=P.tr||(P.tr=[]);if(P.dash){if(!(S.t-TR.lt<0.045)){TR.lt=S.t;TR.unshift([P.x,P.y]);if(TR.length>4)TR.length=4}}else TR.length=0;
 
           for(let k=TR.length-1;k>=1;k--){ctx.globalAlpha=0.34-k*0.08;ctx.drawImage(ri,Math.round(rx+(TR[k][0]-P.x)*2),Math.round(ry+(TR[k][1]-P.y)*2))}ctx.globalAlpha=1}
 
@@ -7574,7 +7637,10 @@ function render(time){
 
         if(P.kaioT>0){const fl=auraFlames('red')[(time*14|0)%3];ctx.globalAlpha=0.85;ctx.drawImage(fl,Math.round(x-fl.width/2),Math.round(y-fl.height+3));ctx.globalAlpha=1}
 
-        if(SP)ctx.drawImage(LS.low,lx,ly);ctx.drawImage(ri,rx,ry);
+        const recoil=!P.dead&&P.hitT>0&&!ACC_CFG.photosens&&!MEDIA_REDUCIDA.matches
+          ?retrocesoGolpe(P.hitT,P.hitDuration)*(P.ladoGolpe||0):0;
+        if(SP)ctx.drawImage(LS.low,lx+recoil,ly);
+        ctx.drawImage(ri,rx+recoil,ry);
 
         if(pd&&['cast','beam','up'].includes(pd.pose)){
           const Q=P.pend,k=1-Q.t/Q.T,up=Q.pose==='up',r=Math.round(up?3+k*(Q.id==='genki'?14:8):2+k*3),
@@ -8010,6 +8076,14 @@ SCPACK.h.vegeta[2]='vegeta-grade';SCPACK.h.gokuui[4]='goku-uic';
 
 // hand-picked animations (herramientas/animaciones.json -> animaciones_juego.js) replace the pack of that form
 
+// El ciclo de Sprite Fusion pertenece al pack anterior. No cambiar de dibujo al moverse.
+function pasosCompatibles(id,f){
+  const pasos=window.ANDAR_FRAMES?.[id+'/'+f];
+  if(!pasos)return null;
+  if(id==='goku'&&Number(f)===0&&!window.ANIM_SET?.h?.goku?.[0]?.pack?.includes('/215_'))return null;
+  return pasos;
+}
+
 const PORTRAIT={},BUSTO={},FUSIONADOS=new Set();
 
 // Unificación de personajes ("que vengan de una"): consolidar formas variantes en sus héroes canónicos
@@ -8080,7 +8154,7 @@ if(window.ANIM_SET)for(const id in ANIM_SET.h)for(const f in ANIM_SET.h[id]){con
 
   // pasos de verdad generados con Sprite Fusion (andar_frames.js): si están, sustituyen al paso generado por código
 
-  {const AF=(window.ANDAR_FRAMES||{})[id+'/'+f];if(AF)SCPACK.s[k].Paso=[AF.w,AF.h,AF.du,AF.url,0]}(SCPACK.h[id]=SCPACK.h[id]||{})[f]=k;if(F.portrait)(PORTRAIT[id]=PORTRAIT[id]||{})[f]=F.portrait;if(F.busto)BUSTO[id+'/'+f]=1}
+  {const AF=pasosCompatibles(id,f);if(AF)SCPACK.s[k].Paso=[AF.w,AF.h,AF.du,AF.url,0]}(SCPACK.h[id]=SCPACK.h[id]||{})[f]=k;if(F.portrait)(PORTRAIT[id]=PORTRAIT[id]||{})[f]=F.portrait;if(F.busto)BUSTO[id+'/'+f]=1}
 
 // only hand-picked forms stay: missing forms leave the transformation chain, characters with none leave the game
 

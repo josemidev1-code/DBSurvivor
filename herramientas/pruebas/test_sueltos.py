@@ -35,7 +35,8 @@ class Sueltos(unittest.TestCase):
 
     @unittest.skipUnless(os.path.isdir(SPRITES), 'sin carpeta sprites/')
     def test_conservar_sueltos(self):
-        f = dict(m.leer_config()['goku']['0'], conservarSueltos=True)
+        # El pack 215 con polvo se conserva en gokuui/0. El nuevo 044 no tiene polvo.
+        f = dict(m.leer_config()['gokuui']['0'], conservarSueltos=True)
         anims, _, _ = m.cargar_forma(f)
         self.assertGreater(manchas(anims['Walk'][0]), 0.05)
 
