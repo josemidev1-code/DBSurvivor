@@ -4695,3 +4695,18 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Revisar las poses con los sprites adjuntados por Josemi. Usar el informe --detalle para localizar las técnicas genéricas.
+
+## 2026-12-12 — Codex (montaje y efectos)
+
+### Lo que pidió el usuario
+- Montar los frames en Piskel, sincronizar explosiones en PixelFX y adaptar imágenes nuevas para los movimientos ausentes.
+
+### Lo que hice
+- Revisé el importador de originales y el adaptador de PixelFX. El montaje de prueba queda separado de la selección del juego.
+- Añadí montaje_piskel.py y su plantilla. Exportan poses.piskel, poses.png y ensayo.html con el motor PixelFX incrustado. Nueve pruebas de Piskel y montaje correctas. Ejecuté cuatro efectos y el modo sin efecto con lienzo simulado.
+
+### A medias / problemas
+- Falta revisar en navegador. No se generaron poses de personajes ni se cambiaron técnicas del juego. El JSON de efectos solo documenta el ensayo.
+
+### Siguiente paso recomendado
+- Revisar con las imágenes que adjunte Josemi antes de incorporar poses al juego.

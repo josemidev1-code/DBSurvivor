@@ -3,6 +3,16 @@
 Juego de supervivencia (estilo PokéSurvivor / Vampire Survivors) con personajes de Dragon Ball en pixel art.
 **Para jugar: doble clic en `index.html`** o en la web: https://josemidev1-code.github.io/DBSurvivor/ (GitHub Pages, se actualiza al subir a `main`).
 
+## Montar poses y probar efectos de PixelFX
+
+Con Python 3 y Pillow, desde la raíz del proyecto, indica los PNG o archivos de Piskel de una sola capa en el orden de reproducción. Puedes repetir entradas. Usa una carpeta de salida nueva.
+
+```sh
+python3 herramientas/montaje_piskel.py inicio.png carga.png disparo.png --fps 12 --impacto 3 --salida ensayo
+```
+
+Abre `ensayo/poses.piskel` en Piskel para editar las poses o `ensayo/ensayo.html` con doble clic para probar los efectos sin conexión. El primer fotograma es el 1. Pulsa en la escena para elegir el punto del efecto. Los PNG se alinean abajo y al centro sin cambiar de escala. El montaje usa una velocidad común. El botón de guardado exporta un JSON con el punto en píxeles desde la esquina superior izquierda de la pose. Es una referencia para integrar el efecto a mano. El juego no la carga automáticamente.
+
 ## Qué hay en la carpeta
 
 Mapa visual: abre `ABREME - GUIA DEL PROYECTO.html` con doble clic.

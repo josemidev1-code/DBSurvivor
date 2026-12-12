@@ -1,5 +1,7 @@
 # Estado actual — AnimeSurvivor
 
+**12 dic. 2026 — Montaje.** Disponible `herramientas/montaje_piskel.py` para ensayar secuencias PNG y Piskel con PixelFX. Uso en README. La exportación es independiente del juego.
+
 **12 dic. 2026 (Codex, sobre studio-pass).** Revisión de tiempos y auditoría de poses. De 1.267 combinaciones de forma jugable y técnica, 25 utilizan una secuencia específica. Faltan las poses nuevas y la revisión visual en partida. Ejecutar `node herramientas/comprobar_ritmo.cjs --detalle` para ver personaje, forma, técnica, animación y número de fotogramas.
 
 **4 dic. 2026 (Claude, en el Mac de Josemi, `~/Desktop/DBSurvivor`):** Josemi respondió las 13 preguntas de `REVISION_2026-11-27.md` §6.2 (lista completa en la entrada del 4 dic. de `BITACORA.md`). Lo más importante: **se empieza solo con Goku** y se trabajan sus animaciones; el resto del plantel se desbloquea poco a poco. 4 ranuras con recargas cortas, cuerpo a cuerpo fuerte contra élites y jefes, fusión como técnica combinada, transformación a nivel 20 y 40 (30 si solo hay una forma), partidas de 15 min con 5 jefes, dificultades bloqueadas, mejoras con techo. Nombres: «Sala de entrenamiento», «Cápsulas de Bulma», «Shenron». Pendiente: maquetas del HUD (ahora), propuesta de jefes para los 12 huecos con élite y opciones de música libre. Aún no se ha tocado el código.

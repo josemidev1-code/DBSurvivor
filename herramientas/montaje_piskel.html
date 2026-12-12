@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayo de poses · DBSurvivor</title>
+<style>
+*{box-sizing:border-box}body{max-width:900px;margin:5vh auto;padding:0 20px;background:#0a101c;color:#f5f6fa;font:16px system-ui}
+small{color:#7edbd2;letter-spacing:2px}h1{margin:.25em 0 .65em}canvas{width:100%;image-rendering:pixelated;background:#152039;cursor:crosshair;border:1px solid #364968;border-radius:12px}
+section{display:flex;flex-wrap:wrap;gap:12px;align-items:end}button,input,select{display:block;color:inherit;background:#20314a;border:1px solid #475976;padding:10px;font:inherit;border-radius:8px;margin-top:6px}
+button{cursor:pointer}button:first-child{background:#7edbd2;color:#051524;font-weight:bold}input{width:90px}p,label{color:#becde4}output{color:#ffce86;float:right}
+</style>
+<small>DBSURVIVOR / PIXELFX</small><h1>Ensayo de poses</h1>
+<canvas id="vista"></canvas>
+<p><output id="estado"></output>Pulsa sobre la escena para situar el efecto.</p>
+<section><button id="play">Reproducir</button><button id="paso">Siguiente pose</button>
+<label>FPS<input id="fps" type="number" min="0.1" max="60" step="any"></label>
+<label>Impacto<input id="golpe" type="number" min="1"></label>
+<label>Efecto<select id="fx"><option value="plasma">Explosión</option><option value="chispa">Chispa</option><option value="critico">Golpe crítico</option><option value="implosion">Implosión</option><option value="ninguno">Sin efecto</option></select></label>
+<button id="guardar">Guardar ajustes</button></section>
+<p>El archivo de Piskel conserva las poses limpias. Los ajustes del efecto se descargan por separado en JSON.</p>
+<script>/*MOTOR*/</script>
+<script>
+'use strict';
+const d=/*DATOS*/, $=id=>document.getElementById(id);
+const cv=$('vista'),ctx=cv.getContext('2d'),im=new Image();
+cv.width=Math.max(300,d.w*2,d.h*3);cv.height=Math.round(cv.width/2);
+ctx.imageSmoothingEnabled=false;
+const x=Math.floor((cv.width-d.w)/2),y=Math.floor((cv.height-d.h)/2);
+let px=x+d.w,py=y+Math.floor(d.h/2),running=false,t=0,last=0,fired=false;
+$('fps').value=d.fps;$('golpe').max=d.n;$('golpe').value=d.impacto;$('fx').value=d.efecto;
+const frame=()=>Math.min(d.n-1,Math.floor(t*d.fps+1e-8));
+function reset(i=0){PFX.clear();fired=false;t=i/d.fps;last=performance.now()}
+function draw(dt){
+ const i=frame();
+ PFX.update(dt);
+ if(!fired&&i>=d.impacto-1){
+  fired=true;
+  if(d.efecto==='plasma')PFX.boom(px,py,32,['#ff6436','#ffc451','#ffffff']);
+  if(d.efecto==='implosion')PFX.nova(px,py,32,null,'hakai');
+  if(['critico','chispa'].includes(d.efecto))PFX.hit(px,py,1,d.efecto==='critico'?'final':'normal');
+ }
+ ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.drawImage(im,(i%d.cols)*d.w,Math.floor(i/d.cols)*d.h,d.w,d.h,x,y,d.w,d.h);
+ PFX.draw(ctx,v=>v,v=>v);
+ $('estado').textContent='Pose '+(i+1)+' / '+d.n;
+ if(!running){ctx.strokeStyle='#7edbd2';ctx.strokeRect(px-2,py-2,4,4)}
+}
+function tick(now){
+ if(running){
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;t+=dt;
+  if(t>=d.n/d.fps+1)reset();
+  draw(dt);
+ }
+ requestAnimationFrame(tick);
+}
+function setPlay(b){running=b;last=performance.now();$('play').textContent=b?'Pausa':'Reproducir'}
+$('play').onclick=()=>{setPlay(!running);draw(0)};
+$('paso').onclick=()=>{setPlay(false);reset((frame()+1)%d.n);draw(0)};
+cv.onclick=e=>{const r=cv.getBoundingClientRect();px=Math.round((e.clientX-r.left)*cv.width/r.width);py=Math.round((e.clientY-r.top)*cv.height/r.height);reset(d.impacto-1);draw(0)};
+for(const id of ['golpe','fps','fx'])$(id).onchange=()=>{
+ d.fps=Math.min(60,Math.max(.1,Number($('fps').value)||d.fps));
+ d.impacto=Math.min(d.n,Math.max(1,Math.round(Number($('golpe').value))));
+ $('fps').value=d.fps;$('golpe').value=d.impacto;d.efecto=$('fx').value;reset();draw(0)
+};
+$('guardar').onclick=()=>{
+ const a=document.createElement('a');
+ a.download='efecto.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({fps:d.fps,impacto:d.impacto,efecto:d.efecto,x:px-x,y:py-y},null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+im.onload=()=>{reset();draw(0);requestAnimationFrame(tick)};im.src=d.url;
+</script></html>
