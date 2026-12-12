@@ -181,7 +181,7 @@ def plantilla(pack, rs, excluir=frozenset(), minimo=0.8):
     parecido medio llega a `minimo`, con confianza 0,9."""
     autor = autor_de(pack)
     if not autor: return None
-    us = utiles(rs); mejor, nota_mejor = None, 0
+    us = utiles(rs); mejor, nota_mejor = None, (False, 0)
     for q, formas in manuales().items():
         if q == pack or autor_de(q) != autor: continue
         formas = [(i, f) for i, f in formas if i not in excluir]
@@ -199,8 +199,11 @@ def plantilla(pack, rs, excluir=frozenset(), minimo=0.8):
                            r['i']) for r in us)) for j in idx]
             sim = sum(s for s, _ in pares) / len(pares)
             if sim >= minimo: t[k] = [i for _, i in pares]; sims.append(sim)
-        nota = sum(sims)
-        if t and nota > nota_mejor: mejor, nota_mejor = (q, t), nota
+        # Sin una guardia reconocible no hay referencia fiable para transferir el cuerpo.
+        if not t.get('idle'): continue
+        # Primero la misma carpeta de personaje y saga, después otros packs del autor.
+        nota = (os.path.dirname(pack) == os.path.dirname(q), sum(sims))
+        if nota > nota_mejor: mejor, nota_mejor = (q, t), nota
     if not mejor: return None
     q, t = mejor
     t['confianza'] = {k: 0.9 for k in t}
@@ -219,6 +222,15 @@ def proponer(pack, espejo=None, guardar=True, excluir=frozenset()):
     t = plantilla(pack, rs, excluir)
     if t:
         p['confianza'].update(t.pop('confianza')); p.update(t)
+    # Si las selecciones de este pack coinciden, conservar su guardia al proponer nuevos golpes.
+    guardias = {tuple(f['idle']) for id_forma, f in manuales().get(pack, [])
+                if id_forma not in excluir and f.get('idle')}
+    if len(guardias) == 1:
+        idle = next(iter(guardias))
+        if all(0 <= i < len(rs) and not rs[i].get('vacio') for i in idle):
+            p['idle'] = list(idle)
+            p['guardia'] = idle[0]
+            p['confianza']['idle'] = 1.0
     p.update(pack=pack, autor=autor_de(pack), origen='plantilla' if t else 'reglas')
     p['nombre'] = nombre_propuesta(p)
     p['motivos'] = motivos_dudoso(p, rs)

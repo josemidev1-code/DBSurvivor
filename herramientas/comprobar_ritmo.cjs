@@ -104,3 +104,6 @@ assert.equal(c.cuadroCombo(falso,{i:1,n:2,t:.03,step:.1}),3);
 assert.equal(c.cuadroCombo(falso,{i:2,n:2,salida:.12},.11),2);
 assert.equal(c.cuadroCombo(falso,{i:2,n:2,salida:.12},.01),3);
 console.log('Carga trasera y extensión en diez formas, contacto, retirada y recuperación correctos.');
+assert.equal(c.cargaCompacta('piccolo','makanko'),false);
+assert.equal(c.cargaCompacta('gohanmanga','makanko'),true);
+assert.equal(c.cargaCompacta('vegetayardrat','finalflash'),true);

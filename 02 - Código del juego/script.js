@@ -3251,6 +3251,14 @@ function escalaCargaKame(t,T){
   const f=clamp(1+t/T,0,1);
   return .62*clamp((f-.28)/.18,0,1);
 }
+function cargaCompacta(heroe,tecnica){
+  // Dejar visibles la frente y las manos durante el gesto de preparación.
+  return (heroe==='gohanmanga'&&['makanko','beastcannon','masenko'].includes(tecnica))||
+    (heroe==='vegetayardrat'&&['galick','finalflash'].includes(tecnica))||
+    (heroe==='blackfan'&&tecnica==='blackkame')||
+    (heroe==='bardockalt'&&tecnica==='finalspirit')||
+    (heroe==='glorio'&&tecnica==='gloriowave');
+}
 function attackRelease(W,a,duration=0.24){
   P.finCombo=null;P.atkPose=attackPose(W);P.atkId=Object.keys(MV).find(id=>MV[id]===W)||null;P.atkV=0;P.atkT=P.atkD=duration;P.atkA=a;
   P.atkK=P.atkPose==='kick'?2:P.atkPose==='atk'?0:1;
@@ -4460,11 +4468,12 @@ function fire(id,m,st,ps){
 
      {const bm={x:ox,y:oy,a,len:st.len*ps.area*(ev?1.25:1),wid:st.wid*ps.area*evm,dur,t:-ch,T:ch,tick:0,dmg:dmg*0.45,col:W.col,spiral:W.spiral,hero:1,big:!W.spiral,mv:id};if(kameFrontal)bm.kameFrontal=true;
      if(id==='kame'&&S.hid==='goku')bm.cargaCadera=true;
+     if(cargaCompacta(S.hid,id)&&scHero(S.hid,P.form)?.['Tecnica_'+id])bm.cargaCompacta=true;
      // Gohan SSJ2: sostiene primero un haz corto y estrecho; luego alcanza toda la línea.
      if(id==='fskame'&&S.hid==='gohan'&&P.form===2&&ANIM_SET.h.gohan[2].pack.includes('/038_'))bm.empuje038={len:bm.len,wid:bm.wid};
      if(id==='granolasnipe'&&S.hid==='granola'&&P.form===0&&t&&!t.crate){bm.lectura454={objetivo:t,tiempo:0,listo:false}}
      // Kamehameha y sus variantes: carga, rayo e impacto de pixelfx (efectos_pixelfx.js); si no carga, el rayo de siempre
-     if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm);if(bm.cargaCadera&&bm.pfx?.o)bm.pfx.o.palma038=true}beams.push(bm)}
+     if(window.PFX&&PFX.beam&&PFX_RAYO.test(id)){bm.estilo=PFX_ESTILO[id]||(W.spiral?'espiral':'kame');bm.pfx=PFX.beam(bm);if((bm.cargaCadera||bm.cargaCompacta)&&bm.pfx?.o)bm.pfx.o.palma038=true}beams.push(bm)}
 
      P.cast={a,t:ch+dur,pose:attackPose(W),id};sfx('charge');setTimeout(()=>sfx('beam'),ch*1000);break}
 
@@ -7243,8 +7252,8 @@ function heroTilt(left,mx,my){return 0;// Josemi, 4 nov.: al girar el tronco se 
 const PFX_RAYO=/./,PFX_ESTILO={galick:'galick',finalflash:'flash',masenko:'masenko',makanko:'espiral',hellflash:'flash',heatdome:'flash',gamma:'flash',doublesunday:'galick',milky:'galick',gomahwave:'galick',gloriowave:'galick'};
 function sensible038(){return ACC_CFG.photosens||MEDIA_REDUCIDA.matches}
 function drawBeam(b){
-  if(b.cargaCadera&&b.t<0){
-    const escala=escalaCargaKame(b.t,b.T);
+  if((b.cargaCadera||b.cargaCompacta)&&b.t<0){
+    const escala=b.cargaCadera?escalaCargaKame(b.t,b.T):.5*clamp((1+b.t/b.T)*4,0,1);
     if(!escala)return;
     const x=b.x-cam.x,y=b.y-cam.y;
     ctx.save();ctx.translate(x,y);ctx.scale(escala,escala);ctx.translate(-x,-y);
