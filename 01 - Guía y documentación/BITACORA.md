@@ -4748,3 +4748,20 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Revisar los golpes en partida, sobre todo al cambiar de dirección. Continuar con los especiales de las formas restantes de Vegeta y las variantes de Goku. Tomar como referencia el gesto de carga, la mano de salida y la recuperación de Piccolo.
+
+## 2026-12-12 — Codex (indicaciones para retomar mañana)
+
+### Lo que pidió Josemi
+- Los personajes se ven demasiado pixelados. Los sprites buenos de estilo ULSW ya están en el proyecto. Partir de ellos y buscar en internet buenas referencias de las poses que falten.
+- Si se genera un fotograma nuevo, debe parecerse al sprite original. Respetar su silueta, complexión, proporciones, paleta y contornos. Evitar que Goku se vea más delgado.
+- Mantener la animación de Piccolo como referencia de calidad para todo el plantel y la carga del Kamehameha detrás de la cadera.
+- Apuntar estas indicaciones y parar hasta mañana por el límite de uso.
+
+### Lo que hice
+- Dejé los criterios en el relevo del proyecto. El juego y los sprites quedan intactos.
+
+### A medias / problemas
+- Queda pendiente revisar la nitidez del dibujo a tamaño de juego. No se ha acordado una resolución nueva.
+
+### Siguiente paso recomendado
+- Revisar primero los ULSW disponibles y comparar las poses que falten con referencias de calidad. Generar solo los fotogramas necesarios y comprobarlos junto al original antes de integrarlos.
