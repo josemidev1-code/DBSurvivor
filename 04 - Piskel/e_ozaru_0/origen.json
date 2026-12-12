@@ -1,0 +1,67 @@
+{
+  "heroe": "e_ozaru",
+  "forma": "0",
+  "pack": "00_Dragon_Ball_Z/00_Saiyans/DeviantArt/424_OZARU VEGETA (AldetSkywalker)",
+  "frames": [
+    {
+      "sha256": "99a9444e8904b967791135f785ec77c29c3203dbbd607b5499802775640c9394",
+      "indice": 0
+    },
+    {
+      "sha256": "2c688e72b53ae7f803c757f0cedbc5fbd9b6154023169e943626020b38bb75df",
+      "indice": 3
+    },
+    {
+      "sha256": "2c688e72b53ae7f803c757f0cedbc5fbd9b6154023169e943626020b38bb75df",
+      "indice": 3
+    },
+    {
+      "sha256": "57c6bbd80c438386d590c13a156a7438f3471fb9f2e7eda8565177593a6468db",
+      "indice": 2
+    },
+    {
+      "sha256": "5eff2bb93217ee63ab4f00a80d450153460fee96185b93dc1073e56f398a10c1",
+      "indice": 9
+    },
+    {
+      "sha256": "eef5b1814a89bf52fc42769a02c638a1097ee4dafff3bc549af1f1acc7c512fd",
+      "indice": 10
+    },
+    {
+      "sha256": "82de34dd558853d932d6a644d4ccd43c40d8c27598af1e2ee73317e5ee23f36a",
+      "indice": 8
+    },
+    {
+      "sha256": "5eff2bb93217ee63ab4f00a80d450153460fee96185b93dc1073e56f398a10c1",
+      "indice": 9
+    },
+    {
+      "sha256": "eef5b1814a89bf52fc42769a02c638a1097ee4dafff3bc549af1f1acc7c512fd",
+      "indice": 10
+    },
+    {
+      "sha256": "d31d2aca328ec1c7aff7c138df9361b3313aabe6cf7eab06aabde1995979d8d1",
+      "indice": 1
+    },
+    {
+      "sha256": "d31d2aca328ec1c7aff7c138df9361b3313aabe6cf7eab06aabde1995979d8d1",
+      "indice": 1
+    },
+    {
+      "sha256": "7ad34d8780e01d88ddc7a831d912821ea940272d5078be5a21cf3f2d9156e3b3",
+      "indice": 4
+    },
+    {
+      "sha256": "59b84803389e10fa5457ab823668164ed4542ff25805c0f94eeab09308eeb11f",
+      "indice": 5
+    },
+    {
+      "sha256": "6b621970a65281bc34a50764f37b90e4b1c58ec258c3f750d6403e4ca3789d1a",
+      "indice": 6
+    },
+    {
+      "sha256": "d4e34d678f16ba15c2ee9cbe4b68e77713187744d179d588c90dc564e8621345",
+      "indice": 7
+    }
+  ]
+}

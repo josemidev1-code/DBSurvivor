@@ -1,0 +1,175 @@
+{
+  "heroe": "bardockalt",
+  "forma": "1",
+  "pack": "04_Heroes_y_videojuegos/Bardock/223_BARDOCK SSJ1,DBH,ANDRES GAMEN ANIMATIONS",
+  "frames": [
+    {
+      "sha256": "7b46b2e435100b6df0c88edaa9cfdc2ba6897bb5e48be052384c01da20ddccd7",
+      "indice": 7
+    },
+    {
+      "sha256": "7dbf5772b61c9db88e39c473d6423e91b833b2a84bc5624353ecd88f55d11baf",
+      "indice": 8
+    },
+    {
+      "sha256": "bb00eb4a265ffc29345d60fcdf586ff865aa1823fdbe233f0d7235fd4d6d9b21",
+      "indice": 21
+    },
+    {
+      "sha256": "4cc7aea9a9d6b0e8f6296c9639bad925c7015da109b1f6688f6e81775f9d8283",
+      "indice": 55
+    },
+    {
+      "sha256": "8798564c4cb08c06b825544f2d5b02e86808f86efa197e35564303794f43e70e",
+      "indice": 56
+    },
+    {
+      "sha256": "c1f2c4e1bb7932cbc23a1fd5514edd2e1d382964b2377f355d3f0d2383c30f4e",
+      "indice": 57
+    },
+    {
+      "sha256": "4cc7aea9a9d6b0e8f6296c9639bad925c7015da109b1f6688f6e81775f9d8283",
+      "indice": 55
+    },
+    {
+      "sha256": "74ed3bcdf434f76b16dd49e121d8007e36ef9e59c0507422e560794bf1c42a28",
+      "indice": 46
+    },
+    {
+      "sha256": "403ac92aaa5e0db29ef99d5cacf2cabaf3550ca13ba8a6dc59d7ba9943c84266",
+      "indice": 47
+    },
+    {
+      "sha256": "155206942427fbf8c2c2725c79b2d234dda3e72ef7a622d68df58c2170c72b77",
+      "indice": 48
+    },
+    {
+      "sha256": "403ac92aaa5e0db29ef99d5cacf2cabaf3550ca13ba8a6dc59d7ba9943c84266",
+      "indice": 47
+    },
+    {
+      "sha256": "7b46b2e435100b6df0c88edaa9cfdc2ba6897bb5e48be052384c01da20ddccd7",
+      "indice": 7
+    },
+    {
+      "sha256": "d79c7dd1d64565510980104de3936a477f4ed86fccac6f00b5a38e25dd331257",
+      "indice": 34
+    },
+    {
+      "sha256": "48441b5efe9fbab39856ba4fee083fee18aa26a37f58568a066dee33b7e02736",
+      "indice": 39
+    },
+    {
+      "sha256": "6b434c4d0f7f7783856f9b790790bbb37ecf8ff092b1bbe14ce7026229ff0797",
+      "indice": 40
+    },
+    {
+      "sha256": "2cc5e1348ef6a1bde2ef2a14032f84634281a05258575ef145f6daf2193b0ce9",
+      "indice": 50
+    },
+    {
+      "sha256": "2cc5e1348ef6a1bde2ef2a14032f84634281a05258575ef145f6daf2193b0ce9",
+      "indice": 51
+    },
+    {
+      "sha256": "6c9adae07b26ff4f1d6ca193ebb91e9cf1588e5ebf12f6e19801e9ff74780efb",
+      "indice": 52
+    },
+    {
+      "sha256": "2885233082d0ddb5d91c5b484b8c5bde9165cd96f9a2c62225c0d0facc1410a5",
+      "indice": 58
+    },
+    {
+      "sha256": "04f7a368e5d2665a88bbc984259f0ef694cc0bb190ff91dc15cd7b16e7809907",
+      "indice": 60
+    },
+    {
+      "sha256": "2885233082d0ddb5d91c5b484b8c5bde9165cd96f9a2c62225c0d0facc1410a5",
+      "indice": 58
+    },
+    {
+      "sha256": "4cc7aea9a9d6b0e8f6296c9639bad925c7015da109b1f6688f6e81775f9d8283",
+      "indice": 55
+    },
+    {
+      "sha256": "c1f2c4e1bb7932cbc23a1fd5514edd2e1d382964b2377f355d3f0d2383c30f4e",
+      "indice": 57
+    },
+    {
+      "sha256": "2885233082d0ddb5d91c5b484b8c5bde9165cd96f9a2c62225c0d0facc1410a5",
+      "indice": 58
+    },
+    {
+      "sha256": "74ed3bcdf434f76b16dd49e121d8007e36ef9e59c0507422e560794bf1c42a28",
+      "indice": 46
+    },
+    {
+      "sha256": "403ac92aaa5e0db29ef99d5cacf2cabaf3550ca13ba8a6dc59d7ba9943c84266",
+      "indice": 47
+    },
+    {
+      "sha256": "74ed3bcdf434f76b16dd49e121d8007e36ef9e59c0507422e560794bf1c42a28",
+      "indice": 46
+    },
+    {
+      "sha256": "7b46b2e435100b6df0c88edaa9cfdc2ba6897bb5e48be052384c01da20ddccd7",
+      "indice": 7
+    },
+    {
+      "sha256": "d79c7dd1d64565510980104de3936a477f4ed86fccac6f00b5a38e25dd331257",
+      "indice": 34
+    },
+    {
+      "sha256": "179383f84efebf5b8daaad29df9fee9e84f68278325fce7a580a881651ea4f25",
+      "indice": 30
+    },
+    {
+      "sha256": "262fb9cdb30692960761db7a441022d1a9c8a7a1e9f1b997436512eeea17482d",
+      "indice": 31
+    },
+    {
+      "sha256": "bb00eb4a265ffc29345d60fcdf586ff865aa1823fdbe233f0d7235fd4d6d9b21",
+      "indice": 21
+    },
+    {
+      "sha256": "7b46b2e435100b6df0c88edaa9cfdc2ba6897bb5e48be052384c01da20ddccd7",
+      "indice": 7
+    },
+    {
+      "sha256": "3a4895728f3d8f75e750ac96b76cf9f061d2d12160993d2361273458863697b3",
+      "indice": 16
+    },
+    {
+      "sha256": "d79c7dd1d64565510980104de3936a477f4ed86fccac6f00b5a38e25dd331257",
+      "indice": 34
+    },
+    {
+      "sha256": "20aa81958fdc06459a90a7e51003e293c7a736f37c1504b8a8200d12149cff9e",
+      "indice": 38
+    },
+    {
+      "sha256": "ab4c5e1c602155e7a3549c319cc7f402c47025d929636edf5899c5fbcf5aa6dc",
+      "indice": 29
+    },
+    {
+      "sha256": "beb82fec15579c2e1535b839502b81a6ec9d8d05193e434756e1a75807f30a18",
+      "indice": 45
+    },
+    {
+      "sha256": "20aa81958fdc06459a90a7e51003e293c7a736f37c1504b8a8200d12149cff9e",
+      "indice": 38
+    },
+    {
+      "sha256": "3a4895728f3d8f75e750ac96b76cf9f061d2d12160993d2361273458863697b3",
+      "indice": 16
+    },
+    {
+      "sha256": "bb00eb4a265ffc29345d60fcdf586ff865aa1823fdbe233f0d7235fd4d6d9b21",
+      "indice": 21
+    },
+    {
+      "sha256": "d79c7dd1d64565510980104de3936a477f4ed86fccac6f00b5a38e25dd331257",
+      "indice": 34
+    }
+  ]
+}
