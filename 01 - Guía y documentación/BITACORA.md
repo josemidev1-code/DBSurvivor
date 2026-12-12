@@ -4725,3 +4725,12 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Continuar con las formas pendientes, comprobando siempre la silueta y el momento de salida. Mantener el dibujo original al articular brazos.
+
+## 2026-12-12 — Codex (carga del Kamehameha)
+
+### Lo que pidió el usuario
+- Buscar referencias de sprites en internet y corregir la carga de Goku para que salga desde detrás de la cadera.
+- Josemi destaca el Makankosappo de Piccolo como referencia de calidad para el resto del plantel.
+
+### Lo que hice
+- Consulté las fichas de Goku de Supersonic Warriors (The Spriters Resource) y la referencia de So Nano. Las imágenes del juego proceden del ZIP adjunto. Sustituí el pack 215 por el 044 para la animación completa de la forma base, conservando el retrato anterior. Revisé las diez formas de Goku y reimporté sus diez proyectos de Kamehameha. El pack 044 permite retraer las dos manos y lanzarlas juntas.

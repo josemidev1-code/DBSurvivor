@@ -138,6 +138,7 @@ Regenerar: `python herramientas/indice_sprites.py`. Si un pack no aparece, busca
 | gohanmanga | 0 | `01_Dragon_Ball_Super/06_Moro/Gohan/121_GOHAN SAGA MORO MANGA,BY ANDRÉS GAMEN ANIMATIONS , SPRITE HD` | `variantes.json` | Existe |
 | gohanposeido | 0 | `05_Fanmade_y_alternativos/Gohan/036_Gohan Possuido` | `variantes.json` | Existe |
 | goku | 0 | `01_Dragon_Ball_Super/05_Broly/Goku/215_GOKU BASE,DBS BROLY, ANDRÉS GAMEN ANIMATIONS` | `zzz_coherencia_ataques_2026_11_06.json` | Existe |
+| goku | 0 | `07_Personajes_sin_saga_concreta/Goku/044_Goku` | `zzzz_poses_kame.json` | Existe |
 | goku | 1 | `01_Dragon_Ball_Super/05_Broly/Goku/220_GOKU,SSJ 1,DBS BROLY, ANDRÉS GAMEN ANIMATIONS` | `goku_linea.json` | Existe |
 | goku | 2 | `00_Dragon_Ball_Z/03_Majin_Buu/Goku/055_Goku SSJ 2` | `goku_linea.json` | Existe |
 | goku | 3 | `00_Dragon_Ball_Z/03_Majin_Buu/Majin Buu/147_GOKU SSJ3,SAGA MAJIN BUU,DBZ, ANDRÉS GAMEN ANIMATIONS` | `goku_linea.json` | Existe |
