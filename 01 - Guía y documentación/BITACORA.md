@@ -4710,3 +4710,10 @@ ode --check.
 
 ### Siguiente paso recomendado
 - Revisar con las imágenes que adjunte Josemi antes de incorporar poses al juego.
+
+## 2026-12-12 — Codex (poses con el archivo adjunto)
+
+### Lo que pidió el usuario
+- Usar DBSurvivor-sprites.zip para animar el plantel con Piskel y PixelFX, y completar poses de técnicas.
+- El ZIP recibido coincide byte a byte con la exportación de sprites. Revisé las hojas y monté 32 secuencias en 12 formas. Los proyectos de Piskel se reimportaron con los mismos índices y tiempos.
+- Josemi señaló que el Goku generado se veía más flaco. Descarté ese dibujo. Preparé dos intermedios de prueba articulando únicamente el antebrazo del original.

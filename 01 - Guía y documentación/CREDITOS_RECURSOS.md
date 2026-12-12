@@ -245,3 +245,7 @@ Nuevos recursos recopilados y clasificados en `05 - Sprites nuevos encontrados/0
 | **Super Kamehameha Rayo** | **Said971** (DeviantArt) | [Goku SuperKamehameha Lswi](https://www.deviantart.com/said971/art/Goku-SuperKamehameha-Lswi-567185368) | Secuencia y haz gigante continuo de Kamehameha. |
 | **Combate, Choques y Explosiones LSW** | **Lsw-sprite** (DeviantArt) | [Effect sprite 1, 5, 7](https://www.deviantart.com/lsw-sprite/art/Effect-sprite-1-614872393) | Chispas melee, líneas de tensión, choque de rayos y explosiones de ki. |
 | **HUD de Salud y Ki** | **Maxidev1** (DeviantArt) | [Hud Para juegos de dragon ball pixel art](https://www.deviantart.com/maxidev1/art/Hud-Para-juegos-de-dragon-ball-pixel-art-1304333048) | Barras de vida, marcos biselados de energía y cajas de nivel. |
+
+### Ensayo de Genkidama · 12 dic. 2026
+
+Los dos intermedios de `sprites/_generados/goku_0/` articulan el antebrazo del fotograma 37 del pack 215, Goku Base DBS Broly de Andrés Gamen Animations. El cuerpo mantiene los píxeles de la tira montada. Solo para revisión, fuera del juego.

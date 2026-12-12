@@ -1,0 +1,159 @@
+{
+  "heroe": "gohan",
+  "forma": "1",
+  "pack": "00_Dragon_Ball_Z/02_Androides_Cell_y_Trunks/Gohan/037_Teen Gohan SSJ",
+  "frames": [
+    {
+      "sha256": "77fa5b0b02a7909f10b85fe8f05a7f71bab2483a32ee8085f1efbb4cdf061f69",
+      "indice": 2
+    },
+    {
+      "sha256": "9493cdeb302ad54bcf370a2266d38e556a96d6a92ffeba49eb8414864a116230",
+      "indice": 3
+    },
+    {
+      "sha256": "983b1996846af7c7d850cdafbc1aef27d6851d175700cd2386f3554ae9f355d8",
+      "indice": 6
+    },
+    {
+      "sha256": "2a2559e032eafe6fcfb623758bcb095794303f986430948c219c2377c22b69ec",
+      "indice": 9
+    },
+    {
+      "sha256": "2c069dc4116ce7b28c7d098213f5ffd2230e505f73f16bf90eda0390d53a2a03",
+      "indice": 10
+    },
+    {
+      "sha256": "1fafbb7115f9418a283eb22ae27fdaf173458c2bae4982c6d25837bea6c63cda",
+      "indice": 11
+    },
+    {
+      "sha256": "ac44d3b0f80e7f39d7a55a6ddece1b9dd7ea37b1e91e073594cc033d27db4229",
+      "indice": 12
+    },
+    {
+      "sha256": "eaaf8ed8d4028cb7a6405e839b950fb4a46bae0fc074c665ce75054f2c55a4b6",
+      "indice": 13
+    },
+    {
+      "sha256": "76aa27600aede0bb1475b3075a7840f74c4652c3e70c1b2301e4a1aeeaf941f5",
+      "indice": 14
+    },
+    {
+      "sha256": "77fa5b0b02a7909f10b85fe8f05a7f71bab2483a32ee8085f1efbb4cdf061f69",
+      "indice": 2
+    },
+    {
+      "sha256": "2c069dc4116ce7b28c7d098213f5ffd2230e505f73f16bf90eda0390d53a2a03",
+      "indice": 10
+    },
+    {
+      "sha256": "2b3934152fc2ac58751d52604ae6a030f7bec6a19fc8260152d460450dcc2897",
+      "indice": 34
+    },
+    {
+      "sha256": "3339ecdfc4c49c0a542f7c587639d5af81168951aae63db71fe95310728d30cd",
+      "indice": 35
+    },
+    {
+      "sha256": "04a25613569e95f305f1bcef0516d95ade60a6aec31705f9378aa908e6ca8c4b",
+      "indice": 36
+    },
+    {
+      "sha256": "91cbb42665fd11a377f816c5fee7772db84ba0f8e314273af55ef2fb1a8f1281",
+      "indice": 24
+    },
+    {
+      "sha256": "e99512bf1789731fb39ee7bdc700516db35644ddb82f8b1d2019763761ebc7eb",
+      "indice": 25
+    },
+    {
+      "sha256": "7edd4aa63c7e2b4a17bcca5e600c85cada5676d9e6c008d782d126eee9ccf4f1",
+      "indice": 29
+    },
+    {
+      "sha256": "655b92faac5a0b367e5c62c4f6e2246e280af7b83d7a2c9ba932c8ad87e72a19",
+      "indice": 27
+    },
+    {
+      "sha256": "c09661a26f39ebafe8888ec61c32950fa73787906081ef247cf55797202eb955",
+      "indice": 28
+    },
+    {
+      "sha256": "35e57f4b437d19241dcf28f8733b8fa8003e15fc712e3b65feb89972637dc759",
+      "indice": 37
+    },
+    {
+      "sha256": "b91949eb449619d3a36021b7739d6dace81ff1a04863b04cb0a9476dabcba77f",
+      "indice": 38
+    },
+    {
+      "sha256": "ac44d3b0f80e7f39d7a55a6ddece1b9dd7ea37b1e91e073594cc033d27db4229",
+      "indice": 12
+    },
+    {
+      "sha256": "eaaf8ed8d4028cb7a6405e839b950fb4a46bae0fc074c665ce75054f2c55a4b6",
+      "indice": 13
+    },
+    {
+      "sha256": "77fa5b0b02a7909f10b85fe8f05a7f71bab2483a32ee8085f1efbb4cdf061f69",
+      "indice": 2
+    },
+    {
+      "sha256": "2c069dc4116ce7b28c7d098213f5ffd2230e505f73f16bf90eda0390d53a2a03",
+      "indice": 10
+    },
+    {
+      "sha256": "983b1996846af7c7d850cdafbc1aef27d6851d175700cd2386f3554ae9f355d8",
+      "indice": 6
+    },
+    {
+      "sha256": "df4b44f3802751d2be51a2603e45add965ea9c6d5a85e162c6a9532c624c1c4e",
+      "indice": 41
+    },
+    {
+      "sha256": "2c24838c85f53961be0025b4e4ec7afad2c1252083620a3fdadc7fbcfb2b3922",
+      "indice": 42
+    },
+    {
+      "sha256": "7523add3a6292417a6c3768e25ecb10acc1918ae6949082a6954696ffe474f37",
+      "indice": 43
+    },
+    {
+      "sha256": "b6969c2fd83a4bb3c5cd8f9817a0aca0ab6f309f0855464b052145b48319d305",
+      "indice": 45
+    },
+    {
+      "sha256": "8451ac6d385bad21100cf26827009c2a631a9e48673c8ff91e5c412b29ced755",
+      "indice": 48
+    },
+    {
+      "sha256": "d943b2afd8185424651ee44604097dfbdab88e98ac53428f9fbcdc134a47af4f",
+      "indice": 49
+    },
+    {
+      "sha256": "64e155a9395e5d14efb654ca05f61214cf1aa41cb81c34ad1ecf1a5a8d9bbd27",
+      "indice": 50
+    },
+    {
+      "sha256": "5b4b49d7849f6e9703834e3922a658548104c4d7576be681819277b55097f49b",
+      "indice": 51
+    },
+    {
+      "sha256": "301de986c3ff0418078229d0d8a10816dd0eacf2b588abd5c9371aa70c148723",
+      "indice": 53
+    },
+    {
+      "sha256": "83ccf561ecb0aeea4581f60e7b9b39b04e5ea714bccb7535c1202cb24782f586",
+      "indice": 30
+    },
+    {
+      "sha256": "35e57f4b437d19241dcf28f8733b8fa8003e15fc712e3b65feb89972637dc759",
+      "indice": 37
+    },
+    {
+      "sha256": "b91949eb449619d3a36021b7739d6dace81ff1a04863b04cb0a9476dabcba77f",
+      "indice": 38
+    }
+  ]
+}

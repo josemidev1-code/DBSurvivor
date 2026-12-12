@@ -1,0 +1,139 @@
+{
+  "heroe": "freezer",
+  "forma": "0",
+  "pack": "00_Dragon_Ball_Z/01_Namek_y_Freezer/Freezer/028_Freeza Primeira Forma",
+  "frames": [
+    {
+      "sha256": "5f6c26595b5f66ccdda2ca55ce6be10ff983e23a93e0084b1cf13536671c9388",
+      "indice": 0
+    },
+    {
+      "sha256": "88fed06e684932f4d446da8e42e509b7cae9da85b7c538fd118f870c302c6849",
+      "indice": 1
+    },
+    {
+      "sha256": "2cc7dbade61f01d1d752624211e9efb2be2a4c8f02a6012a3d65062b31137ad0",
+      "indice": 4
+    },
+    {
+      "sha256": "d9fc5765809e737fc064ece7c34e337fd7718ef814694683855c6992c8669cd2",
+      "indice": 7
+    },
+    {
+      "sha256": "2656464e088e8c6f20062cfe2c1562259d4e7b333560dbf43bc44d91e83dca4f",
+      "indice": 8
+    },
+    {
+      "sha256": "9287637a65d7a6f436843c9d85d8f862e98346475747b921203d28343826e7af",
+      "indice": 9
+    },
+    {
+      "sha256": "8e4e913f9ddfa61fadd99f6d891553bec6f547fd71f9cca2cc15fd68d980ad36",
+      "indice": 22
+    },
+    {
+      "sha256": "d20d19dfcb6a10bd0ad1888236120603784322deb57776dff3936fa45977be96",
+      "indice": 23
+    },
+    {
+      "sha256": "ea5a48cee7d24997a567e6e0c162d96e28d296d78e7c83deb24607388e919380",
+      "indice": 37
+    },
+    {
+      "sha256": "1c79af710dd5cff7d986f4ea0276be90e86490b41fe2730b96c6669c3660fbfe",
+      "indice": 39
+    },
+    {
+      "sha256": "2d26b17e36360ce673132389da494449d406448da9da0bd7cc9acf87275414b1",
+      "indice": 34
+    },
+    {
+      "sha256": "0ff7af213ccd88daaea010a6cf07d4f85faef543c941b9517d68f7adeddb8282",
+      "indice": 35
+    },
+    {
+      "sha256": "0bc1f7e89e27be68f65559db241d674cb261dedbe734721a97150d667990c6e1",
+      "indice": 36
+    },
+    {
+      "sha256": "e9da74826c1a3680c7af1a63125f14c3b297c474f78a689914523e02fb85d2ed",
+      "indice": 29
+    },
+    {
+      "sha256": "bb897b7f89645f34067bda84e81603b730aed3718dd4015a5ca7eff15d8cd890",
+      "indice": 30
+    },
+    {
+      "sha256": "c898191ec57e21658d52c20033ee6f5b764026a77cd8d27df3c0a7df0ddd62b9",
+      "indice": 33
+    },
+    {
+      "sha256": "d551648c5c063362b94f2728de76a49632d164e2af6d1f70bedf0df04ac13b46",
+      "indice": 10
+    },
+    {
+      "sha256": "1f2963e9ac560067ac78bc74d29ba56f893cfb7f9c2467435cedbb07697e71ed",
+      "indice": 11
+    },
+    {
+      "sha256": "538351699d24b2582ca2d358bb562cb69f992644188d40e3b47b94494e4e70f0",
+      "indice": 12
+    },
+    {
+      "sha256": "7643a432d3c4a686400cf8c59971f68b6434440bd3e724effd4a2a0efa437126",
+      "indice": 13
+    },
+    {
+      "sha256": "ac1fa9aa7212adcc80d4ad4ea027eec51bbaa3fd7b0070979e4b3e47a5204f18",
+      "indice": 24
+    },
+    {
+      "sha256": "d7190beb81281edbb0c39bc516ad15fdc5a785c7036c104257f04759b09337eb",
+      "indice": 25
+    },
+    {
+      "sha256": "ea5a48cee7d24997a567e6e0c162d96e28d296d78e7c83deb24607388e919380",
+      "indice": 37
+    },
+    {
+      "sha256": "1c79af710dd5cff7d986f4ea0276be90e86490b41fe2730b96c6669c3660fbfe",
+      "indice": 39
+    },
+    {
+      "sha256": "89f28be860e6d1ec7ad4dc103a40c7b46234a84317cdf7ac8c044250cca981d2",
+      "indice": 6
+    },
+    {
+      "sha256": "2cc7dbade61f01d1d752624211e9efb2be2a4c8f02a6012a3d65062b31137ad0",
+      "indice": 4
+    },
+    {
+      "sha256": "ea5a48cee7d24997a567e6e0c162d96e28d296d78e7c83deb24607388e919380",
+      "indice": 37
+    },
+    {
+      "sha256": "833b64449842bbc65a9d7e0774861d4469bff8afd1ec61ab05148f3d22b524b8",
+      "indice": 38
+    },
+    {
+      "sha256": "1c79af710dd5cff7d986f4ea0276be90e86490b41fe2730b96c6669c3660fbfe",
+      "indice": 39
+    },
+    {
+      "sha256": "ea5a48cee7d24997a567e6e0c162d96e28d296d78e7c83deb24607388e919380",
+      "indice": 37
+    },
+    {
+      "sha256": "833b64449842bbc65a9d7e0774861d4469bff8afd1ec61ab05148f3d22b524b8",
+      "indice": 38
+    },
+    {
+      "sha256": "d9fc5765809e737fc064ece7c34e337fd7718ef814694683855c6992c8669cd2",
+      "indice": 7
+    },
+    {
+      "sha256": "d31acde4eac26caf151e7da622832a263c4e1180c414f54089a79a210d43f9c1",
+      "indice": 46
+    }
+  ]
+}

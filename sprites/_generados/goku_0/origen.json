@@ -1,0 +1,10 @@
+{
+  "generado": true,
+  "estado": "propuesta de movimiento, fuera del juego",
+  "pack": "215_GOKU BASE,DBS BROLY, ANDRÉS GAMEN ANIMATIONS",
+  "indice": 37,
+  "celda": [60,71],
+  "pivote": [46,41],
+  "rotacionGrados": {"codo1.png": -43, "codo2.png": -21},
+  "metodo": "Antebrazo articulado por vecino más próximo. Se conserva el cuerpo original."
+}

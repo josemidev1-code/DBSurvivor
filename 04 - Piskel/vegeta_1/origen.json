@@ -1,0 +1,163 @@
+{
+  "heroe": "vegeta",
+  "forma": "1",
+  "pack": "05_Fanmade_y_alternativos/Vegeta/237_VEGETA ( SAGA FREEZER ) SSJ 1, ANDRÉS GAMEN ANIMATIONS ( SPRITE HD )",
+  "frames": [
+    {
+      "sha256": "08a8ef3a199256db4b24c54f8ec137221349d63976cb850774916e9aa119ad43",
+      "indice": 109
+    },
+    {
+      "sha256": "e31622df111f1f3422c522bacb94b5181c04b1f090ec83b9ce13e6112610564f",
+      "indice": 110
+    },
+    {
+      "sha256": "2e40e2ffd5d755d5a7d60819954b52aa82acd19ce29ed65264a2c3e0a1c17c6c",
+      "indice": 103
+    },
+    {
+      "sha256": "e11427fb8b76df3d001c08265951d0eeb7fcee9454c17a21e3404ff9a474f293",
+      "indice": 72
+    },
+    {
+      "sha256": "d17039ba8b64d0d48877b17016d06621c17e1f04fc92eda5bd3eb6fb1289f066",
+      "indice": 73
+    },
+    {
+      "sha256": "857ed209ac5387fb395c9ab16ce19366a1cb466d30189ebe32a12f79f4d128dc",
+      "indice": 74
+    },
+    {
+      "sha256": "8ec839a79fdae3988d5c247e2fea1ed327ec1b35a63e2b87579bcc3ffbc54318",
+      "indice": 75
+    },
+    {
+      "sha256": "e142decbf8b31f92acd0479f1633d8b38e0b557ae1022d1f20c9efbd2d875415",
+      "indice": 58
+    },
+    {
+      "sha256": "4fc39ed8848b147c7d7b09e6c3bcc14dbb5194fc66ab2d64fcbabe5ee737867e",
+      "indice": 60
+    },
+    {
+      "sha256": "bd80db1e76491efff453c2b6814c65bb89ca413af1628ec907282ab91ebf63c4",
+      "indice": 62
+    },
+    {
+      "sha256": "0e7599f9c7ad127b97cb9f8023f19a62c477b666a41bb2bead6d5d9113924a41",
+      "indice": 63
+    },
+    {
+      "sha256": "08a8ef3a199256db4b24c54f8ec137221349d63976cb850774916e9aa119ad43",
+      "indice": 109
+    },
+    {
+      "sha256": "e11427fb8b76df3d001c08265951d0eeb7fcee9454c17a21e3404ff9a474f293",
+      "indice": 72
+    },
+    {
+      "sha256": "4350b91e75945f2863f2bdf0bbca02defadac01a57eea4e6ab4746f4328d1cc9",
+      "indice": 113
+    },
+    {
+      "sha256": "a3b4e3d256c65facdc3dccaa0ac519bb523c677ac34f4892814dc36a2d8316f3",
+      "indice": 114
+    },
+    {
+      "sha256": "c55de199448d22e50db251206e7b235a7dc4c3370eb298b1f9273faa7ff42510",
+      "indice": 33
+    },
+    {
+      "sha256": "86cd4489983764a130b81e7234b9872d176d28f7153cb3dadf9fc215e029f887",
+      "indice": 35
+    },
+    {
+      "sha256": "aecb211516046dba8ebed8f4ba4a8e3ec3bd42fe62591b51b3494deb2b21b946",
+      "indice": 32
+    },
+    {
+      "sha256": "4bfaa386e240c5df2b75b5e28e79be6ee5a47ab8b0448f2607445c3c36408baa",
+      "indice": 76
+    },
+    {
+      "sha256": "b55be4d80d3ad5c028847a0996b1a71fbdbb67153a2defa789fa2d119adcf68a",
+      "indice": 77
+    },
+    {
+      "sha256": "aee00639d0f16d576305949a56932476a8ea5c97edaf22ecc25010133c14b2c9",
+      "indice": 70
+    },
+    {
+      "sha256": "fe19299a9fc210ed0d00fd5f99c08a3f35750e56b92021db8c90e24bf9401828",
+      "indice": 71
+    },
+    {
+      "sha256": "666c23290e95c35f84c7f4ec514146b1507dc5a6f2464319a96bf55885c8a354",
+      "indice": 65
+    },
+    {
+      "sha256": "ede7ef0525af314796cd1dd3d1a527816d0fcb9aaef07b191f75eb3c27aa271f",
+      "indice": 66
+    },
+    {
+      "sha256": "08a8ef3a199256db4b24c54f8ec137221349d63976cb850774916e9aa119ad43",
+      "indice": 109
+    },
+    {
+      "sha256": "e11427fb8b76df3d001c08265951d0eeb7fcee9454c17a21e3404ff9a474f293",
+      "indice": 72
+    },
+    {
+      "sha256": "1bba11090a7873dd3c8272c140bbec8b2fc41cd0419d51a899703d0a4766bddf",
+      "indice": 95
+    },
+    {
+      "sha256": "2e40e2ffd5d755d5a7d60819954b52aa82acd19ce29ed65264a2c3e0a1c17c6c",
+      "indice": 103
+    },
+    {
+      "sha256": "2d35d8eb3a6fcafc2565b30dfd270c39218e47625e8ae604fa8bdbdf424d8923",
+      "indice": 42
+    },
+    {
+      "sha256": "8d535a34d69ed6141c3bfca336f294880dcde12bdd57c8e5d024c1118121d701",
+      "indice": 43
+    },
+    {
+      "sha256": "a29c5a69530912c8be1fd634bf5e0e39191773bc6dcd062ef3c2d7a480d9091c",
+      "indice": 45
+    },
+    {
+      "sha256": "e847984fd4ca1709b6bd6693f632c7a1cc8601db75a6245ad6cee671fcba89ae",
+      "indice": 46
+    },
+    {
+      "sha256": "08a8ef3a199256db4b24c54f8ec137221349d63976cb850774916e9aa119ad43",
+      "indice": 109
+    },
+    {
+      "sha256": "452798b60e6f69da1e638aabe973f19e5a547d721eee43591a0fe0320fd66d7a",
+      "indice": 107
+    },
+    {
+      "sha256": "4bfaa386e240c5df2b75b5e28e79be6ee5a47ab8b0448f2607445c3c36408baa",
+      "indice": 76
+    },
+    {
+      "sha256": "e5399d43db1908aa46ad00c672835f73331340ef9834f05fd1d9680d35b4495b",
+      "indice": 19
+    },
+    {
+      "sha256": "5e25ddb6884c37d1402f14366170a571d1ba889a5a542744ef4d2036af065067",
+      "indice": 18
+    },
+    {
+      "sha256": "ab42eb2f03a6728337b4d2f0e3fa2a3c21e3e4d77557f251671bbf2e4aba230c",
+      "indice": 17
+    },
+    {
+      "sha256": "9370fa9254d97f985567bfd9c7d9ab1e887c16b7300513ed2c02acd48e22b432",
+      "indice": 21
+    }
+  ]
+}
