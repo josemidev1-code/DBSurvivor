@@ -119,3 +119,7 @@ nada de efectos sueltos. Ejemplo revisado: `goku` forma `0`.
 6. Ejecutar `python herramientas/montar_animaciones.py goku`, revisar PNG/GIF y jugar. Revisar también el origen del proyectil si se cambia el orden de una técnica que tenga `Origen` manual.
 
 Pruebas: `python -m unittest herramientas.pruebas.test_piskel` y `node herramientas/comprobar_animaciones_ataques.cjs`.
+
+### Anclajes por pose (12 dic. 2026)
+
+En `tecnica_IDOrigen` se admiten dos puntos (carga y disparo) o un punto por cada fotograma. Cada punto usa coordenadas entre 0 y 1 con el origen en la esquina superior izquierda de la celda visible, sin las cuatro filas inferiores de margen. Al cambiar el orden en Piskel, revisar también los anclajes. El último fotograma de un proyectil es el disparo. Ejecutar `node herramientas/comprobar_ritmo.cjs` para comprobar cantidades y límites.

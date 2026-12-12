@@ -48,6 +48,8 @@ Cada carpeta principal tiene un `LEEME.md` que explica qué hay dentro.
 
 ## Cómo está ahora (12/12/2026)
 
+Se han montado 32 secuencias de Goku, Vegeta, Gohan, Piccolo, Krilin, Trunks, Freezer y Cell en Piskel. En `03 - Dex/ensayos/Tecnicas.mp4` se ven cuatro ejemplos con PixelFX. El ensayo de Genkidama con el antebrazo articulado está fuera del juego.
+
 El reproductor usa los tiempos de los sprites al desplazarse y recibir daño. En los proyectiles con varias poses de carga reserva la última para el lanzamiento. Para consultar las poses por forma y técnica, ejecuta `node herramientas/comprobar_ritmo.cjs --detalle`.
 
 - **29 nov. (rama `codex/auditoria-spritefusion`, integrada en `main`):** auditoría de producción de animaciones desde la Dex, con 374 acciones sin asignar o quietas, revisión manual y presupuesto de 765 créditos de Sprite Fusion sin consumir. Ver `03 - Dex/produccion.html` y `01 - Guía y documentación/PLAN_ANIMACIONES_SPRITEFUSION.md`. No se tocó el motor ni los sprites.

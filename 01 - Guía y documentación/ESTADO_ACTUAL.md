@@ -1,5 +1,7 @@
 # Estado actual — AnimeSurvivor
 
+**12 dic. 2026 — Poses con sprites adjuntos.** Revisadas 32 secuencias en 12 formas de ocho luchadores. Hay 46 combinaciones con secuencia propia de 1.267. En `03 - Dex/ensayos` están el vídeo de PixelFX y la propuesta del brazo de Goku (aún fuera del juego). El Goku redibujado se descartó porque era más delgado.
+
 **12 dic. 2026 — Montaje.** Disponible `herramientas/montaje_piskel.py` para ensayar secuencias PNG y Piskel con PixelFX. Uso en README. La exportación es independiente del juego.
 
 **12 dic. 2026 (Codex, sobre studio-pass).** Revisión de tiempos y auditoría de poses. De 1.267 combinaciones de forma jugable y técnica, 25 utilizan una secuencia específica. Faltan las poses nuevas y la revisión visual en partida. Ejecutar `node herramientas/comprobar_ritmo.cjs --detalle` para ver personaje, forma, técnica, animación y número de fotogramas.

@@ -54,3 +54,27 @@ const carga={du:[1,3,2,6]};
 assert.deepEqual([0,.2,.6,.8,1].map(t=>c.cuadroCarga(carga,t)),[0,1,1,2,2]);
 assert.equal(c.cuadroCarga({du:[5,5]},1),0);
 assert.equal(c.cuadroCarga({du:[5]},1),0);
+// Las manos siguen cada pose si hay una lista completa, o los dos extremos
+// en los proyectos anteriores. También comprueba la recuperación por forma.
+let especiales=0;
+for(const {id} of kits)for(const key of Object.values(SCPACK.h[id])){
+ const pk=SCPACK.s[key];
+ assert.equal(c.poseDisparo(pk,pk.Cast,'cast',.23,.24),null);
+ assert.equal(c.poseDisparo(pk,pk.Cast,'cast',.1,.24),pk.Cast);
+ assert.equal(c.poseDisparo(pk,pk.Cast,'cast',.05,.24),pk.Idle);
+ assert.equal(c.poseDisparo(pk,pk.Attack,'atk',.05,.24),null);
+ for(const [name,strip] of Object.entries(pk)){
+  if(!name.startsWith('Tecnica_'))continue;
+  const [,,du,,,origen]=strip;
+  if(!origen)continue;
+  assert(origen.length===2||origen.length===du.length,key+' '+name);
+  if(origen.length>2)especiales++;
+  for(let i=0;i<du.length;i++){
+   const punto=c.puntoTecnica({du,origen},i,i===du.length-1);
+   assert.equal(punto.length,2);
+   assert(punto.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+   if(origen.length===du.length)assert.equal(punto,origen[i]);
+  }
+ }
+}
+console.log(especiales,'técnicas con un punto de emisión por pose.');

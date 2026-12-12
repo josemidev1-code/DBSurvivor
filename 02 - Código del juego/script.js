@@ -3188,6 +3188,21 @@ function cuadroCarga(A,progreso){
   const carga=total-A.du[ultimo];
   return Math.min(ultimo-1,attackFrame(A,clamp(progreso,0,1)*carga/total));
 }
+// En una ráfaga corta se ven preparación, contacto y vuelta a guardia.
+// Se conserva el instante del disparo y el reloj de daño del combo.
+function poseDisparo(pk,A,pose,restante,duracion){
+  if(!['beam','cast','up'].includes(pose))return null;
+  const transcurrido=duracion-restante;
+  if(restante<=0.065&&pk.Idle)return pk.Idle;
+  // Los disparos sin preparación visible necesitan un retroceso corto.
+  if(pose==='cast'&&A===pk.Cast&&transcurrido>=0.11&&restante<=0.125)return pk.Cast;
+  return null;
+}
+function puntoTecnica(clip,indice,lanzamiento){
+  const puntos=clip.origen;
+  if(!puntos)return null;
+  return puntos.length===clip.du.length?puntos[indice]:puntos[lanzamiento?puntos.length-1:0];
+}
 function attackRelease(W,a,duration=0.24){
   P.atkPose=attackPose(W);P.atkId=Object.keys(MV).find(id=>MV[id]===W)||null;P.atkV=0;P.atkT=P.atkD=duration;P.atkA=a;
   P.atkK=P.atkPose==='kick'?2:P.atkPose==='atk'?0:1;
@@ -3284,7 +3299,7 @@ function sigUpdate(dt,ps){
 
   if(W.pose==='up'||W.kind==='nova'||(W.kind!=='beam'&&W.kind!=='melee'&&W.kind!=='sword'&&W.pose==='cast')){
 
-    const up=W.pose==='up',wind=bigBang237(id)?0.24:up?0.5:W.kind==='nova'?0.3:0.12;
+    const up=W.pose==='up',wind=id==='burning'&&S.hid==='trunks'&&P.form===0?0.27:bigBang237(id)?0.24:up?0.5:W.kind==='nova'?0.3:0.12;
 
     P.pend={id,m,st,t:wind,T:wind,pose:attackPose(W),a,col:W.col,...(bigBang237(id)?{r237:Math.hypot(t.x-P.x,t.y-6-(P.y-13))}:{})};{const d=Math.cos(a)<0?-1:1;if(!P.moving){P.face=d;P.dir='side'}}return}
 
@@ -5274,7 +5289,11 @@ function update(dt){
   if(!P.moving&&ml>0.05){P.anim=0;P.lastSt=-1}
   P.moving=ml>0.05;P.mvx=mx;P.mvy=my;if(!P.moving&&P.atkT>0&&P.atkFace)P.face=P.atkFace;else{P.atkFace=0;if(mx<-0.1)P.face=-1;else if(mx>0.1)P.face=1}
 
-  if(P.cast){P.cast.t-=dt;if(P.cast.t<=0)P.cast=null}
+  if(P.cast){P.cast.t-=dt;if(P.cast.t<=0){
+    // Retorno breve, interrumpible por la siguiente acción, sin retrasar la rotación.
+    P.retorno={t:0.09,left:Math.cos(P.cast.a)<0};P.cast=null;
+  }}
+  if(P.retorno&&((P.retorno.t-=dt)<=0||P.moving||P.cast||P.pend||P.atkT>0||P.hitT>0||P.dash))P.retorno=null;
 
   const inW=onWaterAt(P.x,P.y),slow=(P.cast?0.45:1)*(inW?0.85:1)*(S.ev&&S.ev.k==='gravedad'?0.65:S.ev&&S.ev.k==='fusion'?1.35:1);if(inW&&P.moving&&Math.random()<0.5)parts.push({x:P.x+rnd(-5,5),y:P.y-1,vx:rnd(-14,14),vy:-rnd(12,28),t:0.35,c:MAPK==='infierno'?'#ff8a9a':'#e0f6ff',s:1});
 
@@ -5378,7 +5397,7 @@ function update(dt){
 
   // beams
 
-  for(const b of beams){if(b.empuje038)b.suave038=sensible038();b.t+=dt;const fx=Math.cos(b.a)<0?-1:1,hp=b.hero?heroHand(b.t<0?0:1,fx<0):null;if(hp){b.x=hp[0];b.y=hp[1]}else{b.x=P.x+fx*(b.t<0?-10:15);b.y=P.y-(b.t<0?14:19)}
+  for(const b of beams){if(b.empuje038)b.suave038=sensible038();b.t+=dt;const fx=Math.cos(b.a)<0?-1:1,hp=b.hero?heroHand(b.t<0?0:1,fx<0,P.cast?.pose,b.T?1+b.t/b.T:0):null;if(hp){b.x=hp[0];b.y=hp[1]}else{b.x=P.x+fx*(b.t<0?-10:15);b.y=P.y-(b.t<0?14:19)}
 
     if(b.empuje038&&b.t>=0){const z=b.empuje038,k=clamp((b.t/b.dur-.43)/.16,0,1),v=k*k*(3-2*k);
       b.len=z.len*(.45+.55*v);b.wid=z.wid*(.44+.56*v);
@@ -7065,13 +7084,14 @@ function walkCycle(c,cfg={}){const key=JSON.stringify(cfg),K=c._wk||(c._wk={});i
 
 function varAnim(pk,base,v){const L=[pk[base],pk[base+'2'],pk[base+'3']].filter(Boolean);return L.length?L[(v||0)%L.length]:null}
 
-function heroHand(i,left,pose){const pk=scHero(S.hid,P.form);if(!pk)return null;
+function heroHand(i,left,pose,progreso=0){const pk=scHero(S.hid,P.form);if(!pk)return null;
   const CA=attackClip(pk,pose||P.cast?.pose||P.atkPose||'cast',0,P.cast?.id||P.pend?.id||P.atkId);if(!CA)return null;
   // Las técnicas sobre la cabeza nacen en el centro superior del sprite de lanzamiento.
-  const c=CA.R[i>0?CA.R.length-1:0];
+  const indice=i>0?CA.R.length-1:cuadroCarga(CA,progreso);
+  const c=CA.R[indice];
 
   const handKey=(pose||P.cast?.pose||P.atkPose||'cast')+':'+i;const anchors=c._hands||(c._hands={});
-  if(CA.origen){const point=CA.origen[i>0?1:0];anchors[handKey]=[point[0]*c.width,point[1]*c.height]}
+  const point=puntoTecnica(CA,indice,i>0);if(point){anchors[handKey]=[point[0]*c.width,point[1]*c.height]}
   if(!anchors[handKey]){const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data;let y0=H,y1=0;
 
     for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){if(y<y0)y0=y;if(y>y1)y1=y}
@@ -7499,13 +7519,14 @@ function render(time){
         if(P.combo&&P.combo.animStarted){const C=P.combo;P.atkId=C.id;P.atkPose=C.kick?'kick':'atk';P.atkK=C.kick?2:0;P.atkV=C.v||0;P.atkA=C.d>0?0:Math.PI;P.atkD=C.aD;P.atkT=C.aT}
         const mv=P.moving&&!P.cast&&!P.dead,pw=!mv&&P.powT>0&&!P.pend&&!P.cast&&!(P.atkT>0),pd=P.pend,ak=P.atkT>0,
 
-        left=pd?Math.cos(pd.a)<0:P.cast?Math.cos(P.cast.a)<0:ak?Math.cos(P.atkA)<0:P.face<0,
-        bm=P.cast?beams.find(q=>q.hero):null,chg=P.cast&&(!bm||bm.t<0),
+        left=pd?Math.cos(pd.a)<0:P.cast?Math.cos(P.cast.a)<0:ak?Math.cos(P.atkA)<0:P.retorno?.left??(P.face<0),
+        bm=P.cast?beams.find(q=>q.hero&&q.mv===P.cast.id):null,chg=P.cast&&(!bm||bm.t<0),
         pose=P.atkPose||(P.atkK===2?'kick':P.atkK?'cast':'atk'),
         atk=!P.cast&&!(P.hitT>0)&&ak&&attackClip(pk,pose,P.atkV,P.atkId),
         A=P.dead?(pk.Faint||pk.Hurt):P.hitT>0?pk.Hurt:pd?attackClip(pk,pd.pose,0,pd.id):P.cast?attackClip(pk,P.cast.pose||'beam',0,P.cast.id):P.dash?(pk.Dash||pk.Walk):atk||((pw&&pk.Pow)?pk.Pow:P.moving?pk.Walk:pk.Idle),
-        i=P.dead?attackFrame(A,P.dead/1.8):P.hitT>0?attackFrame(A,1-P.hitT/(P.hitDuration||0.2)):pd?(['cast','beam','up'].includes(pd.pose)?cuadroCarga(A,1-pd.t/pd.T):attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5))):P.cast?(chg?(bm?cuadroCarga(A,1+bm.t/bm.T):0):A.R.length-1):P.dash?attackFrame(A,1-P.dash.t/P.dash.duration):atk?(['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):scFrame(A,S.t),
-        im=(left?A.L:A.R)[Math.max(0,Math.min(A.R.length-1,i|0))],fly=P.moving&&!P.cast&&!(P.hitT>0)&&A===pk.Walk,
+        i=P.dead?attackFrame(A,P.dead/1.8):P.hitT>0?attackFrame(A,1-P.hitT/(P.hitDuration||0.2)):pd?(['cast','beam','up'].includes(pd.pose)?cuadroCarga(A,1-pd.t/pd.T):attackFrame(A,Math.min(0.49,(1-pd.t/pd.T)*0.5))):P.cast?(chg?(bm?cuadroCarga(A,1+bm.t/bm.T):0):A.R.length-1):P.dash?attackFrame(A,1-P.dash.t/P.dash.duration):atk?(['cast','beam','up'].includes(pose)?A.R.length-1:attackFrame(A,1-P.atkT/P.atkD)):P.retorno&&A===pk.Idle?0:scFrame(A,S.t),
+        vuelta=atk&&A===atk&&!P.dead&&!P.dash&&!pd&&poseDisparo(pk,A,pose,P.atkT,P.atkD),
+        im=vuelta?(left?vuelta.L:vuelta.R)[0]:(left?A.L:A.R)[Math.max(0,Math.min(A.R.length-1,i|0))],fly=P.moving&&!P.cast&&!(P.hitT>0)&&A===pk.Walk,
 
         // vuelo bajo al moverse: la pose de impulso se despega 3 px de la sombra y flota (0, 1, 2, 1 px) a 8 pasos por segundo;
 
@@ -7557,7 +7578,7 @@ function render(time){
 
         if(pd&&['cast','beam','up'].includes(pd.pose)){
           const Q=P.pend,k=1-Q.t/Q.T,up=Q.pose==='up',r=Math.round(up?3+k*(Q.id==='genki'?14:8):2+k*3),
-          kb=kiSprite(r,[Q.col[0],Q.col[1],'#ffffff'],(time*16|0)%2),hand=heroHand(0,left,Q.pose),
+          kb=kiSprite(r,[Q.col[0],Q.col[1],'#ffffff'],(time*16|0)%2),hand=heroHand(0,left,Q.pose,k),
           hx=hand?x+(hand[0]-P.x)*2:x+(left?-1:1)*im.width*0.3,
           hy=hand?y+(hand[1]-P.y)*2:y-im.height*0.5;
           ctx.globalAlpha=0.95;ctx.drawImage(kb,Math.round(hx-kb.width/2),Math.round(hy-kb.height*(up?0.85:0.5)));ctx.globalAlpha=1

@@ -4717,3 +4717,11 @@ ode --check.
 - Usar DBSurvivor-sprites.zip para animar el plantel con Piskel y PixelFX, y completar poses de técnicas.
 - El ZIP recibido coincide byte a byte con la exportación de sprites. Revisé las hojas y monté 32 secuencias en 12 formas. Los proyectos de Piskel se reimportaron con los mismos índices y tiempos.
 - Josemi señaló que el Goku generado se veía más flaco. Descarté ese dibujo. Preparé dos intermedios de prueba articulando únicamente el antebrazo del original.
+- Monté una vuelta a guardia común, anclajes por pose en 19 técnicas y una preparación de 0,27 s para el Burning Attack de Trunks base. Rendericé cuatro ejemplos con PixelFX y comprobé el GIF del antebrazo contra el original (misma paleta y cuerpo). El ensayo está separado del juego.
+- Pasaron las comprobaciones de ritmo, rotación, animaciones de ataque, personajes, enemigos, formas y coreografías y nueve pruebas de Piskel y montaje.
+
+### A medias / problemas
+- 46 de 1.267 combinaciones tienen tira propia. La prueba con PixelFX es un render aislado, falta ver las nuevas técnicas en partida. Sin aprobación del GIF, los dos intermedios quedan fuera del juego.
+
+### Siguiente paso recomendado
+- Continuar con las formas pendientes, comprobando siempre la silueta y el momento de salida. Mantener el dibujo original al articular brazos.
